@@ -1,0 +1,37 @@
+name: Gold-API real OHLC and Telegram check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - src/gold_api_check.py
+      - .github/workflows/gold-api-check.yml
+permissions:
+  contents: read
+concurrency:
+  group: gold-api-quota
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Real API check (maximum five OHLC requests)
+        env:
+          GOLD_API_KEY: ${{ secrets.GOLD_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python src/gold_api_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gold-api-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/
+          retention-days: 7

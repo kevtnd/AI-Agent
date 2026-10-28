@@ -1,48 +1,61 @@
-# Forex Cloud Agent — XAUUSD research only
+# Forex Agent — XAU/USD spot TDI research
 
-Private repository: `kevtnd/AI-Agent`. A rule-based TDI research reporter, not a trained AI prediction model. No broker connection, order placement, or fabricated backtest results.
+Private repository `kevtnd/AI-Agent`. Rule-based indicators; no trained prediction model, broker order API, order placement or fabricated backtest results.
 
-## Runs
+## Active data source: Gold-API
 
-GitHub Actions runs on pushes to main, manual Run workflow, and daily Monday–Friday at 23:30 UTC (06:30 Vietnam, Tuesday–Saturday). This is a daily snapshot, not a realtime M15 alert. GitHub schedules can be delayed and private repositories consume Actions allowance.
+Dukascopy's original public BI5 download returns HTTP 429 with a link to a new S3 Requester Pays workflow. The active collector now uses the documented Gold-API `/ohlc/XAU` endpoint, authenticated through `GOLD_API_KEY`. The original Dukascopy modules remain for offline research, not the production schedule.
 
-Source: free Dukascopy `XAUUSD` BID M1 BI5, price integer / 1000. BID OHLC is used directly; ASK is not needed and midpoint extrema are not invented. M1 timestamps mark minute starts. Current/previous UTC day caches are refreshed on every run to avoid frozen partial days. No fallback to simulated data. Missing dates are reported; provider/network errors fail the job.
+Real GitHub run https://github.com/kevtnd/AI-Agent/actions/runs/40717127524 verified valid provider OHLC and matching requested timestamps for M15, H1, H4, D1, and a D1 segment 90 days earlier. It did NOT validate a full TDI history. Its Telegram step failed. `data/gold_api_seed.json` contains the four verified recent candles and the five-call quota reservation from that run, never example prices or credentials.
 
-## Indicator and sessions
+Gold-API describes its data as XAU/USD spot, USD per troy ounce. Price basis is provider spot, not a claim of BID/ASK quotes or equality with any broker. API contract: https://gold-api.com/llms.txt . Free OHLC/history allowance: 10 shared calls/hour. Each candle requires one request. No key rotation, multiple-account quota circumvention, proxy bypass or simulated fallback.
 
-All four frames: **M15, H1, H4, D1**, closed candles only. M15/H1 use UTC interval boundaries. H4 follows New York wall-clock endpoints 01:00, 05:00, 09:00, 13:00, 17:00, 21:00. D1 ends at 17:00 `America/New_York`, with UTC close 21:00 in daylight time and 22:00 in standard time. This defines NY Close; it does not assert exact agreement with an unspecified broker feed.
+## Automated collection and warmup
 
-TDI variant explicitly implemented: Wilder RSI(13) with initial SMA seed; green SMA(2) of RSI; red SMA(7) of RSI; yellow SMA(34) of RSI; volatility bands yellow ± 1.6185 × population standard deviation of RSI(34). Crossovers are candidates, not executable trading recommendations. Exact matching to a particular proprietary TDI requires that indicator's settings and reference values.
+Workflow: **Gold-API collector and daily TDI report**.
 
-Requires at least 50 closed bars per frame. Coverage = observed M1 count / nominal minutes. Thresholds: M15/H1 80%, H4 70% (allows a maintenance hour), D1 90%. Any low-coverage candle in the last 50 bars suppresses the candidate as DATA_QUALITY_HOLD; CSV preserves the diagnostic gaps rather than filling prices. These thresholds do not prove no minute is missing. Missing whole sessions and holidays remain visible in missing_utc_days; there is no complete exchange holiday calendar. Data older than 6 hours on New York weekdays or 96 hours on weekends fails rather than presenting it as current.
+- Hourly collection at minute 17 UTC, at most 8 OHLC calls per rolling hour, leaving two calls of headroom. Schedules may be delayed.
+- Daily report-only run Monday–Friday 23:37 UTC, i.e. 06:37 Vietnam Tuesday–Saturday. This run spends no OHLC quota.
+- Initial collection targets 60 closed bars/frame. The latest 50 expected trading bars must all exist before a frame is ready. No price filling or silent gap bridging.
+- Until enough history exists, output says `warming_up`, with collected/target counts and `tdi_verified=false`. A green collection job means that collection ran correctly, NOT that all TDI frames are ready.
+- Free-quota warmup can take several days, depending on scheduled run delays, market hours, API failures and new candles arriving. No exact completion time is promised.
+- Telegram sends the first fully ready report, then daily reports. It does not spam hourly warmup updates. Deployment sends one clearly labeled connection test.
+- No M5 collection is enabled. M5 alone needs 12 candles/hour, more than the free 10/hour allowance; use a provider-approved plan if higher frequency is needed.
 
-## Telegram: enter secrets directly on GitHub
+## Time alignment and indicator
 
-1. Create your bot privately with official Telegram @BotFather. Open the new bot chat and press Start.
-2. Obtain your own chat ID privately. If using Telegram getUpdates, its URL contains your bot token: do not share it or screenshots of it.
-3. Open https://github.com/kevtnd/AI-Agent/settings/secrets/actions . Choose New repository secret twice:
-   - `TELEGRAM_BOT_TOKEN`: bot token.
-   - `TELEGRAM_CHAT_ID`: target chat ID.
-4. Open Actions → XAUUSD daily research alert → Run workflow → main.
-5. Check the run and your Telegram chat. `output/latest.json` records `telegram_status`: sent, not_configured, or failed. A successful data job without secrets does not verify Telegram delivery. One missing secret causes failure. Errors deliberately omit token-bearing request URLs.
+M15/H1: UTC interval boundaries. H4: New York wall-clock endpoints 01,05,09,13,17,21. D1: 17:00 America/New_York, automatically following DST. Requests use inclusive start and end one second before the next boundary. Returned timestamps and OHLC ordering are validated.
 
-Never enter credentials in source files, commits, issue text, logs, or ChatGPT messages. No credentials are required for Dukascopy.
+Expected spot-metal sessions: Sunday 18:00 to Friday 17:00 NY, with weekday 17:00–18:00 maintenance. This is an explicit session assumption, not a complete holiday calendar. Holiday or empty API responses are reported as errors and retried in a later run; prices are never invented. Matching a particular broker requires a separate reference-feed comparison.
 
-## Validation and artifacts
+TDI variant: Wilder RSI(13), initial SMA seed; green SMA(2), red SMA(7), yellow SMA(34) of RSI; bands yellow ± 1.6185 × population RSI standard deviation(34). Crossovers are research candidates. A 50–60-bar RSI warmup is finite and can differ from a chart initialized with a longer history.
 
-Python 3.11, dependencies pinned in requirements.txt. Workflow runs pip check and unittest before fetching real data. Synthetic unit fixtures test decoding, Wilder seed, causality, both DST seasons, H4 boundaries, partial candles, stale data, cache refresh, and secret-safe Telegram errors. Unit fixtures are not live prices and are not backtest evidence.
+## Private durable state
 
-Artifacts (7-day retention): per-frame TDI CSVs and latest.json with UTC generation time, latest provider minute, source, side, indicators, coverage, and Telegram status. Reports can exist even if Telegram delivery failed; inspect the final job conclusion. A provider failure writes error.json with live_report_verified=false; it never fabricates prices. Transient HTTP 429/5xx errors are retried up to five times with bounded exponential waits.
+Workflow uses repository-scoped `contents: write` only to create/update `data/gold_api_state.json` on the **gold-data** branch. This stores real candles, quota timestamps and last report date, not secrets. State is committed BEFORE reserving network work, so a killed job conservatively consumes its quota allocation. Writes use the current file SHA and jobs share a concurrency group. Main remains the code branch. Retain Private visibility.
 
-Local commands:
+Artifacts retained 7 days: `latest.json`, per-frame CSVs when ready, or `error.json`. Inspect `status`, `tdi_verified`, `errors` and `telegram_status`, not only the green/red badge.
+
+## Secrets and Telegram
+
+At https://github.com/kevtnd/AI-Agent/settings/secrets/actions create:
+
+- `GOLD_API_KEY`: your private Gold-API key.
+- `TELEGRAM_BOT_TOKEN`: current bot token, without `bot`, URL or spaces.
+- `TELEGRAM_CHAT_ID`: target chat ID. Open the bot chat and press Start.
+
+Do not paste credentials into chat, code, commits or screenshots. Revoke any previously disclosed token before using its replacement. Telegram diagnostics print HTTP status and fixed safe hints only; never token-bearing URLs or raw provider error bodies.
+
+Manual **Telegram connection check** is independent of market data and uses no Gold-API quota.
+
+## Validation
 
 ```sh
 python -m pip install -r requirements.txt
 python -m pip check
 python -m unittest discover -s tests -v
-python src/cloud_run.py
 ```
 
-## Operational limitations
+Offline tests use explicitly synthetic fixtures for session boundaries, DST, causal RSI/TDI, missing history, OHLC decoding, quota planning, stale data and safe credential handling. These tests are not live price evidence. Python 3.11 is used by Actions.
 
-First run downloads 120 calendar days and can take several minutes. BI5 endpoint availability and current-day publication latency are outside this project's control. Cold downloads may time out. Current/future provider availability is never inferred from passing unit tests. No profitability, strategy backtest, trained model, or automatic trading is provided. Cache and artifacts remain in the private repository's Actions storage; keep repository visibility Private.
+No profitability, trade execution, broker matching or complete live TDI result is claimed until the corresponding real output is verified.

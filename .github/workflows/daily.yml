@@ -1,48 +1,55 @@
-name: XAUUSD daily research alert
+name: Gold-API collector and daily TDI report
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-  workflow_dispatch:
+    paths:
+      - src/agent.py
+      - src/cloud_run.py
+      - src/gold_collector.py
+      - tests/**
+      - requirements.txt
+      - .github/workflows/daily.yml
   schedule:
-    # UTC; 06:30 Asia/Ho_Chi_Minh the following day (Tuesday-Saturday).
-    - cron: '30 23 * * 1-5'
+    - cron: '17 * * * *'
+    # Report only, 06:37 Vietnam Tuesday-Saturday; collector is hourly.
+    - cron: '37 23 * * 1-5'
 permissions:
-  contents: read
+  contents: write
 concurrency:
-  group: xauusd-research
+  group: gold-api-quota
   cancel-in-progress: false
 jobs:
-  research:
+  collector:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: pip
-      - name: Install dependencies
-        run: python -m pip install -r requirements.txt
-      - name: Check dependency consistency
-        run: python -m pip check
-      - name: Unit tests (synthetic fixtures; not live results)
-        run: python -m unittest discover -s tests -v
-      - uses: actions/cache@v4
-        with:
-          path: cache
-          key: dukascopy-xauusd-bid-v2-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            dukascopy-xauusd-bid-v2-
-      - name: Real Dukascopy data and optional Telegram delivery
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
+      - run: python -m unittest discover -s tests -v
+      - name: Telegram connection test on deployment
+        if: github.event_name == 'push'
+        continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          LOOKBACK_DAYS: '120'
-        run: python src/cloud_run.py
+        run: python src/telegram_check.py
+      - name: Collect real OHLC within free quota and report warmup honestly
+        env:
+          GOLD_API_KEY: ${{ secrets.GOLD_API_KEY }}
+          GH_STATE_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REPORT_ONLY: ${{ github.event.schedule == '37 23 * * 1-5' }}
+        run: python src/gold_collector.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: research-report-${{ github.run_id }}
+          name: gold-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: output/
           retention-days: 7
-          if-no-files-found: warn

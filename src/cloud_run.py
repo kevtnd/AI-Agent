@@ -71,7 +71,13 @@ def send_telegram(message, token, chat_id):
     try:
         response = requests.post(f'https://api.telegram.org/bot{token}/sendMessage',
                                  json={'chat_id': chat_id, 'text': message}, timeout=30)
-        if response.status_code != 200 or not response.json().get('ok'):
+        if response.status_code != 200:
+            hints = {400: 'check TELEGRAM_CHAT_ID and press Start in the bot chat',
+                     401: 'TELEGRAM_BOT_TOKEN is invalid or revoked',
+                     403: 'bot blocked or missing chat permission',
+                     429: 'Telegram rate limit; retry later'}
+            raise RuntimeError(f'Telegram HTTP {response.status_code}: ' + hints.get(response.status_code, 'service error'))
+        if not response.json().get('ok'):
             raise ValueError('Rejected')
     except (requests.RequestException, ValueError):
         raise RuntimeError('Telegram delivery failed; check bot permission and GitHub Secrets') from None

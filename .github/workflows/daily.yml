@@ -7,6 +7,7 @@ on:
       - src/agent.py
       - src/cloud_run.py
       - src/gold_collector.py
+      - src/state_store.py
       - tests/**
       - requirements.txt
       - .github/workflows/daily.yml

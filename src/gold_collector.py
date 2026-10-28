@@ -1,5 +1,4 @@
 """Quota-bounded Gold-API collector with durable private GitHub state; no orders."""
-import base64
 import json
 import os
 import sys
@@ -51,7 +50,44 @@ def desired_intervals(tf, now, count=TARGET):
     raise RuntimeError('Cannot construct market session window')
 
 
+def initialize_history(state, now):
+    if 'history_window' not in state:
+        end = last_interval('H1', now)[1]
+        start = end - pd.DateOffset(years=1)
+        state['history_window'] = {'start_utc': start.isoformat(), 'end_utc': end.isoformat(),
+                                   'period': 'one_calendar_year', 'frozen': True}
+    return state['history_window']
+
+
+def history_intervals(tf, window):
+    boundary = pd.Timestamp(window['end_utc'])
+    start_limit = pd.Timestamp(window['start_utc'])
+    _, end = last_interval(tf, boundary)
+    result = []
+    while end > start_limit:
+        start = previous_boundary(tf, end)
+        if start >= start_limit and trading_interval(start, end):
+            result.append((start, end))
+        end = start
+    return result
+
+
+def history_progress(state):
+    window = state['history_window']
+    result = {}
+    for tf in FRAMES:
+        expected = history_intervals(tf, window)
+        collected = sum(end.isoformat() in state['bars'][tf] for _, end in expected)
+        result[tf] = {'expected': len(expected), 'collected': collected,
+                      'missing': len(expected)-collected, 'complete': collected == len(expected)}
+    remaining = sum(v['missing'] for v in result.values())
+    return {'window': window, 'frames': result, 'missing_requests': remaining,
+            'theoretical_minimum_days_without_live_collection': round(remaining / (MAX_CALLS * 24), 1),
+            'note': 'Lower bound only: live collection, scheduler delays and failures make actual completion slower.'}
+
+
 def plan(state, now, budget):
+    initialize_history(state, now)
     windows = {tf: desired_intervals(tf, now) for tf in FRAMES}
     tasks, seen = [], set()
     def add(tf, interval):
@@ -60,62 +96,35 @@ def plan(state, now, budget):
         if key not in seen and key[1] not in state['bars'][tf]:
             seen.add(key)
             tasks.append((tf, start, end))
-    # Keep the most recent hour up to date before spending spare quota on history.
+    if budget <= 0:
+        return [], windows
     for tf in FRAMES:
         for interval in windows[tf][:(4 if tf == 'M15' else 1)]:
             add(tf, interval)
+    # Finish enough recent history for indicators, before year-scale training.
     for i in range(TARGET):
         for tf in FRAMES:
             add(tf, windows[tf][i])
+        if len(tasks) >= budget:
+            return tasks[:budget], windows
+    if os.getenv('COLLECT_YEAR_VIA_GOLD_API', 'false') != 'true':
+        return tasks[:budget], windows
+    # Optional API-only year backfill; default bulk research uses HistData separately.
+    archive = {tf: history_intervals(tf, state['history_window']) for tf in ('H1','H4','D1')}
+    for i in range(max(map(len, archive.values()))):
+        for tf, intervals in archive.items():
+            if i < len(intervals):
+                add(tf, intervals[i])
+        if len(tasks) >= budget:
+            return tasks[:budget], windows
+    for interval in history_intervals('M15', state['history_window']):
+        add('M15', interval)
+        if len(tasks) >= budget:
+            break
     return tasks[:budget], windows
 
 
-class GitHubState:
-    def __init__(self):
-        self.repo = os.environ['GITHUB_REPOSITORY']
-        self.headers = {'Authorization': 'Bearer ' + os.environ['GH_STATE_TOKEN'],
-                        'Accept': 'application/vnd.github+json'}
-        self.url = 'https://api.github.com/repos/' + self.repo
-        self.sha = None
-        self.session = requests.Session()
-
-    def request(self, method, path, **kwargs):
-        try:
-            return self.session.request(method, self.url + path, headers=self.headers, timeout=30, **kwargs)
-        except requests.RequestException:
-            raise RuntimeError('GitHub state network error') from None
-
-    def load(self):
-        response = self.request('GET', '/contents/' + STATE_PATH, params={'ref': STATE_BRANCH})
-        if response.status_code == 200:
-            item = response.json()
-            self.sha = item['sha']
-            state = json.loads(base64.b64decode(item['content']))
-            if state.get('version') != 1 or state.get('source') != 'Gold-API':
-                raise RuntimeError('Unexpected state version/source')
-            return state
-        if response.status_code != 404:
-            raise RuntimeError(f'GitHub state read HTTP {response.status_code}')
-        response = self.request('GET', '/git/ref/heads/' + STATE_BRANCH)
-        if response.status_code == 404:
-            result = self.request('POST', '/git/refs', json={'ref': 'refs/heads/' + STATE_BRANCH,
-                                  'sha': os.environ['GITHUB_SHA']})
-            if result.status_code != 201:
-                raise RuntimeError(f'GitHub state branch create HTTP {result.status_code}')
-        elif response.status_code != 200:
-            raise RuntimeError(f'GitHub state branch read HTTP {response.status_code}')
-        return json.loads(Path('data/gold_api_seed.json').read_text())
-
-    def save(self, state):
-        encoded = base64.b64encode(json.dumps(state, allow_nan=False, sort_keys=True).encode()).decode()
-        payload = {'message': 'Update real Gold-API candles and quota ledger',
-                   'content': encoded, 'branch': STATE_BRANCH}
-        if self.sha:
-            payload['sha'] = self.sha
-        response = self.request('PUT', '/contents/' + STATE_PATH, json=payload)
-        if response.status_code not in (200, 201):
-            raise RuntimeError(f'GitHub state save HTTP {response.status_code}; no more API calls made')
-        self.sha = response.json()['content']['sha']
+from state_store import GitHubState
 
 
 def make_report(state, now, windows):
@@ -184,11 +193,15 @@ def main():
                 errors.append({'timeframe': tf, 'end_utc': end.isoformat(), 'error': str(exc)})
                 break
             time.sleep(2)
-    for tf in FRAMES:
-        keys = sorted(state['bars'][tf])
-        state['bars'][tf] = {k: state['bars'][tf][k] for k in keys[-300:]}
     backend.save(state)
     report = make_report(state, now, windows)
+    progress = history_progress(state)
+    report['history'] = progress
+    report['training'] = {'status':'separate_histdata_research_pipeline', 'data_branch':'histdata-research', 'source_mixing':False}
+    for tf in FRAMES:
+        rows = list(state['bars'][tf].values())
+        if rows:
+            pd.DataFrame(rows).sort_values('end_utc').to_csv(Path('output') / f'{tf}_source_ohlc.csv', index=False)
     report.update(requests_reserved=len(tasks), requests_in_quota_window=len(state['requests']), errors=errors)
     report['telegram_status'] = 'not_due'
     # A first ready report, then the dedicated daily report cron; no hourly spam.

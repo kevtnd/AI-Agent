@@ -59,3 +59,44 @@ python -m unittest discover -s tests -v
 Offline tests use explicitly synthetic fixtures for session boundaries, DST, causal RSI/TDI, missing history, OHLC decoding, quota planning, stale data and safe credential handling. These tests are not live price evidence. Python 3.11 is used by Actions.
 
 No profitability, trade execution, broker matching or complete live TDI result is claimed until the corresponding real output is verified.
+
+## One-year historical feed, seasonal features and actual model training
+
+A separate workflow **One-year real history and seasonal H1 training** downloads HistData XAUUSD BID M1 monthly archives through their public download form, with one-second spacing. It runs on relevant code deployment, manual dispatch, and Sundays 03:43 UTC (10:43 Vietnam). No extra Gold-API requests, accounts, keys or payments are used for this bootstrap.
+
+The research window is one calendar year ending at the latest complete New York daily session found in the actual downloaded data. It does not assume the archive includes today. The first local run used **2025-10-23 21:00 UTC through 2026-10-23 21:00 UTC**. This is historical research, not live performance.
+
+HistData states that its timestamps are **fixed EST UTC-5 without DST**. The loader converts those to UTC first, then aggregates M15/H1/H4/D1 using New York Close. Confusing fixed EST with America/New_York would shift summer candles by one hour.
+
+### Data quality and source identity
+
+- HistData BID data stays on the private **histdata-research** branch; it is never merged into the Gold-API live series. A model trained on HistData has not been validated for the Gold-API domain.
+- Raw ZIP SHA256, first/last timestamps, duplicate counts, quarantined timestamps, missing expected bars, and M1 coverage are in `history_manifest.json`.
+- Exactly identical duplicate records are deduplicated. ALL versions of conflicting M1 timestamps are quarantined, never averaged or selected for better results. No prices are filled.
+- Aggregates below the existing M1 coverage thresholds are removed. Expected-session coverage is disclosed separately; the session calendar is not a complete holiday calendar.
+- Research training requires at least 90% observed expected bars for each H1/H4/D1 input and at least 600 labeled feature rows after indicator warmup. This is a heuristic acceptance gate for an experimental model, not a certification of complete data. `complete` stays false when there are missing expected bars; `accepted_for_research` is a separate field.
+- The first local dataset retained M15 22,849 / 24,012 expected; H1 5,720 / 6,003; H4 1,498 / 1,566; D1 242 / 261. The manifest lists every missing expected endpoint.
+
+### Model and evaluation recipe
+
+Initial model: fixed-C logistic regression predicting whether the **next expected trading H1 close is greater than the current H1 close**. It uses H1 returns/ranges/volatility plus causal TDI features from H1/H4/D1. M15 history is exported but is not the prediction timeframe of this first model. No M5 entry model is claimed.
+
+Calendar features: New York hour, weekday and month as sine/cosine pairs; calendar month-end; New York DST flag. Higher-frame features are merged backward by candle END timestamp, with observed-age features and maximum age limits. No future H4/D1 bar is used. Labels across missing expected H1 bars are discarded.
+
+Evaluation is chronological 60% train / 20% validation / 20% final test. Labels touching the next split are purged. Scaling is fit on train only. Three expanding-window folds within training are reported separately. Model settings and 0.5 threshold are fixed; the test is not used to tune or choose the model. Reports compare:
+
+1. Model with calendar features.
+2. Fixed training-class-frequency baseline.
+3. Same model recipe without calendar features (an ablation, not test-based selection).
+
+Reported metrics: accuracy, balanced accuracy, ROC AUC, log-loss, sample counts, split dates, fold results, and test results by calendar month. One annual cycle does NOT establish recurring annual seasonality. Multiple years and independent subsequent data are needed for that claim.
+
+The first LOCAL real-data run achieved final-test accuracy 51.77%, balanced accuracy 53.02%, AUC 0.5439 on 877 samples. Test log-loss 0.6993 was WORSE than the constant training-frequency baseline 0.6946. Validation AUC was 0.4932. This is weak/mixed evidence, not a profitable strategy or a deployment recommendation. The workflow must independently verify the actual run before GitHub results are claimed.
+
+### Outputs and operation
+
+Historical prices are stored in immutable SHA-referenced chunks of at most 400 candles, with a committed snapshot manifest. This removes the old 300-bar retention limit and avoids GitHub's large contents-response limit. Legacy Gold-API state migrates without losing its quota ledger. Model parameters and quality reports persist on histdata-research; workflow artifacts contain cleaned CSVs, training dataset, metrics/model JSON, manifest, and raw ZIPs (30-day retention).
+
+The model is **research-only**: `production_inference_enabled=false`, `auto_trading=false`. No spread/slippage/commission/position sizing or trade execution is modeled. Directional classification metrics are NOT PnL, drawdown or live trading results. No assumption of transaction-cost-adjusted profitability is made.
+
+The optional slow API-only one-year backfill remains disabled by default (`COLLECT_YEAR_VIA_GOLD_API=false`) because roughly 31,800 OHLC requests would take at least 166 days even if all eight calls/hour were allocated to history. HistData is used to bootstrap research instead; live Gold-API collection continues separately.

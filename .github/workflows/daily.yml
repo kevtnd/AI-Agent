@@ -8,6 +8,7 @@ on:
       - src/cloud_run.py
       - src/gold_collector.py
       - src/state_store.py
+      - src/sessions.py
       - tests/**
       - requirements.txt
       - .github/workflows/daily.yml

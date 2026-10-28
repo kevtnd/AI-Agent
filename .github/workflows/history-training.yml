@@ -6,6 +6,7 @@ on:
     paths:
       - src/history_bulk.py
       - src/training.py
+      - src/sessions.py
       - src/state_store.py
       - .github/workflows/history-training.yml
   schedule:

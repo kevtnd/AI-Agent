@@ -68,6 +68,10 @@ def build_features(state, window):
     x['month_end'] = local.is_month_end.astype(int)
     x['dst_ny'] = [int(t.dst().total_seconds() != 0) for t in local]
     features += ['month_end', 'dst_ny']
+    from sessions import session_features
+    session_data = session_features(x.index)
+    x = x.join(session_data)
+    features.extend(session_data.columns)
     next_close = h1.close.shift(-1)
     x['forward_return'] = next_close/h1.close - 1
     x['label_end'] = pd.Series(h1.index, index=h1.index).shift(-1)
@@ -109,7 +113,7 @@ def fit_and_evaluate(dataset, features):
         return make_pipeline(StandardScaler(), LogisticRegression(C=1., max_iter=1000, random_state=42))
     def scores(y, probability):
         result = {'n':len(y), 'accuracy':float(accuracy_score(y, probability >= .5)),
-                  'balanced_accuracy':float(balanced_accuracy_score(y, probability >= .5)),
+                  'balanced_accuracy':float(balanced_accuracy_score(y, probability >= .5)) if len(set(y)) == 2 else None,
                   'log_loss':float(log_loss(y, probability, labels=[0,1]))}
         result['roc_auc'] = float(roc_auc_score(y, probability)) if len(set(y)) == 2 else None
         return result
@@ -126,8 +130,10 @@ def fit_and_evaluate(dataset, features):
                       **scores(vadata.target, model.predict_proba(vadata[features])[:,1])})
     fitted = estimator().fit(train[features], train.target.astype(int))
     seasonal_names = ('hour_ny_', 'weekday_ny_', 'month_ny_')
-    nonseasonal = [c for c in features if not c.startswith(seasonal_names) and c not in ('month_end','dst_ny')]
+    nonseasonal = [c for c in features if not c.startswith(seasonal_names + ('session_',)) and c not in ('month_end','dst_ny')]
     no_calendar = estimator().fit(train[nonseasonal], train.target.astype(int)) if nonseasonal else None
+    without_sessions = [c for c in features if not c.startswith('session_')]
+    no_sessions = estimator().fit(train[without_sessions], train.target.astype(int)) if without_sessions else None
     evaluation = {}
     base_rate = float(train.target.mean())
     for name, block in [('validation',validation), ('test',test)]:
@@ -136,7 +142,25 @@ def fit_and_evaluate(dataset, features):
                             'training_base_rate_baseline':scores(block.target, np.full(len(block), base_rate))}
         if no_calendar is not None:
             evaluation[name]['without_calendar_features'] = scores(block.target, no_calendar.predict_proba(block[nonseasonal])[:,1])
+        if no_sessions is not None:
+            evaluation[name]['without_session_features'] = scores(block.target, no_sessions.predict_proba(block[without_sessions])[:,1])
     probability = pd.Series(fitted.predict_proba(test[features])[:,1], index=test.index)
+    from sessions import session_features, session_regimes, REPORT_FLAGS, report_specification
+    test_sessions = session_features(test.index)
+    heldout_sessions = {}
+    for flag in REPORT_FLAGS:
+        block = test.loc[test_sessions[flag] == 1]
+        if len(block):
+            result = scores(block.target, probability.loc[block.index].to_numpy())
+            result.update(small_sample=len(block)<100,
+                          training_rows=int(session_features(train.index)[flag].sum()))
+        else:
+            result = {'n':0, 'small_sample':True, 'status':'no_test_rows'}
+        heldout_sessions[flag.removeprefix('session_')] = result
+    regimes = session_regimes(test_sessions)
+    heldout_regimes = {name:dict(scores(test.loc[mask].target, probability.loc[mask].to_numpy()), small_sample=int(mask.sum())<100)
+                       for name in sorted(regimes.unique()) for mask in [regimes==name]}
+    assert sum(v['n'] for v in heldout_regimes.values()) == len(test)
     seasonal = {}
     for month, block in test.groupby(test.index.tz_convert('America/New_York').strftime('%Y-%m')):
         seasonal[month] = scores(block.target, probability.loc[block.index].to_numpy())
@@ -150,8 +174,14 @@ def fit_and_evaluate(dataset, features):
     metrics = {'status':'trained_research_candidate', 'target':'next expected trading H1 close > current H1 close',
                'samples':len(dataset), 'split':'chronological 60/20/20; boundary labels purged',
                'ranges':ranges, 'walk_forward_training_folds':folds, 'evaluation':evaluation,
-               'heldout_by_calendar_month_ny':seasonal, 'decision_threshold':.5,
+               'heldout_by_calendar_month_ny':seasonal, 'heldout_by_session':heldout_sessions,
+               'heldout_by_disjoint_session_regime':heldout_regimes, 'session_specification':report_specification(),
+               'historical_holdout_reused_after_feature_extension':True,
+               'decision_threshold':.5,
                'limitations':['One annual cycle cannot validate recurring annual seasonality.',
+                              'The historical holdout was reported before this session extension; fresh future confirmation is required.',
+                              'Independent session groups overlap and must not be added together.',
+                              'Small per-session samples do not establish a stable edge.',
                               'Directional scores are offline historical evaluation, not realized trading results.',
                               'No PnL, transaction costs, slippage, latency or executable entries evaluated.',
                               'Training-set folds are not the independent final test.',
@@ -170,7 +200,7 @@ def run_training(state, progress):
     for tf in TRAIN_FRAMES:
         data = frame(state, tf, window)
         digest.update(data.to_csv().encode())
-    for name in ('training.py', 'agent.py'):
+    for name in ('training.py', 'agent.py', 'sessions.py'):
         digest.update(Path(__file__).with_name(name).read_bytes())
     fingerprint = digest.hexdigest()
     if state.get('training_fingerprint') == fingerprint:
@@ -182,6 +212,9 @@ def run_training(state, progress):
     Path('output').mkdir(exist_ok=True)
     dataset.to_csv('output/training_dataset_H1.csv', index_label='feature_available_utc')
     metrics, model = fit_and_evaluate(dataset, features)
+    if 'heldout_by_session' in metrics:
+        pd.DataFrame.from_dict(metrics['heldout_by_session'], orient='index').to_csv('output/session_evaluation.csv', index_label='session')
+        pd.DataFrame.from_dict(metrics['heldout_by_disjoint_session_regime'], orient='index').to_csv('output/session_regime_evaluation.csv', index_label='regime')
     metrics.update(window=window, fingerprint=fingerprint, model_trained=model is not None,
                    source=state['source'], primary_timeframe='H1', m15_used_for_model=False,
                    input_quality={tf:progress['frames'][tf] for tf in TRAIN_FRAMES})

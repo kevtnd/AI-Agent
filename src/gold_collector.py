@@ -131,6 +131,10 @@ def make_report(state, now, windows):
     report = {'source': 'Gold-API', 'symbol': 'XAU/USD spot', 'price_basis': 'provider spot',
               'generated_at_utc': now.isoformat(), 'tdi_verified': False, 'status': 'warming_up',
               'timeframes': {}, 'limitations': 'Provider OHLC; no M1 coverage or broker-feed equivalence claimed.'}
+    from sessions import session_features, REPORT_FLAGS
+    session_now = session_features(pd.DatetimeIndex([now])).iloc[0]
+    report['sessions_at_report_time'] = {flag.removeprefix('session_'):int(session_now[flag]) for flag in REPORT_FLAGS}
+    report['session_note'] = 'Research local-time windows; overlaps intentional; not broker trading hours.'
     for tf in FRAMES:
         expected = windows[tf]
         available = [state['bars'][tf][end.isoformat()] for _, end in expected
@@ -149,6 +153,8 @@ def make_report(state, now, windows):
                 raise RuntimeError('Nonfinite TDI after warmup')
             entry.update({k: float(last[k]) for k in fields})
             entry.update(status='ready', end_utc=data.index[-1].isoformat(), signal=str(last.signal))
+            closed_session = session_features(pd.DatetimeIndex([data.index[-1]])).iloc[0]
+            entry['sessions_at_candle_close'] = {flag.removeprefix('session_'):int(closed_session[flag]) for flag in REPORT_FLAGS}
         report['timeframes'][tf] = entry
     if all(x['status'] == 'ready' for x in report['timeframes'].values()):
         report.update(status='ready', tdi_verified=True)

@@ -100,3 +100,22 @@ Historical prices are stored in immutable SHA-referenced chunks of at most 400 c
 The model is **research-only**: `production_inference_enabled=false`, `auto_trading=false`. No spread/slippage/commission/position sizing or trade execution is modeled. Directional classification metrics are NOT PnL, drawdown or live trading results. No assumption of transaction-cost-adjusted profitability is made.
 
 The optional slow API-only one-year backfill remains disabled by default (`COLLECT_YEAR_VIA_GOLD_API=false`) because roughly 31,800 OHLC requests would take at least 166 days even if all eight calls/hour were allocated to history. HistData is used to bootstrap research instead; live Gold-API collection continues separately.
+
+## Asia, Europe/Frankfurt, London and New York sessions
+
+Session definitions are explicit OTC **research conventions**, not official exchange opening hours or a broker/holiday calendar. Endpoints are start-inclusive and end-exclusive, weekdays in each location:
+
+| Session | Local hours | Timezone |
+|---|---|---|
+| Asia / Tokyo proxy | 09:00–18:00 | Asia/Tokyo |
+| Europe / Frankfurt proxy | 08:00–17:00 | Europe/Berlin |
+| London | 08:00–17:00 | Europe/London |
+| New York | 08:00–17:00 | America/New_York |
+
+Europe-wide is the union of Frankfurt and London, not a fifth independent market. Each session has active/first-hour/last-hour flags and elapsed fraction. Additional interactions mark Asia–London, Frankfurt–London and London–New York overlaps. Local timezone conversion automatically handles British, European and US DST, including mismatch weeks. Tokyo has no DST.
+
+Training features are keyed to the decision timestamp (completed H1 END / next H1 start). They contain time information already known at that instant, not future session prices. The live collector reports session flags at report time separately from flags at each latest ready candle's close.
+
+Reports include per-session historical test metrics and sample counts, with a small-sample warning below 100 rows. Independent session groups overlap and MUST NOT be added together. The separate `heldout_by_disjoint_session_regime` table assigns each row to exactly one combination and its counts sum to the test population. A large Europe aggregate is not an extra independent confirmation of London/Frankfurt results.
+
+Fixed comparisons include the full model, a model without calendar features (sessions also excluded), a model without session features (other calendar features retained), and the training-frequency baseline. The historical holdout was already reported in the previous model version: these additional session results are exploratory, not a new untouched test. Fresh future data or a separately reserved evaluation period is required before treating an apparent improvement as confirmed. No best-session filter is selected from test results, and no session-specific trade execution is enabled.

@@ -78,6 +78,14 @@ class RegressionTests(unittest.TestCase):
             download_day('XAUUSD', day, 'BID', cache, session=session)
         self.assertEqual(session.get.call_count, 2)
 
+    def test_provider_503_error_is_not_misreported_as_429(self):
+        session = Mock()
+        session.get.return_value = Mock(status_code=503)
+        with tempfile.TemporaryDirectory() as cache, patch('agent.time.sleep'):
+            with self.assertRaisesRegex(RuntimeError, 'Dukascopy HTTP 503 after 2 attempts'):
+                download_day('XAUUSD', dt.date(2024, 1, 1), 'BID', cache, session=session, attempts=2)
+        self.assertEqual(session.get.call_count, 2)
+
     def test_stale_data_rejected(self):
         frame = prices(pd.date_range('2024-07-01T12:00Z', periods=2, freq='min'))
         with self.assertRaisesRegex(RuntimeError, 'Stale'):

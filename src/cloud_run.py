@@ -105,5 +105,7 @@ if __name__ == '__main__':
     try:
         main()
     except Exception as exc:
+        Path('output').mkdir(exist_ok=True)
+        Path('output/error.json').write_text(json.dumps({'status': 'failed', 'error': str(exc), 'generated_at_utc': pd.Timestamp.now(tz='UTC').isoformat(), 'source': 'Dukascopy', 'live_report_verified': False}, indent=2), encoding='utf-8')
         print(f'ERROR: {exc}', file=sys.stderr)
         sys.exit(1)

@@ -37,20 +37,23 @@ def decode_bi5(payload, day, scale=1000):
     return frame
 
 
-def download_day(symbol, day, side, cache, session=None, attempts=3):
+def download_day(symbol, day, side, cache, session=None, attempts=5):
     path = Path(cache) / symbol.upper() / str(day.year) / f'{day.month-1:02d}' / f'{day.day:02d}_{side}.bi5'
     # Current and previous UTC day may still be published or revised.
     stable = day < dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
     if path.exists() and stable:
         return decode_bi5(path.read_bytes(), day)
     s = session or requests.Session()
+    last_status = None
     for attempt in range(attempts):
         try:
             r = s.get(feed_url(symbol, day, side), timeout=20)
+            last_status = r.status_code
             if r.status_code == 404:
                 return None
             if r.status_code in (429, 500, 502, 503, 504):
-                time.sleep(2 ** attempt)
+                if attempt < attempts - 1:
+                    time.sleep(min(2 ** (attempt + 1), 30))
                 continue
             r.raise_for_status()
             if not r.content:
@@ -63,7 +66,7 @@ def download_day(symbol, day, side, cache, session=None, attempts=3):
             if attempt == attempts-1:
                 raise
             time.sleep(2 ** attempt)
-    raise RuntimeError('Data provider rate-limited; retry later')
+    raise RuntimeError(f'Dukascopy HTTP {last_status} after {attempts} attempts: {feed_url(symbol, day, side)}')
 
 
 def fetch_m1(symbol, start, end, cache):

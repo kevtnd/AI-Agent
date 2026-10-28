@@ -32,7 +32,7 @@ Never enter credentials in source files, commits, issue text, logs, or ChatGPT m
 
 Python 3.11, dependencies pinned in requirements.txt. Workflow runs pip check and unittest before fetching real data. Synthetic unit fixtures test decoding, Wilder seed, causality, both DST seasons, H4 boundaries, partial candles, stale data, cache refresh, and secret-safe Telegram errors. Unit fixtures are not live prices and are not backtest evidence.
 
-Artifacts (7-day retention): per-frame TDI CSVs and latest.json with UTC generation time, latest provider minute, source, side, indicators, coverage, and Telegram status. Reports can exist even if Telegram delivery failed; inspect the final job conclusion. A provider failure may leave no report.
+Artifacts (7-day retention): per-frame TDI CSVs and latest.json with UTC generation time, latest provider minute, source, side, indicators, coverage, and Telegram status. Reports can exist even if Telegram delivery failed; inspect the final job conclusion. A provider failure writes error.json with live_report_verified=false; it never fabricates prices. Transient HTTP 429/5xx errors are retried up to five times with bounded exponential waits.
 
 Local commands:
 

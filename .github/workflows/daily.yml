@@ -1,0 +1,48 @@
+name: XAUUSD daily research alert
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # UTC; 06:30 Asia/Ho_Chi_Minh the following day (Tuesday-Saturday).
+    - cron: '30 23 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: xauusd-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check dependency consistency
+        run: python -m pip check
+      - name: Unit tests (synthetic fixtures; not live results)
+        run: python -m unittest discover -s tests -v
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: dukascopy-xauusd-bid-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            dukascopy-xauusd-bid-v2-
+      - name: Real Dukascopy data and optional Telegram delivery
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LOOKBACK_DAYS: '120'
+        run: python src/cloud_run.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-report-${{ github.run_id }}
+          path: output/
+          retention-days: 7
+          if-no-files-found: warn

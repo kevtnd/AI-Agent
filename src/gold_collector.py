@@ -403,6 +403,15 @@ def main():
         'successful_requests_last_hour':len(state.get('successful_requests',[])),
         'reservations_by_key':{label:len(state['requests_by_key'][label]) for label,_ in keys},'attempts':attempts}
     report.update(requests_reserved=len(tasks), requests_in_quota_window=len(state['requests']), errors=errors)
+    report['collection_diagnostics'] = {
+        'report_only': report_only,
+        'available_budget_by_account': budgets,
+        'planned_requests': len(tasks),
+        'attempted_requests': len(attempts),
+        'idle_reason': ('report_only' if report_only else
+                        'account_quota_exhausted' if budget == 0 else
+                        'no_eligible_missing_intervals' if not tasks else None),
+    }
     report['telegram_status'] = 'not_due'
     # A first ready report, then the dedicated daily report cron; no hourly spam.
     due = report['status'] == 'ready' and (not state.get('last_report_date') or report_only)

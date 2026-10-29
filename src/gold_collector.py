@@ -15,7 +15,7 @@ from gold_api_check import fetch_ohlc, last_interval
 FRAMES = ('M15', 'H1', 'H4', 'D1')
 STATE_BRANCH = 'gold-data'
 STATE_PATH = 'data/gold_api_state.json'
-MAX_CALLS = 8  # Reserve two calls/hour for diagnostics or quota-window jitter.
+MAX_CALLS = 10  # Shared rolling-hour OHLC/history quota; durably reserved before use.
 TARGET = 60
 
 
@@ -86,41 +86,77 @@ def history_progress(state):
             'note': 'Lower bound only: live collection, scheduler delays and failures make actual completion slower.'}
 
 
+def acquisition_window(state, now):
+    """Fixed six-month start, advancing closed-hour end; never delete stored bars."""
+    end = last_interval('H1', now)[1]
+    window = state.get('acquisition_window')
+    if window is None:
+        window = {'start_utc': (end-pd.DateOffset(months=6)).isoformat(),
+                  'end_utc': end.isoformat(), 'period': 'at_least_six_months',
+                  'start_fixed': True, 'source': 'Gold-API'}
+        state['acquisition_window'] = window
+    else:
+        window['end_utc'] = max(pd.Timestamp(window['end_utc']), end).isoformat()
+    return window
+
+
+def acquisition_progress(state, now):
+    window = acquisition_window(state, now)
+    snapshot = dict(state, history_window=window)
+    result = history_progress(snapshot)
+    result['latest_closed_bar_utc'] = {
+        tf: max(state['bars'][tf], default=None) for tf in FRAMES}
+    result['oldest_closed_bar_utc'] = {
+        tf: min(state['bars'][tf], default=None) for tf in FRAMES}
+    result['continuous_coverage_claimed'] = False
+    return result
+
+
+def active_requests(state, now):
+    # Persisted reservations survive runner cancellation and include failures.
+    return [x for x in state.get('requests', [])
+            if (now-pd.Timestamp(x)).total_seconds() < 3605]
+
+
 def plan(state, now, budget):
-    initialize_history(state, now)
+    initialize_history(state, now)  # Preserve legacy research metadata.
+    window = acquisition_window(state, now)
     windows = {tf: desired_intervals(tf, now) for tf in FRAMES}
-    tasks, seen = [], set()
-    def add(tf, interval):
-        start, end = interval
-        key = (tf, end.isoformat())
-        if key not in seen and key[1] not in state['bars'][tf]:
-            seen.add(key)
-            tasks.append((tf, start, end))
     if budget <= 0:
         return [], windows
-    for tf in FRAMES:
-        for interval in windows[tf][:(4 if tf == 'M15' else 1)]:
-            add(tf, interval)
-    # Finish enough recent history for indicators, before year-scale training.
-    for i in range(TARGET):
-        for tf in FRAMES:
-            add(tf, windows[tf][i])
-        if len(tasks) >= budget:
-            return tasks[:budget], windows
-    if os.getenv('COLLECT_YEAR_VIA_GOLD_API', 'false') != 'true':
-        return tasks[:budget], windows
-    # Optional API-only year backfill; default bulk research uses HistData separately.
-    archive = {tf: history_intervals(tf, state['history_window']) for tf in ('H1','H4','D1')}
+    budget = min(budget, MAX_CALLS)
+    seen = set()
+    retries = state.setdefault('retry_after', {})
+    def missing(tf, interval):
+        key = (tf, interval[1].isoformat())
+        retry_key = tf + ':' + key[1]
+        if retry_key in retries and pd.Timestamp(retries[retry_key]) > now:
+            return False
+        if key in seen or key[1] in state['bars'][tf]:
+            return False
+        seen.add(key)
+        return True
+    # All newly completed bars first; 4 M15/hour + H1/H4/D1 as due.
+    live = [(tf, *interval) for tf in FRAMES
+            for interval in windows[tf][:(4 if tf == 'M15' else 1)]
+            if missing(tf, interval)]
+    # Reserve >=3/10 calls for backfill, even during sustained live gaps.
+    live_limit = min(7, max(1, budget-1)) if budget > 1 else 1
+    tasks = live[:live_limit]
+    # Rotate frame ordering across runs to prevent a small quota starving frames.
+    order = list(FRAMES)
+    offset = int(state.get('backfill_rotation', 0)) % len(order)
+    order = order[offset:]+order[:offset]
+    state['backfill_rotation'] = offset+1
+    archive = {tf: history_intervals(tf, window) for tf in order}
     for i in range(max(map(len, archive.values()))):
-        for tf, intervals in archive.items():
-            if i < len(intervals):
-                add(tf, intervals[i])
-        if len(tasks) >= budget:
-            return tasks[:budget], windows
-    for interval in history_intervals('M15', state['history_window']):
-        add('M15', interval)
-        if len(tasks) >= budget:
-            break
+        for tf in order:
+            if len(tasks) >= budget:
+                return tasks, windows
+            if i < len(archive[tf]) and missing(tf, archive[tf][i]):
+                tasks.append((tf, *archive[tf][i]))
+    # Once backfill catches up, spend remaining quota on outstanding live bars.
+    tasks.extend(live[live_limit:live_limit+budget-len(tasks)])
     return tasks[:budget], windows
 
 
@@ -161,6 +197,27 @@ def make_report(state, now, windows):
     return report
 
 
+def fetch_latest_quote(session, now):
+    """Public live-price endpoint, separate from the keyed OHLC/history quota."""
+    try:
+        response = session.get('https://api.gold-api.com/price/XAU', timeout=30)
+        response.raise_for_status()
+        data = response.json()
+        price = float(data['price'])
+        updated = pd.Timestamp(data['updatedAt'])
+        if data['symbol'] != 'XAU' or data.get('currency','USD') != 'USD' or not 0 < price < float('inf') or updated.tzinfo is None:
+            raise ValueError('Invalid quote')
+        age = (now-updated).total_seconds()
+        if age < -60:
+            raise ValueError('Future quote timestamp')
+        return {'source':'Gold-API', 'symbol':'XAU', 'currency':'USD', 'price':price,
+                'provider_updated_at_utc':updated.isoformat(), 'observed_at_utc':now.isoformat(),
+                'age_seconds':age, 'stale_over_120_seconds':age>120,
+                'kind':'point_quote_NOT_OHLC'}
+    except (requests.RequestException, ValueError, TypeError, KeyError):
+        raise RuntimeError('Gold-API live quote unavailable or invalid') from None
+
+
 def main():
     Path('output').mkdir(exist_ok=True)
     key = os.getenv('GOLD_API_KEY')
@@ -170,24 +227,15 @@ def main():
     backend = GitHubState()
     state = backend.load()
     report_only = os.getenv('REPORT_ONLY') == 'true'
-    # Wait briefly for rolling-window expiry when hourly scheduler jitter makes
-    # the next run a few seconds early; otherwise an entire collection hour
-    # would be skipped. Each wait is bounded to 60 seconds.
-    for _ in range(4):
-        state['requests'] = [x for x in state.get('requests', [])
-                             if (now - pd.Timestamp(x)).total_seconds() < 3605]
-        if report_only or len(state['requests']) < MAX_CALLS:
-            break
-        wait = (pd.Timestamp(min(state['requests'])) + pd.Timedelta(seconds=3606) - now).total_seconds()
-        if wait > 180:
-            break
-        time.sleep(max(1, min(wait, 60)))
-        now = pd.Timestamp.now(tz='UTC')
+    state['requests'] = active_requests(state, now)
     budget = 0 if report_only else max(0, MAX_CALLS - len(state['requests']))
     tasks, windows = plan(state, now, budget)
     # Reserve the entire batch durably BEFORE requests, so killed jobs cannot
     # silently forget quota usage. Unused reservations are conservative.
-    state['requests'].extend([now.isoformat()] * len(tasks))
+    reservation_start = len(state['requests'])
+    # Future placeholders cover the full job timeout if the runner is killed.
+    reserved_until = now+pd.Timedelta(minutes=12)
+    state['requests'].extend([reserved_until.isoformat()] * len(tasks))
     backend.save(state)
     errors = []
     with requests.Session() as session:
@@ -195,15 +243,35 @@ def main():
             try:
                 candle = fetch_ohlc(session, key, start, end)
                 state['bars'][tf][end.isoformat()] = candle
+                state.setdefault('retry_after', {}).pop(tf+':'+end.isoformat(), None)
             except RuntimeError as exc:
                 errors.append({'timeframe': tf, 'end_utc': end.isoformat(), 'error': str(exc)})
-                break
+                # Auth/rate-limit failures stop the batch. Interval-specific
+                # failures get a cooldown so they cannot block all backfill.
+                if any(code in str(exc) for code in ('HTTP 401', 'HTTP 403', 'HTTP 429')):
+                    break
+                state.setdefault('retry_after', {})[tf+':'+end.isoformat()] = (now+pd.Timedelta(hours=24)).isoformat()
             time.sleep(2)
+    # Use completion time for the entire batch: no next run can undercount
+    # calls made after the batch's original start timestamp.
+    completed_at = pd.Timestamp.now(tz='UTC').isoformat()
+    state['requests'][reservation_start:] = [completed_at] * len(tasks)
     backend.save(state)
     report = make_report(state, now, windows)
-    progress = history_progress(state)
+    if not report_only:
+        try:
+            with requests.Session() as quote_session:
+                observed = pd.Timestamp.now(tz='UTC')
+                quote = fetch_latest_quote(quote_session, observed)
+            state['latest_quote'] = quote
+            backend.save_document('data/quotes/'+observed.strftime('%Y-%m-%d/%H-%M-%S')+'.json', quote)
+            backend.save(state)
+        except RuntimeError as exc:
+            report['live_quote_error'] = str(exc)
+    report['latest_quote'] = state.get('latest_quote')
+    progress = acquisition_progress(state, now)
     report['history'] = progress
-    report['training'] = {'status':'separate_histdata_research_pipeline', 'data_branch':'histdata-research', 'source_mixing':False}
+    report['training'] = {'status':'paused_histdata_fetch_gold_api_collection_only', 'source_mixing':False}
     for tf in FRAMES:
         rows = list(state['bars'][tf].values())
         if rows:
@@ -225,6 +293,7 @@ def main():
             report['telegram_status'] = 'failed'
             report['telegram_error'] = str(exc)
             errors.append({'error': str(exc)})
+    backend.save_document('data/gold_collection_latest.json', report)
     Path('output/latest.json').write_text(json.dumps(report, indent=2, allow_nan=False), encoding='utf-8')
     print(json.dumps(report, indent=2, allow_nan=False))
     return 1 if errors else 0

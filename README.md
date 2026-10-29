@@ -164,3 +164,12 @@ Chronological calendar 60/20/20 and purged label horizons; minimum 100 validatio
 216 fixed configurations: BOS, CHoCH, CHoCH+EMA34/89, Crow trend+FVG, +EMA, +EMA/TDI; M5/M15/M30 entries; 3/5/8R targets; 60/180-minute timeouts; uncapped stops and independently simulated SL<=3 USD/oz policies. For FVG entries, Crow context uses M15 for M5, M30 for M15, and M30 for M30. FVG entries inherit causal first-retest/rejection rules; TDI is green/red alignment. Direct entries use opposite active swing stop; FVG uses distal zone edge, with assumed .20 USD/oz buffer. No artificial stop compression.
 
 Common calendar 60/20/20 split, purged label horizons; validation requires >=100 trades and positive expectancy/drawdown score, selection locked before test. Reused historical BID data and assumed costs .20/.50/1.00 USD/oz are exploratory simulations, not broker fills or actual returns. Reports and test trade CSVs are saved by the Crow workflow; no auto trading or live promotion.
+
+
+## Active collection policy: Gold-API only (2026-10-29)
+
+HistData fetch workflows are paused: weekly history schedule removed and all HistData research jobs require repository variable HISTDATA_FETCH_ENABLED=true to resume. Existing research data is retained. Gold-API collection runs at minutes 17 and 47 as scheduler catch-up attempts under ONE durable 10-request rolling-3605-second OHLC/history budget; these attempts do not each receive a separate quota. Errors and aborted batches consume reservations conservatively. External use of the same key is outside this ledger and may cause 429; collection then stops the batch.
+
+Gold-only acquisition has a fixed start six calendar months before activation and an advancing latest-closed-H1 end. M15/H1/H4/D1 existing bars are preserved, latest candles prioritized, at least three slots of a full 10-request batch reserved for recent-to-old backfill. Remaining missing intervals are retried with 24-hour cooldown for interval errors. Provider auth/quota failures stop immediately. Progress, latest/oldest saved timestamps and missing counts persist at gold-data:data/gold_collection_latest.json. Completion requires all expected intervals; sparse endpoints do not count as continuous coverage. No M1/M5/M30 coverage is claimed. This does not trigger HistData training or trading.
+
+Free OHLC returns one requested-range candle per call. Ten calls/hour is at most 240/day, before failures or live upkeep. Six months across four frames therefore takes months; no immediate completion is promised. GitHub schedule delivery can be delayed.

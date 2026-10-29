@@ -13,8 +13,8 @@ on:
       - requirements.txt
       - .github/workflows/daily.yml
   schedule:
-    - cron: '17 * * * *'
-    # Report only, 06:37 Vietnam Tuesday-Saturday; collector is hourly.
+    - cron: '17,47 * * * *'
+    # Report only, 06:37 Vietnam Tuesday-Saturday; collector retries twice/hour under ONE shared rolling-hour quota.
     - cron: '37 23 * * 1-5'
 permissions:
   contents: write
@@ -41,7 +41,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python src/telegram_check.py
-      - name: Collect real OHLC within free quota and report warmup honestly
+      - name: Collect real OHLC within shared rolling-hour quota and report warmup honestly
         env:
           GOLD_API_KEY: ${{ secrets.GOLD_API_KEY }}
           GH_STATE_TOKEN: ${{ github.token }}

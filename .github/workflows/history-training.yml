@@ -9,8 +9,6 @@ on:
       - src/sessions.py
       - src/state_store.py
       - .github/workflows/history-training.yml
-  schedule:
-    - cron: '43 3 * * 0'
 permissions:
   contents: write
 concurrency:
@@ -18,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   research:
+    if: vars.HISTDATA_FETCH_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

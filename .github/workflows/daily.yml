@@ -45,6 +45,7 @@ jobs:
         env:
           GOLD_API_KEY: ${{ secrets.GOLD_API_KEY }}
           GOLD_API_KEY_2: ${{ secrets.GOLD_API_KEY_2 }}
+          GOLD_ATH_START_UTC: "2026-01-28T00:00:00+00:00"
           GH_STATE_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

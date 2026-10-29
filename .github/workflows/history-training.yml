@@ -6,6 +6,7 @@ on:
     paths:
       - src/history_bulk.py
       - src/training.py
+      - src/daily_risk_lab.py
       - src/basket_lab.py
       - src/topdown_lab.py
       - tests/test_baskets.py

@@ -155,7 +155,7 @@ def plan(state, now, budget):
     windows = {tf: desired_intervals(tf, now) for tf in FRAMES}
     if budget <= 0:
         return [], windows
-    budget = min(budget, MAX_CALLS)
+    budget = min(budget, MAX_CALLS * 2)
     seen = set()
     retries = state.setdefault('retry_after', {})
     def missing(tf, interval):
@@ -261,14 +261,50 @@ def configured_keys(environ):
     return keys
 
 
-def collect_batch(session, state, tasks, keys, backend, now):
+def key_budgets(state, keys, now, latest_report=None):
+    """Separate-account ledgers, conservatively migrate unknown legacy usage."""
+    labels=[label for label,_ in keys]
+    if 'requests_by_key' not in state:
+        legacy=active_requests(state,now)
+        ledger={label:list(legacy) for label in labels}
+        # The last report identifies keys for the most recent legacy batch.
+        report=latest_report or {}
+        attempts=report.get('credential_rotation',{}).get('attempts',[])
+        batch_size=report.get('requests_reserved',0)
+        if legacy and batch_size and len(attempts)==batch_size:
+            stamp=max(legacy)
+            if legacy.count(stamp)==batch_size:
+                unknown=[x for x in legacy if x!=stamp]
+                for label in labels:
+                    ledger[label]=unknown+[stamp for a in attempts if a.get('key_label')==label]
+                state['successful_requests']=[{'at':stamp,'key_label':a['key_label']}
+                    for a in attempts if a.get('status')=='ok']
+        state['requests_by_key']=ledger
+    ledger=state['requests_by_key']
+    for label in labels:
+        ledger[label]=active_requests({'requests':ledger.get(label,[])},now)
+    return {label:max(0,MAX_CALLS-len(ledger[label])) for label in labels}
+
+
+def assign_keys(keys, budgets, cursor, count):
+    assigned=[];remaining=dict(budgets)
+    for _ in range(count):
+        for _ in range(len(keys)):
+            label=keys[cursor%len(keys)][0];cursor+=1
+            if remaining[label]>0:
+                assigned.append(label);remaining[label]-=1;break
+        else:break
+    return assigned
+
+
+def collect_batch(session, state, tasks, keys, backend, now, assignments=None):
     """Alternate credentials without multiplying an unverified account quota.
     Stop ALL keys on 429 rather than trying another key around a shared limit.
     """
     errors=[];attempts=[]
     cursor=int(state.get('key_cursor',0))
-    for tf,start,end in tasks:
-        label,key=keys[cursor % len(keys)]
+    for i,(tf,start,end) in enumerate(tasks):
+        label,key=keys[cursor % len(keys)] if assignments is None else next(k for k in keys if k[0]==assignments[i])
         cursor+=1
         state['key_cursor']=cursor
         # Save cursor before request, so restarts do not always choose key 1.
@@ -278,6 +314,7 @@ def collect_batch(session, state, tasks, keys, backend, now):
             state['bars'][tf][end.isoformat()]=candle
             state.setdefault('retry_after',{}).pop(tf+':'+end.isoformat(),None)
             attempts.append({'key_label':label,'timeframe':tf,'end_utc':end.isoformat(),'status':'ok'})
+            state.setdefault('successful_requests',[]).append({'at':pd.Timestamp.now(tz='UTC').isoformat(),'key_label':label})
         except RuntimeError as exc:
             error=str(exc)
             errors.append({'key_label':label,'timeframe':tf,'end_utc':end.isoformat(),'error':error})
@@ -297,22 +334,37 @@ def main():
     backend = GitHubState()
     state = backend.load()
     report_only = os.getenv('REPORT_ONLY') == 'true'
+    previous_report=None
+    if 'requests_by_key' not in state:
+        response=backend.request('GET','/contents/data/gold_collection_latest.json',params={'ref':backend.branch})
+        if response.status_code==200:
+            import base64
+            previous_report=json.loads(base64.b64decode(response.json()['content']))
+    budgets=key_budgets(state,keys,now,previous_report)
     state['requests'] = active_requests(state, now)
-    budget = 0 if report_only else max(0, MAX_CALLS - len(state['requests']))
+    budget = 0 if report_only else sum(budgets.values())
     tasks, windows = plan(state, now, budget)
     # Reserve the entire batch durably BEFORE requests, so killed jobs cannot
     # silently forget quota usage. Unused reservations are conservative.
+    assignments=assign_keys(keys,budgets,int(state.get('key_cursor',0)),len(tasks))
+    tasks=tasks[:len(assignments)]
     reservation_start = len(state['requests'])
+    key_starts={label:len(state['requests_by_key'][label]) for label,_ in keys}
     # Future placeholders cover the full job timeout if the runner is killed.
     reserved_until = now+pd.Timedelta(minutes=12)
     state['requests'].extend([reserved_until.isoformat()] * len(tasks))
+    for label in assignments:
+        state['requests_by_key'][label].append(reserved_until.isoformat())
     backend.save(state)
     with requests.Session() as session:
-        errors, attempts = collect_batch(session,state,tasks,keys,backend,now)
+        errors, attempts = collect_batch(session,state,tasks,keys,backend,now,assignments)
     # Use completion time for the entire batch: no next run can undercount
     # calls made after the batch's original start timestamp.
     completed_at = pd.Timestamp.now(tz='UTC').isoformat()
     state['requests'][reservation_start:] = [completed_at] * len(tasks)
+    for label,_ in keys:
+        state['requests_by_key'][label][key_starts[label]:]=[completed_at]*assignments.count(label)
+    state['successful_requests']=[x for x in state.get('successful_requests',[]) if (pd.Timestamp(completed_at)-pd.Timestamp(x['at'])).total_seconds()<3605]
     backend.save(state)
     report = make_report(state, now, windows)
     if not report_only:
@@ -334,7 +386,10 @@ def main():
         if rows:
             pd.DataFrame(rows).sort_values('end_utc').to_csv(Path('output') / f'{tf}_source_ohlc.csv', index=False)
     report['credential_rotation']={'configured_distinct_keys':len(keys),'next_key_label':keys[int(state.get('key_cursor',0)) % len(keys)][0],
-        'global_hourly_limit':MAX_CALLS,'quota_scope':'conservative_shared_until_independent_quota_documented','attempts':attempts}
+        'global_hourly_limit':MAX_CALLS*len(keys),'per_account_hourly_limit':MAX_CALLS,
+        'quota_scope':'separate_accounts_user_confirmed','independent_capacity_observed':len(state.get('successful_requests',[]))>MAX_CALLS,
+        'successful_requests_last_hour':len(state.get('successful_requests',[])),
+        'reservations_by_key':{label:len(state['requests_by_key'][label]) for label,_ in keys},'attempts':attempts}
     report.update(requests_reserved=len(tasks), requests_in_quota_window=len(state['requests']), errors=errors)
     report['telegram_status'] = 'not_due'
     # A first ready report, then the dedicated daily report cron; no hourly spam.

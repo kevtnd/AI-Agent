@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from gold_collector import desired_intervals, make_report, plan, acquisition_window, acquisition_progress, active_requests, MAX_CALLS, configured_keys, collect_batch, acquisition_stages
+from gold_collector import desired_intervals, make_report, plan, acquisition_window, acquisition_progress, active_requests, MAX_CALLS, configured_keys, collect_batch, acquisition_stages, key_budgets, assign_keys
 
 class CollectorTests(unittest.TestCase):
     def setUp(self):
@@ -96,6 +96,23 @@ class CollectorTests(unittest.TestCase):
             collect_batch(None,self.state,tasks,[('a','fixture')],Mock(),self.now)
         when=pd.Timestamp(next(iter(self.state['retry_after'].values())))
         self.assertEqual(when-self.now,pd.Timedelta(minutes=15))
+
+    def test_separate_account_budget_migration_is_conservative(self):
+        stamp=self.now.isoformat()
+        self.state['requests']=[stamp]*8
+        keys=[('a','fixture-a'),('b','fixture-b')]
+        report={'requests_reserved':8,'credential_rotation':{'attempts':[
+            {'key_label':k,'status':'ok'} for k in ['a','b']*4]}}
+        budgets=key_budgets(self.state,keys,self.now,report)
+        self.assertEqual(budgets,{'a':6,'b':6})
+        assigned=assign_keys(keys,budgets,0,12)
+        self.assertEqual(assigned.count('a'),6)
+        self.assertEqual(assigned.count('b'),6)
+        self.assertEqual(len(assign_keys(keys,{'a':0,'b':3},0,20)),3)
+
+    def test_unknown_legacy_usage_charged_to_both_accounts(self):
+        self.state['requests']=[self.now.isoformat()]*8
+        self.assertEqual(key_budgets(self.state,[('a','x'),('b','y')],self.now),{'a':2,'b':2})
 
     def test_sessions_skip_weekend_and_maintenance(self):
         for tf in ('M15', 'H1', 'H4', 'D1'):

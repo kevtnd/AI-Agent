@@ -110,8 +110,8 @@ def main():
                     parts={}
                     for k,name in enumerate(('development','validation','test')):
                         block=events[(events.entry_utc>=cuts[k])&(events.entry_utc<cuts[k+1])&(events.label_end<cuts[k+1])] if len(events) else events
-                        parts[name]=choose_nonoverlapping(block,np.ones(len(block)),.5) if len(block) else block
-                    val=trade_metrics(parts['validation'],.5)
+                        parts[name]=choose_nonoverlapping(block,np.ones(len(block)),.260) if len(block) else block
+                    val=trade_metrics(parts['validation'],.260)
                     score=val['expectancy_r']-.1*val['max_drawdown_r']/math.sqrt(val['trades']) if val['trades']>=100 else None
                     row={'strategy':strategy,'frame':f'M{minutes}','horizon':horizon,'rr':rr,'raw_signals':len(x),'eligible_events':len(events),'validation':val,'selection_score':score}
                     records.append(row);parts_all.append(parts)
@@ -120,14 +120,14 @@ def main():
     selected=max(qualified,key=lambda i:records[i]['selection_score']) if qualified else None
     for i,(r,parts) in enumerate(zip(records,parts_all)):
         r['selected_before_test']=i==selected
-        r['test_cost_sensitivity']={str(c):trade_metrics(parts['test'],c) for c in (.2,.5,1.)}
+        r['test_cost_sensitivity']={str(c):trade_metrics(parts['test'],c) for c in (.260,.5,1.)}
         # Fixed diagnostic subset, not a second chance for selection or strategy promotion.
         tight=parts['test']
         if len(tight):tight=tight[tight.stop_distance_price<=3.]
-        r['test_sl_at_most_3_usd_DIAGNOSTIC']=trade_metrics(tight,.5)
+        r['test_sl_at_most_3_usd_DIAGNOSTIC']=trade_metrics(tight,.260)
         if len(parts['test']):
             tr=parts['test'].copy();sf=session_features(pd.DatetimeIndex(tr.entry_utc));sf.index=tr.index
-            r['test_sessions_overlapping_DIAGNOSTIC']={c:trade_metrics(tr[sf[c].astype(bool)],.5) for c in REPORT_FLAGS}
+            r['test_sessions_overlapping_DIAGNOSTIC']={c:trade_metrics(tr[sf[c].astype(bool)],.260) for c in REPORT_FLAGS}
             tr.to_csv(out/f"{r['strategy']}_{r['frame']}_{r['horizon']}m_{r['rr']}R_test.csv",index=False)
     report={'kind':'exploratory_historical_BID_simulation_NOT_actual_returns','source':'HistData XAUUSD BID M1','window':manifest['history']['window'],
       'manifest_sha256':hashlib.sha256(Path('output/history_manifest.json').read_bytes()).hexdigest(),
@@ -145,7 +145,7 @@ def main():
       'stops':'zone distal edge or sweep-chain 7-bar extreme + .20 USD/oz; baseline confirmed swing',
       'exit':'3/5/8R or 60/180-minute timeout; complete future M1 horizon required; ties lose, stop gaps adverse',
       'selection':'common calendar 60/20/20, purge full horizon; at least 100 validation trades and positive expectancy-.1*DD/sqrt(n); lock before test; no test reselection'},
-      'limitations':['Fixed assumed costs .20/.50/1.00 USD/oz, not observed broker ASK/spread/fees/slippage.',
+      'limitations':['Fixed assumed costs .260/.50/1.00 USD/oz, not observed broker ASK/spread/fees/slippage.',
       '162 configurations and prior experiments create multiple-testing risk; test period reused, not fresh confirmation.',
       'Missing future minutes excluded, can bias results; no volume/order-flow evidence of institutional trading.',
       'SL<=3 diagnostic is post-selection subset of already nonoverlapping trades, not an independently simulated capped-stop policy.',

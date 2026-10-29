@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "status": "research_specification_not_backtest_result",
+  "source": "latest_user_instruction_2026-10-29",
+  "account_usd": 200,
+  "calibration": {
+    "spread_price": 0.26,
+    "pnl_usd_per_price_per_lot": 92.30769230769229,
+    "commission_additional_usd": 0,
+    "verified_contract": false,
+    "margin_model": false
+  },
+  "entry": {
+    "initial_lots": 0.03,
+    "structural_stop_max_price": 10,
+    "context": [
+      "D1",
+      "H4",
+      "H1",
+      "M30"
+    ],
+    "trigger": [
+      "M15",
+      "M5"
+    ],
+    "closed_candles_only": true,
+    "requirements": [
+      "causal support/resistance",
+      "rejection or hold confirmed by closed candle",
+      "TDI confirmation",
+      "trend or pullback classification"
+    ]
+  },
+  "scale_in": {
+    "max_adds_initial_experiment": 1,
+    "add_lots": [
+      0.02,
+      0.03
+    ],
+    "favorable_entry_distance_price": [
+      5,
+      6
+    ],
+    "same_absolute_stop": true,
+    "stop_widening": false,
+    "requires_fresh_closed_signal": true
+  },
+  "hedge": {
+    "research_only": true,
+    "lot_candidates": [
+      0.03,
+      0.06
+    ],
+    "max_cycles": 2,
+    "max_gross_lots": 0.12,
+    "require_regime_classification": [
+      "technical_pullback",
+      "confirmed_reversal"
+    ],
+    "classification_is_hypothesis_not_certainty": true,
+    "no_unlimited_doubling": true,
+    "keep_original_structural_invalidation": true
+  },
+  "exit_experiments": {
+    "rr": [
+      2,
+      3,
+      5
+    ],
+    "timeout_minutes": [
+      60,
+      180
+    ],
+    "variants": [
+      "fixed_shared_stop",
+      "opposite_SR_target",
+      "closed_structure_trailing"
+    ],
+    "stop_first_on_ambiguous_bar": true
+  },
+  "risk_comparison": {
+    "fixed_user_lots": true,
+    "matched_total_risk_control": true,
+    "daily_budget_new_value_authorized": false,
+    "report_costs_each_leg": true,
+    "required_metrics": [
+      "realized_pnl",
+      "mark_to_market_equity",
+      "intratrade_drawdown",
+      "MAE",
+      "MFE",
+      "gross_lots",
+      "net_lots",
+      "depletion",
+      "yearly_stability"
+    ]
+  },
+  "selection": {
+    "validation_only": true,
+    "reused_test_must_be_labeled": true,
+    "freeze_before_gold_api": true,
+    "hash_inputs_code_config": true
+  },
+  "implementation_status": "Specification recorded; execution engine and new results must be verified before claiming implementation or performance."
+}

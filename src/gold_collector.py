@@ -100,15 +100,46 @@ def acquisition_window(state, now):
     return window
 
 
-def acquisition_progress(state, now):
+def acquisition_stages(state, now):
     window = acquisition_window(state, now)
-    snapshot = dict(state, history_window=window)
-    result = history_progress(snapshot)
-    result['latest_closed_bar_utc'] = {
-        tf: max(state['bars'][tf], default=None) for tf in FRAMES}
-    result['oldest_closed_bar_utc'] = {
-        tf: min(state['bars'][tf], default=None) for tf in FRAMES}
-    result['continuous_coverage_claimed'] = False
+    if 'acquisition_stages' not in state:
+        anchor = pd.Timestamp(window['end_utc'])
+        month = anchor.normalize().replace(day=1)
+        state['acquisition_stages'] = [
+            {'name':'october_2026', 'start_utc':pd.Timestamp('2026-10-01T00:00Z').isoformat(),
+             'fixed_end_utc':pd.Timestamp('2026-11-01T00:00Z').isoformat()},
+            {'name':'three_months', 'start_utc':(anchor-pd.DateOffset(months=3)).isoformat()},
+            {'name':'six_months', 'start_utc':window['start_utc']}]
+    stages=[]
+    for item in state['acquisition_stages']:
+        end = pd.Timestamp(window['end_utc'])
+        if 'fixed_end_utc' in item:
+            end = min(end, pd.Timestamp(item['fixed_end_utc']))
+        stages.append(dict(item, end_utc=end.isoformat()))
+    # ATH must have a verified dated reference; a local-window maximum is not ATH.
+    ath_start = os.getenv('GOLD_ATH_START_UTC')
+    if ath_start:
+        anchor = pd.Timestamp(ath_start)
+        if anchor.tzinfo is None or anchor > pd.Timestamp(window['start_utc']):
+            raise ValueError('ATH start must be timezone-aware and no later than six-month start')
+        stages.append({'name':'ath_extension', 'start_utc':anchor.tz_convert('UTC').isoformat(),
+                       'end_utc':window['end_utc']})
+    return stages
+
+
+def acquisition_progress(state, now):
+    stages=acquisition_stages(state, now)
+    summaries=[]
+    for window in stages:
+        result=history_progress(dict(state, history_window=window))
+        summaries.append(dict(name=window['name'], **result))
+    result=dict(summaries[-1])
+    result['stages']=summaries
+    result['active_stage']=next((x['name'] for x in summaries if x['missing_requests']), 'all_configured_stages_complete')
+    result['ath_extension_status']='configured_verified_reference_required' if os.getenv('GOLD_ATH_START_UTC') else 'pending_verified_ATH_date'
+    result['latest_closed_bar_utc']={tf:max(state['bars'][tf],default=None) for tf in FRAMES}
+    result['oldest_closed_bar_utc']={tf:min(state['bars'][tf],default=None) for tf in FRAMES}
+    result['continuous_coverage_claimed']=False
     return result
 
 
@@ -148,13 +179,14 @@ def plan(state, now, budget):
     offset = int(state.get('backfill_rotation', 0)) % len(order)
     order = order[offset:]+order[:offset]
     state['backfill_rotation'] = offset+1
-    archive = {tf: history_intervals(tf, window) for tf in order}
-    for i in range(max(map(len, archive.values()))):
-        for tf in order:
-            if len(tasks) >= budget:
-                return tasks, windows
-            if i < len(archive[tf]) and missing(tf, archive[tf][i]):
-                tasks.append((tf, *archive[tf][i]))
+    for stage in acquisition_stages(state, now):
+        archive = {tf: history_intervals(tf, stage) for tf in order}
+        for i in range(max(map(len, archive.values()))):
+            for tf in order:
+                if len(tasks) >= budget:
+                    return tasks, windows
+                if i < len(archive[tf]) and missing(tf, archive[tf][i]):
+                    tasks.append((tf, *archive[tf][i]))
     # Once backfill catches up, spend remaining quota on outstanding live bars.
     tasks.extend(live[live_limit:live_limit+budget-len(tasks)])
     return tasks[:budget], windows
@@ -218,11 +250,49 @@ def fetch_latest_quote(session, now):
         raise RuntimeError('Gold-API live quote unavailable or invalid') from None
 
 
+def configured_keys(environ):
+    keys=[]
+    for name in ('GOLD_API_KEY', 'GOLD_API_KEY_2'):
+        value=environ.get(name, '').strip()
+        if value and value not in [v for _,v in keys]:
+            keys.append((name, value))
+    if not keys:
+        raise RuntimeError('Missing Gold-API repository secrets')
+    return keys
+
+
+def collect_batch(session, state, tasks, keys, backend, now):
+    """Alternate credentials without multiplying an unverified account quota.
+    Stop ALL keys on 429 rather than trying another key around a shared limit.
+    """
+    errors=[];attempts=[]
+    cursor=int(state.get('key_cursor',0))
+    for tf,start,end in tasks:
+        label,key=keys[cursor % len(keys)]
+        cursor+=1
+        state['key_cursor']=cursor
+        # Save cursor before request, so restarts do not always choose key 1.
+        backend.save(state)
+        try:
+            candle=fetch_ohlc(session,key,start,end)
+            state['bars'][tf][end.isoformat()]=candle
+            state.setdefault('retry_after',{}).pop(tf+':'+end.isoformat(),None)
+            attempts.append({'key_label':label,'timeframe':tf,'end_utc':end.isoformat(),'status':'ok'})
+        except RuntimeError as exc:
+            error=str(exc)
+            errors.append({'key_label':label,'timeframe':tf,'end_utc':end.isoformat(),'error':error})
+            attempts.append({'key_label':label,'timeframe':tf,'end_utc':end.isoformat(),'status':'failed'})
+            if any(code in error for code in ('HTTP 401','HTTP 403','HTTP 429')):
+                break
+            cooldown=pd.Timedelta(minutes=15) if 'network' in error or 'HTTP 5' in error else pd.Timedelta(hours=24)
+            state.setdefault('retry_after',{})[tf+':'+end.isoformat()]=(now+cooldown).isoformat()
+        time.sleep(2)
+    return errors,attempts
+
+
 def main():
     Path('output').mkdir(exist_ok=True)
-    key = os.getenv('GOLD_API_KEY')
-    if not key:
-        raise RuntimeError('Missing GOLD_API_KEY repository secret')
+    keys = configured_keys(os.environ)
     now = pd.Timestamp.now(tz='UTC')
     backend = GitHubState()
     state = backend.load()
@@ -237,21 +307,8 @@ def main():
     reserved_until = now+pd.Timedelta(minutes=12)
     state['requests'].extend([reserved_until.isoformat()] * len(tasks))
     backend.save(state)
-    errors = []
     with requests.Session() as session:
-        for tf, start, end in tasks:
-            try:
-                candle = fetch_ohlc(session, key, start, end)
-                state['bars'][tf][end.isoformat()] = candle
-                state.setdefault('retry_after', {}).pop(tf+':'+end.isoformat(), None)
-            except RuntimeError as exc:
-                errors.append({'timeframe': tf, 'end_utc': end.isoformat(), 'error': str(exc)})
-                # Auth/rate-limit failures stop the batch. Interval-specific
-                # failures get a cooldown so they cannot block all backfill.
-                if any(code in str(exc) for code in ('HTTP 401', 'HTTP 403', 'HTTP 429')):
-                    break
-                state.setdefault('retry_after', {})[tf+':'+end.isoformat()] = (now+pd.Timedelta(hours=24)).isoformat()
-            time.sleep(2)
+        errors, attempts = collect_batch(session,state,tasks,keys,backend,now)
     # Use completion time for the entire batch: no next run can undercount
     # calls made after the batch's original start timestamp.
     completed_at = pd.Timestamp.now(tz='UTC').isoformat()
@@ -271,11 +328,13 @@ def main():
     report['latest_quote'] = state.get('latest_quote')
     progress = acquisition_progress(state, now)
     report['history'] = progress
-    report['training'] = {'status':'paused_histdata_fetch_gold_api_collection_only', 'source_mixing':False}
+    report['training'] = {'status':'separate_histdata_research_enabled', 'source_mixing':False}
     for tf in FRAMES:
         rows = list(state['bars'][tf].values())
         if rows:
             pd.DataFrame(rows).sort_values('end_utc').to_csv(Path('output') / f'{tf}_source_ohlc.csv', index=False)
+    report['credential_rotation']={'configured_distinct_keys':len(keys),'next_key_label':keys[int(state.get('key_cursor',0)) % len(keys)][0],
+        'global_hourly_limit':MAX_CALLS,'quota_scope':'conservative_shared_until_independent_quota_documented','attempts':attempts}
     report.update(requests_reserved=len(tasks), requests_in_quota_window=len(state['requests']), errors=errors)
     report['telegram_status'] = 'not_due'
     # A first ready report, then the dedicated daily report cron; no hourly spam.

@@ -44,6 +44,7 @@ jobs:
       - name: Collect real OHLC within shared rolling-hour quota and report warmup honestly
         env:
           GOLD_API_KEY: ${{ secrets.GOLD_API_KEY }}
+          GOLD_API_KEY_2: ${{ secrets.GOLD_API_KEY_2 }}
           GH_STATE_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

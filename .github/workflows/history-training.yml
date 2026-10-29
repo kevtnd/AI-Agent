@@ -9,6 +9,8 @@ on:
       - src/sessions.py
       - src/state_store.py
       - .github/workflows/history-training.yml
+  schedule:
+    - cron: '43 3 * * *'
 permissions:
   contents: write
 concurrency:
@@ -16,7 +18,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   research:
-    if: vars.HISTDATA_FETCH_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -41,6 +42,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python src/history_bulk.py
+      - name: Recheck Crow and FVG SMC on the separate real HistData snapshot
+        env:
+          GH_STATE_TOKEN: ${{ github.token }}
+        run: |
+          python src/crow_lab.py
+          python src/smc_lab.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

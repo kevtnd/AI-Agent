@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from gold_collector import desired_intervals, make_report, plan, acquisition_window, acquisition_progress, active_requests, MAX_CALLS
+from gold_collector import desired_intervals, make_report, plan, acquisition_window, acquisition_progress, active_requests, MAX_CALLS, configured_keys, collect_batch, acquisition_stages
 
 class CollectorTests(unittest.TestCase):
     def setUp(self):
@@ -59,6 +59,43 @@ class CollectorTests(unittest.TestCase):
         progress=acquisition_progress(self.state,self.now)
         self.assertEqual(progress['frames'][tf]['collected'],0)
         self.assertGreater(progress['frames'][tf]['missing'],0)
+
+    def test_two_keys_alternate_and_cursor_survives_restart(self):
+        from unittest.mock import Mock
+        keys=configured_keys({'GOLD_API_KEY':'fixture-a','GOLD_API_KEY_2':'fixture-b'})
+        tasks,_=plan(self.state,self.now,4)
+        backend=Mock()
+        with patch('gold_collector.fetch_ohlc',return_value={'close':1}), patch('gold_collector.time.sleep'):
+            errors,attempts=collect_batch(None,self.state,tasks[:3],keys,backend,self.now)
+            self.assertFalse(errors)
+            self.assertEqual([x['key_label'] for x in attempts],['GOLD_API_KEY','GOLD_API_KEY_2','GOLD_API_KEY'])
+            _,more=collect_batch(None,self.state,tasks[3:],keys,backend,self.now)
+            self.assertEqual(more[0]['key_label'],'GOLD_API_KEY_2')
+        self.assertEqual(len(configured_keys({'GOLD_API_KEY':'same','GOLD_API_KEY_2':'same'})),1)
+
+    def test_shared_rate_limit_stops_all_keys(self):
+        from unittest.mock import Mock
+        tasks,_=plan(self.state,self.now,4)
+        with patch('gold_collector.fetch_ohlc',side_effect=RuntimeError('Gold-API HTTP 429')), patch('gold_collector.time.sleep'):
+            errors,attempts=collect_batch(None,self.state,tasks,[('a','fixture-a'),('b','fixture-b')],Mock(),self.now)
+        self.assertEqual(len(attempts),1)
+        self.assertEqual(len(errors),1)
+
+    def test_october_priority_and_stage_boundaries(self):
+        tasks,_=plan(self.state,self.now,10)
+        self.assertEqual([x['name'] for x in acquisition_stages(self.state,self.now)],['october_2026','three_months','six_months'])
+        self.assertTrue(all(start>=pd.Timestamp('2026-10-01T00:00Z') for tf,start,end in tasks))
+        p=acquisition_progress(self.state,self.now)
+        self.assertEqual(p['active_stage'],'october_2026')
+        self.assertEqual(p['ath_extension_status'],'pending_verified_ATH_date')
+
+    def test_network_retry_shorter_than_bad_interval_retry(self):
+        from unittest.mock import Mock
+        tasks,_=plan(self.state,self.now,1)
+        with patch('gold_collector.fetch_ohlc',side_effect=RuntimeError('Gold-API network request failed')), patch('gold_collector.time.sleep'):
+            collect_batch(None,self.state,tasks,[('a','fixture')],Mock(),self.now)
+        when=pd.Timestamp(next(iter(self.state['retry_after'].values())))
+        self.assertEqual(when-self.now,pd.Timedelta(minutes=15))
 
     def test_sessions_skip_weekend_and_maintenance(self):
         for tf in ('M15', 'H1', 'H4', 'D1'):

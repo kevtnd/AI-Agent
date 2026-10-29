@@ -173,3 +173,12 @@ HistData fetch workflows are paused: weekly history schedule removed and all His
 Gold-only acquisition has a fixed start six calendar months before activation and an advancing latest-closed-H1 end. M15/H1/H4/D1 existing bars are preserved, latest candles prioritized, at least three slots of a full 10-request batch reserved for recent-to-old backfill. Remaining missing intervals are retried with 24-hour cooldown for interval errors. Provider auth/quota failures stop immediately. Progress, latest/oldest saved timestamps and missing counts persist at gold-data:data/gold_collection_latest.json. Completion requires all expected intervals; sparse endpoints do not count as continuous coverage. No M1/M5/M30 coverage is claimed. This does not trigger HistData training or trading.
 
 Free OHLC returns one requested-range candle per call. Ten calls/hour is at most 240/day, before failures or live upkeep. Six months across four frames therefore takes months; no immediate completion is promised. GitHub schedule delivery can be delayed.
+
+
+## Updated policy 2026-10-29: two-key rotation and staged backfill
+
+This section supersedes the preceding pause policy. Actions injects GOLD_API_KEY and GOLD_API_KEY_2, deduplicates equal secret values and alternates distinct keys request by request with a durable cursor. The aggregate ledger remains 10 OHLC/history calls per rolling hour until independent quotas are documented; two keys are NOT assumed to grant 20 calls. All credentials stop together on 429. Transient network failures retry after 15 minutes; malformed interval errors after 24 hours. Primary hourly scheduling has a half-hour catch-up attempt under that same ledger.
+
+Backfill priority: October 2026 (only completed candles until Nov 1), trailing three months anchored at activation, six months from Apr 29, then ATH extension. Live candle upkeep continues. Every stage reports expected/collected/missing counts. No ATH date is invented: GOLD_ATH_START_UTC may be set to a verified timestamp at or before the six-month start; otherwise ATH extension reports pending_verified_ATH_date. A highest price in a limited downloaded window is not proof of global ATH.
+
+HistData history/training workflow is re-enabled daily and on deployment, and also runs Crow and FVG/SMC reconstruction research after building a validated real-price snapshot. HistData and Gold-API remain separate branches and reports. Other standalone research workflows remain manual opt-in. Backtests reusing the same test interval remain exploratory and never become live orders.

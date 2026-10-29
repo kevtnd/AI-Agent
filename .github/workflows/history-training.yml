@@ -9,6 +9,8 @@ on:
       - src/daily_risk_lab.py
       - src/basket_lab.py
       - src/topdown_lab.py
+      - src/emmanuel_mtf_lab.py
+      - tests/test_emmanuel_mtf.py
       - tests/test_baskets.py
       - tests/test_topdown.py
       - src/sessions.py
@@ -59,6 +61,7 @@ jobs:
           python src/basket_lab.py
           python src/topdown_lab.py
           python src/daily_risk_lab.py
+          python src/emmanuel_mtf_lab.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

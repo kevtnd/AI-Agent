@@ -13,7 +13,7 @@ on:
       - requirements.txt
       - .github/workflows/daily.yml
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '32 * * * *'
     # Report only, 06:37 Vietnam Tuesday-Saturday; collector retries twice/hour under ONE shared rolling-hour quota.
     - cron: '37 23 * * 1-5'
 permissions:

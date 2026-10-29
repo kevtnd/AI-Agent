@@ -19,7 +19,7 @@ def simulate_shared(ohlc,control,side,width,add_lot=0.,gap=5.,hedge_lot=0.,rr=3.
     base_risk=(.03*width+SPREAD*.03)*USD_PER_PRICE_LOT
     planned=(.03*width+add_lot*max(0.,width-gap)+SPREAD*(.03+add_lot+2*hedge_lot))*USD_PER_PRICE_LOT
     scale=base_risk/planned if risk_matched else 1.
-    cap=planned*scale;target=rr*base_risk*scale
+    cap=planned*scale;target=rr*cap
     legs=[];fees=0.;realized=0.;added=False;cycles=0;gross=0.;netmax=0.;mae=0.;mfe=0.;peak=0.;dd_bound=0.;events=[]
     def value(price):return realized-fees+sum(s*l*(price-e)*USD_PER_PRICE_LOT for _,s,l,e in legs)
     def opening(kind,sign,lots,price,i):
@@ -30,7 +30,7 @@ def simulate_shared(ohlc,control,side,width,add_lot=0.,gap=5.,hedge_lot=0.,rr=3.
         gross=max(gross,sum(x[2] for x in legs));netmax=max(netmax,abs(sum(x[1]*x[2] for x in legs)))
         events.append(dict(minute=i,event='open_'+kind,side=sign,lots=lots,price=price,shared_stop=stop));return True
     def finish(pnl,i,reason):
-        return dict(pnl_usd=float(pnl),net_r=float(pnl/base_risk/scale),exit_offset=i,reason=reason,core_legs=1+int(added),hedge_cycles=cycles,
+        return dict(pnl_usd=float(pnl),net_r=float(pnl/cap),exit_offset=i,reason=reason,core_legs=1+int(added),hedge_cycles=cycles,
           fees_usd=fees,peak_gross_lots=gross,peak_abs_net_lots=netmax,planned_loss_cap_usd=cap,initial_lots=.03*scale,
           shared_stop=stop,mae_ohlc_bound_usd=max(mae,-pnl,0.),mfe_ohlc_bound_usd=max(mfe,pnl,0.),max_intrabar_dd_bound_usd=max(dd_bound,peak-pnl),events=events)
     opening('core',side,.03,first,0)

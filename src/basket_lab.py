@@ -102,6 +102,16 @@ def metrics(trades):
       mean_hedge_cycles=float(trades.hedge_cycles.mean()),peak_gross_units=float(trades.peak_gross_units.max()))
 
 
+def yearly_diagnostics(parts):
+    blocks=[df.assign(split=split) for split,df in parts.items() if len(df)]
+    if not blocks:return {}
+    all_trades=pd.concat(blocks,ignore_index=True)
+    years=pd.to_datetime(all_trades.entry_utc,utc=True).dt.tz_convert('Asia/Ho_Chi_Minh').dt.year
+    return {str(year):dict(metrics(all_trades[years==year]),
+        split_counts={k:int(v) for k,v in all_trades.loc[years==year,'split'].value_counts().items()})
+        for year in sorted(years.unique())}
+
+
 def account_path(trades):
     """Fixed base 0.05 lot = 5oz assumption; no leverage/margin/stop-out model."""
     balance=200.;n=0;depleted=None
@@ -145,6 +155,8 @@ def main():
     eligible=[i for i,r in enumerate(summaries) if r['selection_score'] is not None and r['selection_score']>0]
     selected=max(eligible,key=lambda i:summaries[i]['selection_score']) if eligible else None
     for i,(r,parts) in enumerate(zip(summaries,parts_all)):
+        r['all_period_yearly_DIAGNOSTIC']=yearly_diagnostics(parts)
+        r['development_DIAGNOSTIC']=metrics(parts['development'])
         r['selected_before_test']=i==selected
         r['test_DIAGNOSTIC_REUSED_HISTORY']=metrics(parts['test'])
         r['test_account_fixed_base_005lot']=account_path(parts['test'])

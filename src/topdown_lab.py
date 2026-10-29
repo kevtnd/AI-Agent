@@ -8,7 +8,7 @@ from crow_lab import crow_structure
 from smc_lab import setup_features,candidates
 from dow_ema_lab import rule_bars
 from sniping_lab import load_real_m1,prepare_real_snapshot
-from basket_lab import METHODS,evaluate,metrics,account_path
+from basket_lab import METHODS,evaluate,metrics,account_path,yearly_diagnostics
 
 AGES={'D1':'4D','H4':'8h','H1':'2h','M30':'1h'}
 
@@ -77,16 +77,17 @@ def hierarchy_mask(attached,side,mode):
 
 def main():
     if not Path('output/history_manifest.json').exists():prepare_real_snapshot()
-    m1,manifest=load_real_m1();out=Path('output/topdown');out.mkdir(parents=True,exist_ok=True)
+    m1,manifest=load_real_m1(include_warmup=True);out=Path('output/topdown');out.mkdir(parents=True,exist_ok=True)
     entry={n:setup_features(rule_bars(m1,n)) for n in (5,15)}
     middle={tf:setup_features(rule_bars(m1,n)) for tf,n in [('H1',60),('M30',30)]}
     contexts={tf:macro_bars(m1,tf) for tf in ('D1','H4')}
     contexts.update({tf:decorate(b,b.valid) for tf,b in middle.items()})
-    start=m1.index.min();end=m1.index.max()+pd.Timedelta(minutes=1)
+    start=pd.Timestamp(manifest['history']['window']['start_utc']);end=pd.Timestamp(manifest['history']['window']['end_utc'])
     cuts=[start,start+(end-start)*.6,start+(end-start)*.8,end]
     rows=[];parts_all=[];funnels=[]
     for n,b in entry.items():
         raw=candidates(m1,b,'fvg_ema_tdi')
+        raw=raw[(raw.index>=start)&(raw.index<end)]
         attached=attach_context(raw.index,contexts)
         # Audit exactly which CLOSED candles were available at each candidate entry.
         audit=raw.join(attached)
@@ -113,12 +114,14 @@ def main():
     eligible=[i for i,r in enumerate(rows) if r['selection_score'] is not None and r['selection_score']>0]
     selected=max(eligible,key=lambda i:rows[i]['selection_score']) if eligible else None
     for i,(r,parts) in enumerate(zip(rows,parts_all)):
+        r['all_period_yearly_DIAGNOSTIC']=yearly_diagnostics(parts)
+        r['development_DIAGNOSTIC']=metrics(parts['development'])
         r['selected_before_test']=i==selected;r['test_DIAGNOSTIC_REUSED_HISTORY']=metrics(parts['test'])
         r['test_account_fixed_base_005lot']=account_path(parts['test'])
         for split in ('validation','test'):
             if len(parts[split]):parts[split].to_csv(out/f'{i:03d}_{split}_baskets.csv',index=False)
     report=dict(source='HistData_BID',kind='Exploratory_topdown_hierarchy_NOT_live_returns',window=manifest['history']['window'],
-        configuration_count=len(rows),qualified_on_validation=len(eligible),selected_before_test=selected,
+        warmup=manifest.get('warmup'),configuration_count=len(rows),qualified_on_validation=len(eligible),selected_before_test=selected,
         status='no_candidate_qualified' if selected is None else 'research_candidate_only',signal_funnels=funnels,
         context_quality={tf:dict(bars=len(b),valid=int(b.context_valid.sum())) for tf,b in contexts.items()},
         rules={'macro':'D1 and H4 EMA34/89 slopes AND close-only Crow N5 structure align with entry direction',
@@ -131,7 +134,7 @@ def main():
             'management':'reuse bounded basket rules: structural invalidation, net -1R, 180m timeout, <=3 core legs, <=2 hedge cycles; additions require hierarchy alignment',
             'selection':'>=100 validation baskets; positive expectancy-.1*DD/sqrt(n); chronological 60/20/20 and purged horizons'},
         limitations=['128 configurations and reused history; no untouched test or live efficacy claim.',
-            'D1 EMA89 needs 89 accepted daily bars; warmup reduces available samples. No external pre-window warmup imported.',
+            'Pre-evaluation HistData warmup initializes D1 EMA89; warmup trades are excluded. Invalid/missing context still blocks entries.',
             'Close-only Crow N5 delays structure; more agreement may produce too few trades.',
             '95% macro coverage permits incomplete OHLC context; quarantine and missing periods remain absent.',
             'BID-only, .50 USD/oz cost per leg; no actual ASK, slippage, swaps, margin or stop-out.',

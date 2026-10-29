@@ -61,43 +61,108 @@ def decode_month(payload, year, month):
     return data
 
 
+def archive_request(session, url):
+    page=session.get(url,timeout=30)
+    if page.status_code!=200:
+        raise RuntimeError(f'HistData page HTTP {page.status_code}')
+    form=re.search(r'<form[^>]+id="file_down"[\s\S]*?</form>',page.text)
+    if form is None:raise RuntimeError('HistData download form missing')
+    fields=dict(re.findall(r'<input[^>]+name="([^\"]+)"[^>]+value="([^\"]*)"',form.group()))
+    if fields.get('fxpair','').upper()!='XAUUSD':raise RuntimeError('Unexpected download instrument')
+    response=session.post(BASE+'/get.php',data=fields,headers={'Referer':url},timeout=60)
+    if response.status_code!=200 or not response.content.startswith(b'PK'):
+        raise RuntimeError(f'HistData archive unavailable HTTP {response.status_code}')
+    return response.content
+
+
+def split_year_archive(payload, year, cache):
+    """Preserve original annual ZIP; derive deterministic month ZIPs from exact CSV rows."""
+    with zipfile.ZipFile(io.BytesIO(payload)) as z:
+        names=[n for n in z.namelist() if n.lower().endswith('.csv')]
+        if len(names)!=1 or not names[0].upper().startswith(f'DAT_ASCII_XAUUSD_M1_{year}'):
+            raise ValueError('Unexpected HistData annual instrument/archive')
+        raw=z.read(names[0])
+    groups={}
+    for line in raw.splitlines(keepends=True):
+        if not line.strip():continue
+        if not line.startswith(str(year).encode()) or len(line)<15:
+            raise ValueError('Wrong year or invalid annual CSV line')
+        month=int(line[4:6])
+        if not 1<=month<=12:raise ValueError('Invalid annual month')
+        groups.setdefault(month,[]).append(line)
+    if not groups:raise ValueError('Empty annual archive')
+    cache=Path(cache);cache.mkdir(parents=True,exist_ok=True)
+    digest=hashlib.sha256(payload).hexdigest()
+    for month,lines in groups.items():
+        path=cache/f'XAUUSD-{year}{month:02d}.zip'
+        if path.exists():continue  # Never silently change a previously frozen raw snapshot.
+        buf=io.BytesIO()
+        with zipfile.ZipFile(buf,'w',compression=zipfile.ZIP_DEFLATED) as z:
+            info=zipfile.ZipInfo(f'DAT_ASCII_XAUUSD_M1_{year}{month:02d}.csv',date_time=(1980,1,1,0,0,0))
+            info.compress_type=zipfile.ZIP_DEFLATED
+            z.writestr(info,b''.join(lines))
+        # Validate before committing a derived monthly source to cache.
+        decode_month(buf.getvalue(),year,month)
+        path.write_bytes(buf.getvalue())
+        path.with_suffix('.provenance.json').write_text(json.dumps({'derived_from_annual_archive':f'XAUUSD-{year}.zip',
+            'annual_sha256':digest,'transform':'exact CSV row grouping by calendar month; no prices altered'}))
+
+
 def download_month(session, year, month, cache):
-    path = Path(cache) / f'XAUUSD-{year}{month:02d}.zip'
-    now = pd.Timestamp.now(tz='UTC')
-    stable = (year, month) < (now.year, now.month)
+    path=Path(cache)/f'XAUUSD-{year}{month:02d}.zip'
+    now=pd.Timestamp.now(tz='UTC');stable=(year,month)<(now.year,now.month)
+    annual=Path(cache)/f'XAUUSD-{year}.zip'
+    if stable and not path.exists() and annual.exists():
+        split_year_archive(annual.read_bytes(),year,cache)
     if stable and path.exists():
-        payload = path.read_bytes()
-        return decode_month(payload, year, month), hashlib.sha256(payload).hexdigest()
-    url = f'{BASE}/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/XAUUSD/{year}/{month}'
-    page = session.get(url, timeout=30)
-    if page.status_code != 200:
-        raise RuntimeError(f'HistData month page HTTP {page.status_code}: {year}-{month:02d}')
-    form = re.search(r'<form[^>]+id="file_down"[\s\S]*?</form>', page.text)
-    if form is None:
-        raise RuntimeError(f'HistData download form missing: {year}-{month:02d}')
-    fields = dict(re.findall(r'<input[^>]+name="([^"]+)"[^>]+value="([^"]*)"', form.group()))
-    if fields.get('fxpair', '').upper() != 'XAUUSD':
-        raise RuntimeError('Unexpected download form instrument')
-    result = session.post(BASE+'/get.php', data=fields, headers={'Referer':url}, timeout=60)
-    if result.status_code != 200 or not result.content.startswith(b'PK'):
-        raise RuntimeError(f'HistData download failed HTTP {result.status_code}: {year}-{month:02d}')
-    # Never log transient download-form tokens.
-    frame = decode_month(result.content, year, month)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(result.content)
-    return frame, hashlib.sha256(result.content).hexdigest()
+        payload=path.read_bytes()
+        return decode_month(payload,year,month),hashlib.sha256(payload).hexdigest()
+    url=f'{BASE}/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/XAUUSD/{year}/{month}'
+    try:
+        payload=archive_request(session,url)
+        frame=decode_month(payload,year,month)
+    except RuntimeError:
+        if year>=now.year:raise
+        # HistData often serves older years as a full-year ZIP, not monthly ZIPs.
+        payload=archive_request(session,f'{BASE}/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/XAUUSD/{year}')
+        annual.parent.mkdir(parents=True,exist_ok=True);annual.write_bytes(payload)
+        split_year_archive(payload,year,cache)
+        if not path.exists():raise RuntimeError(f'No month {year}-{month:02d} in annual archive')
+        payload=path.read_bytes();frame=decode_month(payload,year,month)
+    path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(payload)
+    return frame,hashlib.sha256(payload).hexdigest()
+
+
+def research_parameters():
+    years=int(os.getenv('HISTDATA_YEARS','3'))
+    warmup=int(os.getenv('HISTDATA_WARMUP_MONTHS','12'))
+    if not 1<=years<=10 or not 0<=warmup<=24:
+        raise ValueError('Unsupported history or warmup length')
+    return years,warmup
+
+
+def download_periods(now):
+    years,warmup=research_parameters()
+    return pd.period_range((now-pd.DateOffset(years=years,months=warmup+1)).strftime('%Y-%m'),
+                           now.strftime('%Y-%m'),freq='M')
+
+
+def research_window(m1, now, years):
+    cutoff=min(pd.Timestamp(now),m1.index.max()+pd.Timedelta(minutes=1))
+    _,end=last_interval('D1',cutoff)
+    while end.tz_convert('America/New_York').weekday() in (5,6):
+        end=(end.tz_convert('America/New_York').tz_localize(None)-pd.Timedelta(days=1)).tz_localize('America/New_York').tz_convert('UTC')
+    start=end-pd.DateOffset(years=years)
+    if m1.index.min()>start:
+        raise RuntimeError('Downloaded history does not cover requested calendar years')
+    return {'start_utc':start.isoformat(),'end_utc':end.isoformat(),
+            'period':f'{years}_calendar_years','years':years,'frozen':True}
 
 
 def build_state(m1, now):
-    # Select the latest complete NY session represented by the actual archive.
-    cutoff = min(pd.Timestamp(now), m1.index.max()+pd.Timedelta(minutes=1))
-    _, end = last_interval('D1', cutoff)
-    while end.tz_convert('America/New_York').weekday() in (5,6):
-        end = (end.tz_convert('America/New_York').tz_localize(None)-pd.Timedelta(days=1)).tz_localize('America/New_York').tz_convert('UTC')
-    start = end-pd.DateOffset(years=1)
-    if m1.index.min() > start:
-        raise RuntimeError('Downloaded history does not cover a complete calendar year')
-    window={'start_utc':start.isoformat(),'end_utc':end.isoformat(),'period':'one_calendar_year','frozen':True}
+    years,_=research_parameters()
+    window=research_window(m1,now,years)
+    start,end=map(pd.Timestamp,(window['start_utc'],window['end_utc']))
     state={'version':1,'source':'HistData','price_basis':'BID','bars':{tf:{} for tf in FRAMES},
            'requests':[],'history_window':window,'timezone_input':'fixed EST UTC-5; no DST'}
     progress={'window':window,'frames':{}}
@@ -130,7 +195,7 @@ def build_state(m1, now):
 
 def main():
     now=pd.Timestamp.now(tz='UTC')
-    months=pd.period_range((now-pd.DateOffset(years=1,months=1)).strftime('%Y-%m'), now.strftime('%Y-%m'),freq='M')
+    months=download_periods(now)
     frames=[]
     manifest=[]
     with requests.Session() as session:
@@ -140,7 +205,8 @@ def main():
             manifest.append({'month':str(period),'sha256_zip':digest,'m1_rows':len(frame),'identical_duplicate_rows_removed':frame.attrs.get('identical_duplicate_rows_removed',0),
                              'conflicting_minutes_quarantined':frame.attrs.get('conflicting_minutes_quarantined',0),
                              'conflicting_timestamps_utc':frame.attrs.get('conflicting_timestamps_utc',[]),
-                             'first_utc':frame.index.min().isoformat(),'last_utc':frame.index.max().isoformat()})
+                             'first_utc':frame.index.min().isoformat(),'last_utc':frame.index.max().isoformat(),
+                             'annual_provenance':json.loads(Path(f'cache/histdata/XAUUSD-{period.year}{period.month:02d}.provenance.json').read_text()) if Path(f'cache/histdata/XAUUSD-{period.year}{period.month:02d}.provenance.json').exists() else None})
             print(f'HistData {period}: {len(frame)} real M1 rows',flush=True)
             time.sleep(1)
     m1=pd.concat(frames).sort_index()
@@ -148,7 +214,12 @@ def main():
         raise RuntimeError('Duplicate M1 timestamps across archives')
     state,progress,quality=build_state(m1,now)
     output=Path('output');output.mkdir(exist_ok=True)
-    source_report={'source':'HistData','basis':'BID','files':manifest,'history':progress,'quality':quality,
+    years,warmup=research_parameters()
+    warmup_start=pd.Timestamp(progress['window']['start_utc'])-pd.DateOffset(months=warmup)
+    if m1.index.min()>warmup_start:
+        raise RuntimeError('Downloaded source does not cover requested warmup start')
+    source_report={'warmup':{'start_utc':warmup_start.isoformat(),'end_utc':progress['window']['start_utc'],
+                    'months':warmup,'excluded_from_performance':True},'source':'HistData','basis':'BID','files':manifest,'history':progress,'quality':quality,
                    'actual_latest_m1_utc':m1.index.max().isoformat(),'generated_at_utc':now.isoformat(),
                    'not_live_trading':True,'source_mixing':False}
     (output/'history_manifest.json').write_text(json.dumps(source_report,indent=2),encoding='utf-8')

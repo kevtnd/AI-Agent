@@ -203,9 +203,9 @@ def fit_candidate(name, events, features):
 def prepare_real_snapshot():
     import time
     import requests
-    from history_bulk import download_month, build_state
+    from history_bulk import download_month, build_state, download_periods, research_parameters
     now=pd.Timestamp.now(tz='UTC')
-    periods=pd.period_range((now-pd.DateOffset(years=1,months=1)).strftime('%Y-%m'),now.strftime('%Y-%m'),freq='M')
+    periods=download_periods(now)
     frames=[];files=[]
     with requests.Session() as session:
         for period in periods:
@@ -219,11 +219,15 @@ def prepare_real_snapshot():
     if not all(progress['frames'][tf]['accepted_for_research'] for tf in ('M15','H1','H4')):
         raise RuntimeError('Historical source failed research coverage gate')
     Path('output').mkdir(exist_ok=True)
-    Path('output/history_manifest.json').write_text(json.dumps({'source':'HistData','basis':'BID','files':files,
+    _,warmup=research_parameters()
+    warmup_start=pd.Timestamp(progress['window']['start_utc'])-pd.DateOffset(months=warmup)
+    if m1.index.min()>warmup_start:raise RuntimeError('Source does not cover requested warmup')
+    Path('output/history_manifest.json').write_text(json.dumps({'warmup':{'start_utc':warmup_start.isoformat(),
+        'end_utc':progress['window']['start_utc'],'months':warmup,'excluded_from_performance':True},'source':'HistData','basis':'BID','files':files,
         'history':progress,'quality':quality,'not_live_trading':True,'source_mixing':False}),encoding='utf-8')
 
 
-def load_real_m1():
+def load_real_m1(include_warmup=False):
     from history_bulk import decode_month
     manifest=json.loads(Path('output/history_manifest.json').read_text())
     frames=[]
@@ -235,7 +239,8 @@ def load_real_m1():
         frames.append(decode_month(payload,year,month))
     m1=pd.concat(frames).sort_index()
     window=manifest['history']['window']
-    m1=m1[(m1.index>=pd.Timestamp(window['start_utc']))&(m1.index<pd.Timestamp(window['end_utc']))]
+    begin=manifest.get('warmup',{}).get('start_utc',window['start_utc']) if include_warmup else window['start_utc']
+    m1=m1[(m1.index>=pd.Timestamp(begin))&(m1.index<pd.Timestamp(window['end_utc']))]
     if m1.index.has_duplicates:raise RuntimeError('Duplicate historical minutes')
     return m1,manifest
 

@@ -15,7 +15,7 @@ from crow_lab import crow_structure, crow_signals
 METHODS=('single','hedge_unhedge','pyramid','average_pullback')
 
 
-def simulate_path(ohlc, direction, side, width, method, rr=3., cost=.5):
+def simulate_path(ohlc, direction, side, width, method, rr=3., cost=.260):
     """One bounded basket; 1R=width per initial base exposure.
     Management direction is known from CLOSED M5/M15 candles at each minute open.
     Gross leg sizing: single/hedge core=1; scale-in thirds, <=1 total core.
@@ -88,7 +88,7 @@ def evaluate(m1, signals, control, method, rr, horizon, cap, cost, start, end):
         outcome=simulate_path(prices[p:p+horizon],dirs[p:p+horizon],int(r.signal_side),width,method,rr,cost)
         busy=idx[p+outcome['exit_offset']]+pd.Timedelta(minutes=1)
         rows.append(dict(entry_utc=t.isoformat(),exit_utc=busy.isoformat(),stop_distance_price=width,
-                         side=int(r.signal_side),pnl_fixed_base_005lot_usd=outcome['net_r']*width*5,**outcome))
+                         side=int(r.signal_side),pnl_fixed_base_005lot_usd=outcome['net_r']*width*(1.20/.260),**outcome))
     return pd.DataFrame(rows),excluded
 
 
@@ -113,7 +113,7 @@ def yearly_diagnostics(parts):
 
 
 def account_path(trades):
-    """Fixed base 0.05 lot = 5oz assumption; no leverage/margin/stop-out model."""
+    """User approximation: 0.05 lot PnL = 1.20/0.260 USD per price dollar; no leverage/margin/stop-out model."""
     balance=200.;n=0;depleted=None
     for r in trades.itertuples():
         if balance<=0:break
@@ -145,7 +145,7 @@ def main():
                         for horizon in (60,180):
                             parts={};excluded={}
                             for k,split in enumerate(('development','validation','test')):
-                                parts[split],excluded[split]=evaluate(m1,signals,hedge_control if method=='hedge_unhedge' else control,method,rr,horizon,cap,.5,cuts[k],cuts[k+1])
+                                parts[split],excluded[split]=evaluate(m1,signals,hedge_control if method=='hedge_unhedge' else control,method,rr,horizon,cap,.260,cuts[k],cuts[k+1])
                             v=metrics(parts['validation'])
                             score=v['expectancy_r']-.1*v['max_drawdown_r']/math.sqrt(v['trades']) if v['trades']>=100 else None
                             summaries.append(dict(setup=setup,frame=f'M{n}',method=method,rr=rr,horizon=horizon,
@@ -170,12 +170,12 @@ def main():
           'pyramid':'initial 1/3 base size, add 1/3 at +0.5R then +1R only on aligned closed candle, max three core legs',
           'average_pullback':'initial 1/3 base size, add 1/3 at -0.25R then -0.5R only on aligned closed candle, max three core legs; no martingale',
           'basket_exit':'original setup structural stop also hard-closes basket; net -1R including assumed round-trip fees or +3/+5R, 60/180-minute timeout; SL wins intraminute ties',
-          'cost':'0.50 USD/oz round-trip per opened leg, including every hedge; BID-only proxy',
+          'cost':'0.260 USD/oz round-trip per opened leg, including every hedge; BID-only proxy',
           'risk':'1R same width*base exposure per candidate entry across methods; gross hedge may double exposure; no unlimited adds',
           'selection':'60/20/20 calendar splits, full horizon purge, >=100 validation baskets and expectancy-.1*DD/sqrt(n)>0'},
         limitations=['Reused test interval and 128 configurations imply selection bias; no fresh out-of-sample confirmation.',
           'Unhedging and scaling rules are provisional interpretations, not user-confirmed discretionary rules.',
-          'BID OHLC lacks observed ASK, broker spreads, commissions, swaps, margin and stop-out; 0.05 lot assumes 100 oz/lot.',
+          'BID OHLC lacks observed ASK, broker spreads, commissions, swaps, margin and stop-out; 0.05 lot uses user approximation 1.20/0.260 USD per USD/oz; margin ignored, stop-out unverified.',
           'Basket thresholds are simplified cash-equivalent exits, not server-side guaranteed multi-leg fills.',
           'Hedge locks exposure while open; costs continue, and no-profit hedge is not a recovered loss.',
           'Primary cost assumption only; no promotion without spread/slippage stress testing and independent future quotes.',

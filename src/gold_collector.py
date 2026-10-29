@@ -264,7 +264,7 @@ def configured_keys(environ):
 def key_budgets(state, keys, now, latest_report=None):
     """Separate-account ledgers, conservatively migrate unknown legacy usage."""
     labels=[label for label,_ in keys]
-    if 'requests_by_key' not in state:
+    if state.get('account_quota_version') != 2:
         legacy=active_requests(state,now)
         ledger={label:list(legacy) for label in labels}
         # The last report identifies keys for the most recent legacy batch.
@@ -280,6 +280,7 @@ def key_budgets(state, keys, now, latest_report=None):
                 state['successful_requests']=[{'at':stamp,'key_label':a['key_label']}
                     for a in attempts if a.get('status')=='ok']
         state['requests_by_key']=ledger
+        state['account_quota_version']=2
     ledger=state['requests_by_key']
     for label in labels:
         ledger[label]=active_requests({'requests':ledger.get(label,[])},now)
@@ -335,11 +336,22 @@ def main():
     state = backend.load()
     report_only = os.getenv('REPORT_ONLY') == 'true'
     previous_report=None
-    if 'requests_by_key' not in state:
-        response=backend.request('GET','/contents/data/gold_collection_latest.json',params={'ref':backend.branch})
-        if response.status_code==200:
-            import base64
-            previous_report=json.loads(base64.b64decode(response.json()['content']))
+    if state.get('account_quota_version') != 2:
+        import base64
+        path='data/gold_collection_latest.json'
+        # Zero-request reports may overwrite the latest successful batch.
+        # Walk its committed history only during migration to recover key labels.
+        history=backend.request('GET','/commits',params={'sha':backend.branch,'path':path,'per_page':10})
+        if history.status_code==200:
+            for commit in history.json():
+                response=backend.request('GET','/contents/'+path,params={'ref':commit['sha']})
+                if response.status_code!=200:
+                    continue
+                candidate=json.loads(base64.b64decode(response.json()['content']))
+                attempts=candidate.get('credential_rotation',{}).get('attempts',[])
+                if attempts and len(attempts)==candidate.get('requests_reserved'):
+                    previous_report=candidate
+                    break
     budgets=key_budgets(state,keys,now,previous_report)
     state['requests'] = active_requests(state, now)
     budget = 0 if report_only else sum(budgets.values())

@@ -1,7 +1,10 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import unittest
 import numpy as np
 import pandas as pd
-from emmanuel_mtf_lab import indicators,attach_context
+from emmanuel_mtf_lab import indicators,attach_context,macro_indicators
 
 class EmmanuelMechanisms(unittest.TestCase):
     def fixture(self):
@@ -21,6 +24,12 @@ class EmmanuelMechanisms(unittest.TestCase):
     def test_flat_stochastic_is_unavailable(self):
         b=self.fixture();b[['open','high','low','close']]=100.;x=indicators(b)
         self.assertFalse(x.ready.any());self.assertFalse(np.isinf(x.k).any())
+    def test_macro_closures_do_not_destroy_observed_bar_warmup(self):
+        b=self.fixture();b['quality']=True;b['context_valid']=True
+        b.loc[b.index[::10],'quality']=False
+        x=macro_indicators(b)
+        self.assertTrue(x.ready.iloc[-1]);self.assertFalse(x.ready.iloc[-10])
+        self.assertFalse(x.loc[~b.quality,'ready'].any())
     def test_sr_does_not_include_current_extreme(self):
         b=self.fixture();x=indicators(b);b.loc[b.index[-1],'low']=-999
         self.assertEqual(x.support.iloc[-1],indicators(b).support.iloc[-1])

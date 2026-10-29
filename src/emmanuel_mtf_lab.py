@@ -31,6 +31,15 @@ def indicators(b):
     b['ready']=b.valid&b[['k','d','slope','separation','macd_signal','support','resistance']].notna().all(axis=1)
     return b
 
+def macro_indicators(macro):
+    # Scheduled closures and quarantined low-quality days are not zero-price candles.
+    # Compute over observed quality macro bars; invalid latest closes remain blocking rows.
+    b=macro.loc[macro.quality].copy()
+    b['valid']=b.context_valid
+    out=indicators(b).reindex(macro.index)
+    out.loc[~macro.quality,'ready']=False
+    return out
+
 def attach_context(base,context,minutes):
     cols=['ema_trend','tdi_side','k','d','macd_side','ready','slope']
     right=context[cols].copy();right['context_close']=right.index
@@ -75,13 +84,17 @@ def signals(m1,frames,n,mode,slope_min):
 def main():
     from sniping_lab import load_real_m1
     from dow_ema_lab import rule_bars
+    from topdown_lab import macro_bars
     from basket_lab import evaluate,metrics
     m1,manifest=load_real_m1(include_warmup=True)
     out=Path('output/emmanuel_mtf');out.mkdir(parents=True,exist_ok=True)
     fingerprint=hashlib.sha256(Path('output/history_manifest.json').read_bytes()+Path(__file__).read_bytes()+b'v1-003-10-single').hexdigest()
     if (out/'report.json').exists() and json.loads((out/'report.json').read_text()).get('fingerprint')==fingerprint:
         print('Unchanged snapshot/code/config; skipped');return
-    frames={n:indicators(rule_bars(m1,n)) for n in FRAMES}
+    frames={n:indicators(rule_bars(m1,n)) for n in FRAMES if n<240}
+    for n,tf in ((240,'H4'),(1440,'D1')):
+        macro=macro_bars(m1,tf)
+        frames[n]=macro_indicators(macro)
     start=pd.Timestamp(manifest['history']['window']['start_utc']);end=pd.Timestamp(manifest['history']['window']['end_utc'])
     cuts=[start,start+(end-start)*.6,start+(end-start)*.8,end];results=[];payload=[]
     for n in (5,15):
@@ -110,7 +123,7 @@ def main():
         r['selected_on_validation']=i==selected
         for split,rows in parts.items():pd.DataFrame(rows).to_csv(out/f'{i:03d}_{split}.csv',index=False)
     report=dict(fingerprint=fingerprint,sources=SOURCES,source='HistData BID only',window=manifest['history']['window'],configurations=len(results),selected=selected,qualified=len(eligible),results=results,
-      limitations=['Emmanuel-inspired formalization, not faithful original indicator/EA parity.','TDI from existing causal implementation; on-screen clock angle replaced by RSI points/bar.','Stochastic uses rawK SMA3 SMA3; broker low/high smoothing parity unverified.','MACD EMA2-EMA13 / SMA7; MACD3/5/5 recorded for audit only, not an enabled timing rule in v1.','UTC bins; broker NY-close/DST boundary sensitivity not yet modeled.','Warmup included only in features, never performance. Test period reused; no fresh temporal holdout.','Single 0.03 lot entry screening only. New shared-stop scale-in and martingale hedge NOT implemented here.','Account DD is realized, not full intraminute equity; margin excluded; gaps may exceed planned SL risk.'],auto_trading=False)
+      limitations=['Emmanuel-inspired formalization, not faithful original indicator/EA parity.','TDI from existing causal implementation; on-screen clock angle replaced by RSI points/bar.','Stochastic uses rawK SMA3 SMA3; broker low/high smoothing parity unverified.','MACD EMA2-EMA13 / SMA7; MACD3/5/5 recorded for audit only, not an enabled timing rule in v1.','D1/H4 use NY17-close with DST and >=95% expected trading-minute coverage; intraday UTC bins retained.','Warmup included only in features, never performance. Test period reused; no fresh temporal holdout.','Single 0.03 lot entry screening only. New shared-stop scale-in and martingale hedge NOT implemented here.','Account DD is realized, not full intraminute equity; margin excluded; gaps may exceed planned SL risk.'],auto_trading=False)
     (out/'report.json').write_text(json.dumps(report,indent=2,allow_nan=False))
     print(json.dumps({'emmanuel_configurations':len(results),'qualified':len(eligible),'selected':selected,'fingerprint':fingerprint}),flush=True)
 if __name__=='__main__':main()

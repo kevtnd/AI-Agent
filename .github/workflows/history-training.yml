@@ -10,6 +10,8 @@ on:
       - src/basket_lab.py
       - src/topdown_lab.py
       - src/emmanuel_mtf_lab.py
+      - src/shared_stop_lab.py
+      - tests/test_shared_stop.py
       - tests/test_emmanuel_mtf.py
       - tests/test_baskets.py
       - tests/test_topdown.py
@@ -62,6 +64,7 @@ jobs:
           python src/topdown_lab.py
           python src/daily_risk_lab.py
           python src/emmanuel_mtf_lab.py
+          python src/shared_stop_lab.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

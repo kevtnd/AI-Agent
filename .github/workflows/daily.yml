@@ -14,7 +14,8 @@ on:
       - .github/workflows/daily.yml
   schedule:
     - cron: '32 * * * *'
-    # Report only, 06:37 Vietnam Tuesday-Saturday; collector retries twice/hour under ONE shared rolling-hour quota.
+    # Report only at 06:37 Vietnam Tuesday-Saturday; collection uses two account ledgers.
+    # Recovery 2026-10-29: re-register schedule after >3h without collector progress.
     - cron: '37 23 * * 1-5'
 permissions:
   contents: write
@@ -41,7 +42,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python src/telegram_check.py
-      - name: Collect real OHLC within shared rolling-hour quota and report warmup honestly
+      - name: Collect real OHLC within separate per-account rolling-hour quotas
         env:
           GOLD_API_KEY: ${{ secrets.GOLD_API_KEY }}
           GOLD_API_KEY_2: ${{ secrets.GOLD_API_KEY_2 }}

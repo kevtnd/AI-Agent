@@ -6,6 +6,8 @@ on:
     paths:
       - src/history_bulk.py
       - src/training.py
+      - src/basket_lab.py
+      - tests/test_baskets.py
       - src/sessions.py
       - src/state_store.py
       - .github/workflows/history-training.yml
@@ -48,6 +50,7 @@ jobs:
         run: |
           python src/crow_lab.py
           python src/smc_lab.py
+          python src/basket_lab.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

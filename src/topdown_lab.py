@@ -106,7 +106,7 @@ def main():
                         parts={};excluded={}
                         for k,split in enumerate(('development','validation','test')):
                             parts[split],excluded[split]=evaluate(m1,signals,hedge if method=='hedge_unhedge' else control,
-                                    method,rr,180,cap,.5,cuts[k],cuts[k+1])
+                                    method,rr,180,cap,.260,cuts[k],cuts[k+1])
                         v=metrics(parts['validation']);score=v['expectancy_r']-.1*v['max_drawdown_r']/math.sqrt(v['trades']) if v['trades']>=100 else None
                         rows.append(dict(mode=mode,frame=f'M{n}',method=method,rr=rr,horizon=180,stop_cap_usd_per_oz=cap,
                             validation=v,selection_score=score,excluded=excluded));parts_all.append(parts)
@@ -137,8 +137,8 @@ def main():
             'Pre-evaluation HistData warmup initializes D1 EMA89; warmup trades are excluded. Invalid/missing context still blocks entries.',
             'Close-only Crow N5 delays structure; more agreement may produce too few trades.',
             '95% macro coverage permits incomplete OHLC context; quarantine and missing periods remain absent.',
-            'BID-only, .50 USD/oz cost per leg; no actual ASK, slippage, swaps, margin or stop-out.',
-            'Fixed-base .05 lot assumes 5oz; scale-in thirds are fractional illustrative sizes, broker lot-step feasibility unverified.',
+            'BID-only, .260 USD/oz cost per leg; no actual ASK, slippage, swaps, margin or stop-out.',
+            'Fixed-base .05 lot uses user approximation 1.20/.260 USD per USD/oz; scale-in thirds are fractional illustrative sizes, broker lot-step feasibility unverified.',
             'Report hierarchy does not change existing Gold-API acquisition frames; no M5/M30 Gold-API coverage claimed.'],
         auto_trading=False,results=rows)
     (out/'topdown_report.json').write_text(json.dumps(report,indent=2,allow_nan=False))

@@ -84,8 +84,8 @@ def main():
                         parts={}
                         for k,name in enumerate(('development','validation','test')):
                             block=events[(events.entry_utc>=cuts[k])&(events.entry_utc<cuts[k+1])&(events.label_end<cuts[k+1])] if len(events) else events
-                            parts[name]=choose_nonoverlapping(block,np.ones(len(block)),.5) if len(block) else block
-                        v=trade_metrics(parts['validation'],.5)
+                            parts[name]=choose_nonoverlapping(block,np.ones(len(block)),.260) if len(block) else block
+                        v=trade_metrics(parts['validation'],.260)
                         score=v['expectancy_r']-.1*v['max_drawdown_r']/math.sqrt(v['trades']) if v['trades']>=100 else None
                         rows.append({'strategy':strategy,'frame':f'M{n}','context_frame':f'M{context_n}' if 'fvg' in strategy else f'M{n}',
                           'stop_cap_usd_per_oz':cap,'horizon':horizon,'rr':rr,'raw_signals_before_cap':len(raw),'signals_after_cap':len(x),
@@ -95,11 +95,11 @@ def main():
     qualified=[i for i,r in enumerate(rows) if r['selection_score'] is not None and r['selection_score']>0]
     selected=max(qualified,key=lambda i:rows[i]['selection_score']) if qualified else None
     for i,(r,parts) in enumerate(zip(rows,all_parts)):
-        r['selected_before_test']=i==selected;r['test_cost_sensitivity']={str(c):trade_metrics(parts['test'],c) for c in (.2,.5,1.)}
+        r['selected_before_test']=i==selected;r['test_cost_sensitivity']={str(c):trade_metrics(parts['test'],c) for c in (.260,.5,1.)}
         tr=parts['test']
         if len(tr):
             flags=session_features(pd.DatetimeIndex(tr.entry_utc));flags.index=tr.index
-            r['test_sessions_overlapping_DIAGNOSTIC']={c:trade_metrics(tr[flags[c].eq(1)],.5) for c in REPORT_FLAGS}
+            r['test_sessions_overlapping_DIAGNOSTIC']={c:trade_metrics(tr[flags[c].eq(1)],.260) for c in REPORT_FLAGS}
             tr.to_csv(out/f'{i:03d}_test_trades.csv',index=False)
     report={'kind':'EX5_UNVERIFIED_Python_reconstruction_historical_BID_simulation_NOT_live_returns',
       'ex5_executed':False,'equivalence_to_ex5_verified':False,'source':'HistData XAUUSD BID M1','window':manifest['history']['window'],
@@ -114,7 +114,7 @@ def main():
       'selection':'common calendar 60/20/20 with full-horizon purge, validation >=100 trades, expectancy-.1*DD/sqrt(n)>0; lock before test'},
       'limitations':['Not the original EX5; equal-high tie handling, pivot replacement and gap/history initialization unverified.',
       'No MetaTrader runtime/buffer comparison or EX5 repaint verification performed.',
-      'BID only, costs .20/.50/1.00 USD/oz assumed, not observed broker ASK/spread/slippage/commission.',
+      'BID only, costs .260/.50/1.00 USD/oz assumed, not observed broker ASK/spread/slippage/commission.',
       '216 configurations plus past searches and reused test window imply substantial selection/overfit risk; future unseen quotes required.',
       'Incomplete future horizons excluded, may bias results; N=5 delays swing availability.',
       'Session diagnostics overlap and do not define a selected session policy.'], 'results':rows}

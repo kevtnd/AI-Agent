@@ -74,7 +74,7 @@ def parse_page(raw, url, thread):
         # Refuse to substitute page-wide text for a post when selectors change.
         author = node.select_one('.usernamedisplay__username, a.username, .username a, a.bigusername, .post_username a, .post_author a, [data-username]')
         author_name = (author.get('data-username') or author.get_text(' ', strip=True)) if author else None
-        date_node = node.select_one('time, .post_date, .postdate, .post_time')
+        date_node = node.select_one('time, .post_date, .postdate, .post_time, .threadpost-header__controllink--nolink')
         published = (date_node.get('datetime') or date_node.get_text(' ', strip=True)) if date_node else None
         quotes = []
         for quote in body.select('blockquote, .quote, .quote_container'):
@@ -92,8 +92,8 @@ def parse_page(raw, url, thread):
         if not text and not assets:
             continue
         tags = [name for name, pattern in TOPICS.items() if re.search(pattern, text, re.I)]
-        ordinal_node = node.select_one('[data-post-number], .post_number, .postcount')
-        ordinal_text = str(ordinal_node.get('data-post-number') or ordinal_node.get_text(' ', strip=True)) if ordinal_node else ''
+        ordinal_node = node.select_one('[data-post-number], [data-postnum], .post_number, .postcount')
+        ordinal_text = str(ordinal_node.get('data-post-number') or ordinal_node.get('data-postnum') or ordinal_node.get_text(' ', strip=True)) if ordinal_node else ''
         ordinal = re.search(r'#?([\d,]+)', ordinal_text)
         posts.append({'post_id': match[1], 'post_number': int(ordinal[1].replace(',', '')) if ordinal else None,
             'thread_id': thread['id'], 'thread_owner_configured': thread['owner'],
@@ -262,7 +262,7 @@ def build_index(root, state, cfg):
             if not parsed_path.exists():
                 continue
             record = json.loads(gzip.decompress(parsed_path.read_bytes()))
-            if not any(p.get('author') is None for p in record['posts']):
+            if not any(p.get('author') is None or p.get('post_number') is None or p.get('published_source_text') is None for p in record['posts']):
                 continue
             record['posts'] = parse_page(gzip.decompress(raw_path.read_bytes()), record['url'], thread)
             record['reparsed_at'] = stamp()

@@ -254,6 +254,19 @@ def main():
 
 
 def build_index(root, state, cfg):
+    # Repair legacy records from cached bytes; never refetch for parsing.
+    for thread in cfg['threads']:
+        for raw_path in (root / 'raw' / str(thread['id'])).glob('*.html.gz'):
+            page = raw_path.name.split('.')[0]
+            parsed_path = root / 'pages' / str(thread['id']) / (page + '.json.gz')
+            if not parsed_path.exists():
+                continue
+            record = json.loads(gzip.decompress(parsed_path.read_bytes()))
+            if not any(p.get('author') is None for p in record['posts']):
+                continue
+            record['posts'] = parse_page(gzip.decompress(raw_path.read_bytes()), record['url'], thread)
+            record['reparsed_at'] = stamp()
+            parsed_path.write_bytes(gzip.compress(json.dumps(record, ensure_ascii=False).encode()))
     rows = []
     for path in sorted((root / 'pages').glob('*/*.json.gz')):
         record = json.loads(gzip.decompress(path.read_bytes()))

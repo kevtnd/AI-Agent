@@ -1,0 +1,89 @@
+{
+  "reviewed_at": "2026-10-30T07:10:00+07:00",
+  "thread_id": 291622,
+  "pages": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "posts": [
+    621,
+    820
+  ],
+  "status": "visible_post_text_reviewed_images_and_attachment_code_pending",
+  "next_text_page": 42,
+  "notes": [
+    {
+      "page": 32,
+      "notes": "Big E #640 acknowledges bounce loss; no guaranteed bounce success. Member views on MTF filtering remain separate; Numb3rs compilation #637 lists txt/doc attachments pending inspection.",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=32"
+    },
+    {
+      "page": 33,
+      "notes": "Big E #643 strong green slope via clock analogy; #647 checks previous extremes, short/long trend, consolidation, candle size, momentum and Stoch. Cross and bounce separate; expected3–8candles is an author anecdote, not guaranteed horizon.",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=33"
+    },
+    {
+      "page": 34,
+      "notes": "Big E #665 requires candle color change plus TDI within1/2. Member #675 Stoch interpretation is not author answer; Numb3rs #676 lists TDI variants and Stoch slope code still pending.",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=34"
+    },
+    {
+      "page": 35,
+      "notes": "Big E #681 confirms Stoch direction, no mandatory Stoch crossover. #686 uses zoomed-out/normal chart for long/short trend and may reduce size if opposed; no mandatory six-timeframe consensus. #694 is copied third-party silver newsletter, not original TMS rule. #696 starts small; bounce chart images pending.",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=35"
+    },
+    {
+      "page": 36,
+      "notes": "Big E #701 describes wick rejection, same-level lows and TDI checkmark exit; chart pending. #718 distinguishes older conservative EMA-close setup from newer TDI-first entry. jrushing #707 and dila_shasha #711 MTF tactics are member adaptations.",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=36"
+    },
+    {
+      "page": 37,
+      "notes": "Big E #726 PA/TDI disagreement -> pass; #728 MTF checking optional/occasional for him, not required. #731 flat EMA/TDI and small candles warn no momentum. #733 candle-color/pullback exit is discretionary and chart-dependent.",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=37"
+    },
+    {
+      "page": 38,
+      "notes": "Big E #749 directly specifies his MA:5,shift3,exponential,typical. Retain chronology versus member shift2 templates. Training-exit image #746 and annotation debate pending; not faithful executable mapping yet.",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=38"
+    },
+    {
+      "page": 39,
+      "notes": "Big E #767/#769 explains early candle entry and forming-signal assessment. CRITICAL #776 retracts earlier late-entry chart annotation (references353); restores first-two-candles requirement. #779 waits after major red calendar news for calmer market. Robot #768 attachment is member-provided, not author endorsement.",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=39"
+    },
+    {
+      "page": 40,
+      "notes": "Big E #785 explicitly discusses in-progress candle entry, SL on reversal, no personal fixed TP. Closed-bar engine is a research adaptation, not exact intrabar replication. #794 member links separate robot thread292301; not inspected.",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=40"
+    },
+    {
+      "page": 41,
+      "notes": "Big E #802 rejects automated EA as his method; author belief, not controlled test. #808 says no personal trade log. EA mention not proof of verified implementation. User research models remain distinct from claimed exact-author system.",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=41"
+    }
+  ],
+  "supersedes_interpretations": [
+    {
+      "prior": "batch_20261030_pages12_21.json page18 candle3 possibility",
+      "new_evidence": "BigE #776 on page39 retracts late entry annotation referencing353; do not code a late-entry exception based on earlier caption."
+    }
+  ],
+  "speed_measurement": {
+    "whole_turn_first_fetch_utc": "2026-10-30T00:07:38Z",
+    "last_page_fetch_utc": "2026-10-30T00:10:00Z",
+    "text_pages_in_two_batches": 20,
+    "includes_all_synthesis": false,
+    "sustained_one_hour_maximum_verified": false
+  },
+  "skills_synchronization": "Repository ledger saved; personal skill coverage update pending",
+  "performance_claims_verified": false
+}

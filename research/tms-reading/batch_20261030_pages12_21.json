@@ -1,0 +1,129 @@
+{
+  "reviewed_at": "2026-10-30",
+  "thread_id": 291622,
+  "batch_pages": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "post_range": [
+    221,
+    420
+  ],
+  "status": "visible_post_text_reviewed_images_and_attachment_code_pending",
+  "next_text_page": 22,
+  "images_reviewed": [],
+  "attachments_inspected": [],
+  "schedule_request": {
+    "requested_minutes": 15,
+    "status": "unsupported_by_ChatGPT_automations_minimum_hourly_existing_schedule_unchanged"
+  },
+  "page_notes": [
+    {
+      "page": 12,
+      "posts": [
+        221,
+        240
+      ],
+      "notes": "Member template EMA/SMA and shift disagreement; member exits and news anecdotes are not original author rules."
+    },
+    {
+      "page": 13,
+      "posts": [
+        241,
+        260
+      ],
+      "notes": "Snarlyjack #247/#253 uses one H4 chart, EMA5 typical shift3; 2scoops #248 prefers new-bar checking. Broker feed/cross discrepancies unresolved."
+    },
+    {
+      "page": 14,
+      "posts": [
+        261,
+        280
+      ],
+      "notes": "Big E #261: TDI primary; HA size, Stoch disagreement, consolidation and nearby SR matter. #270 permits intrabar exit; #274 says a TDI tweak is warning, not compulsory exit; #276 inspects candle shrinkage/wicks/SR/TDI extrema."
+    },
+    {
+      "page": 15,
+      "posts": [
+        281,
+        300
+      ],
+      "notes": "Big E #285 cautions against complicating method; #293 describes personal FXDD/session practice. SpongeWorthy #290 introduces separate green/yellow pullback method. Chart and claims unverified."
+    },
+    {
+      "page": 16,
+      "posts": [
+        301,
+        320
+      ],
+      "notes": "Big E #307 explicitly does not require price crossing EMA5 for entry; #309 permits pullback toward EMA if PA remains strong and TDI exit not triggered. Moldsz #304 is the member D1/H4/H1 to M15 compass; Forexcube #306 is the member multi-frame/intermediate-hedge variant."
+    },
+    {
+      "page": 17,
+      "posts": [
+        321,
+        340
+      ],
+      "notes": "Big E #327 distinguishes early timing/re-entry. #336 points to Craig Harris Stochastics Method page246/post3676 onward. #338 likes short near68/long near32, not an obligatory level gate. 33drifter #334 and dobbie11 #325 have separate filters."
+    },
+    {
+      "page": 18,
+      "posts": [
+        341,
+        360
+      ],
+      "notes": "Big E #342/#345 chart captions allow entries above68; #351 calls strong candle3 a possible entry, qualifying strict candle1/2 simplification. #360 notes no red/green cross yet with Stoch confirming. These chart-dependent examples require image review before coding exceptions. Thunderwolf #346 distinguishes standard HA from smoothed HA."
+    },
+    {
+      "page": 19,
+      "posts": [
+        361,
+        380
+      ],
+      "notes": "SpongeWorthy #371 explicitly separates green crossing yellow before red pullback method from Big E5-method. Members discuss late entry, flat TDI and broker mismatch. Questions are not original author answers."
+    },
+    {
+      "page": 20,
+      "posts": [
+        381,
+        400
+      ],
+      "notes": "Member prof8t rejects late/weak/different-color examples. Member comments about intrabar flip-flops and losses are not new Big E rules; no original-author model update."
+    },
+    {
+      "page": 21,
+      "posts": [
+        401,
+        420
+      ],
+      "notes": "MACD template #410 is unimak, not Big E or Emmanuel. KumoDragon #411 and cce #418 argue to keep that variant separate. cce #412 says forming-bar fluctuation versus closed-bar stability; source-code replay still required."
+    }
+  ],
+  "implementation_implications": [
+    "Keep original lane versus user MTF/SR/EMA34/89 management adaptation separate.",
+    "No mandatory EMA5 price cross or mandatory six-frame consensus attributed to Big E.",
+    "Treat candle3 exceptions as chart-dependent unresolved evidence.",
+    "Do not infer executable intrabar TDI history from completed OHLC.",
+    "No performance conclusion or parameter reselection from this reading."
+  ],
+  "sources": [
+    "https://www.forexfactory.com/thread/291622-trading-made-simple?page=12",
+    "https://www.forexfactory.com/thread/291622-trading-made-simple?page=13",
+    "https://www.forexfactory.com/thread/291622-trading-made-simple?page=14",
+    "https://www.forexfactory.com/thread/291622-trading-made-simple?page=15",
+    "https://www.forexfactory.com/thread/291622-trading-made-simple?page=16",
+    "https://www.forexfactory.com/thread/291622-trading-made-simple?page=17",
+    "https://www.forexfactory.com/thread/291622-trading-made-simple?page=18",
+    "https://www.forexfactory.com/thread/291622-trading-made-simple?page=19",
+    "https://www.forexfactory.com/thread/291622-trading-made-simple?page=20",
+    "https://www.forexfactory.com/thread/291622-trading-made-simple?page=21"
+  ]
+}

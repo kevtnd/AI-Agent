@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-10-30T04:35:12.901210+00:00",
+  "unique_posts": 4000,
+  "focus_posts": 0,
+  "topics": {
+    "entry": 789,
+    "exit": 317,
+    "trend": 507,
+    "support_resistance": 248,
+    "tdi": 844,
+    "stochastic": 206,
+    "macd": 11,
+    "management": 403,
+    "data_quality": 168
+  },
+  "authors": {
+    "eelfranz": 0,
+    "emmanuel7788": 0
+  },
+  "assets_discovered": 837,
+  "asset_contents_reviewed": 0,
+  "rules_verified": false,
+  "complete": false,
+  "filter_note": "Keyword tags only; negation, quotations and author intent require review."
+}

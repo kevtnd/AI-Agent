@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "threads": [
+    {"id": 291622, "slug": "trading-made-simple", "max_page": 7616, "owner": "eelfranz", "priority_pages": [5893, 6227]},
+    {"id": 917569, "slug": "trading-made-simpler", "max_page": 601, "owner": "RobinHood", "priority_pages": [1]}
+  ],
+  "focus_authors": ["eelfranz", "emmanuel7788"],
+  "max_pages_per_run": 200,
+  "delay_seconds": 3,
+  "max_minutes": 11,
+  "retry_fraction": 0.1,
+  "attachment_downloads_per_run": 8,
+  "max_asset_bytes": 10000000
+}

@@ -1,0 +1,51 @@
+name: TMS corpus cache
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths: ['research/tms-agent/**', '.github/workflows/tms-corpus.yml']
+permissions:
+  contents: write
+concurrency:
+  group: tms-corpus
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+      - uses: actions/checkout@v4
+        with:
+          ref: tms-corpus
+          path: corpus-store
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install collector dependencies
+        run: python -m pip install -r source/research/tms-agent/requirements.txt
+      - name: Offline parser and safety checks
+        run: python -m unittest discover -s source/research/tms-agent -p 'test_*.py' -v
+      - name: Collect and index cache
+        run: python source/research/tms-agent/corpus_agent.py --config source/research/tms-agent/config.json --store corpus-store
+      - name: Persist cursor, cache and diagnostics
+        if: always()
+        working-directory: corpus-store
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add state.json latest_run.json raw pages index assets assets.json 2>/dev/null || git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Checkpoint TMS corpus cache [skip ci]"
+            git push origin HEAD:tms-corpus
+          fi
+      - name: Run summary
+        if: always()
+        run: |
+          if [ -f corpus-store/latest_run.json ]; then
+            cat corpus-store/latest_run.json >> "$GITHUB_STEP_SUMMARY"
+          fi

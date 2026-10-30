@@ -72,7 +72,7 @@ def parse_page(raw, url, thread):
         if body is None:
             continue
         # Refuse to substitute page-wide text for a post when selectors change.
-        author = node.select_one('a.username, .username a, a.bigusername, .post_username a, .post_author a, [data-username]')
+        author = node.select_one('.usernamedisplay__username, a.username, .username a, a.bigusername, .post_username a, .post_author a, [data-username]')
         author_name = (author.get('data-username') or author.get_text(' ', strip=True)) if author else None
         date_node = node.select_one('time, .post_date, .postdate, .post_time')
         published = (date_node.get('datetime') or date_node.get_text(' ', strip=True)) if date_node else None

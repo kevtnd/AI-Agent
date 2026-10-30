@@ -1,0 +1,60 @@
+{
+  "as_of": "2026-10-30",
+  "basis": "User instruction and prior run reports; no fresh access attempts in this update",
+  "forward_page": 52,
+  "partial_text_pages": [
+    42,
+    43,
+    48,
+    49,
+    50,
+    51
+  ],
+  "blocked_pages": [
+    {
+      "page": 44,
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=44",
+      "status": "blocked_from_prior_runs",
+      "http_status": null,
+      "error": "Access errors reported by previous runs; precise HTTP code not established",
+      "next_action": "Retry later without blocking forward reading"
+    },
+    {
+      "page": 45,
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=45",
+      "status": "blocked_from_prior_runs",
+      "http_status": null,
+      "error": "Access errors reported by previous runs; precise HTTP code not established",
+      "next_action": "Retry later without blocking forward reading"
+    },
+    {
+      "page": 46,
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=46",
+      "status": "blocked_from_prior_runs",
+      "http_status": null,
+      "error": "Access errors reported by previous runs; precise HTTP code not established",
+      "next_action": "Retry later without blocking forward reading"
+    },
+    {
+      "page": 47,
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=47",
+      "status": "blocked_from_prior_runs",
+      "http_status": null,
+      "error": "Access errors reported by previous runs; precise HTTP code not established",
+      "next_action": "Retry later without blocking forward reading"
+    }
+  ],
+  "policy": {
+    "continue_on_page_error": true,
+    "count_blocked_as_read": false,
+    "retry_budget_fraction": 0.1,
+    "backoff_hours": [
+      1,
+      4,
+      12,
+      24
+    ],
+    "respect_retry_after": true,
+    "gold_api_429_stops_entire_batch": true
+  }
+}

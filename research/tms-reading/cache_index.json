@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-30",
+  "kind": "reviewed_summary_cache_not_full_source",
+  "policy": "Read compact cache first; fetch only missing source or disputed rule. Never claim summary cache equals inspected chart/code.",
+  "text_pages": [
+    {
+      "page": 12,
+      "posts": [
+        221,
+        240
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Member template EMA/SMA and shift disagreement; member exits and news anecdotes are not original author rules.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=12",
+      "batch": "batch_20261030_pages12_21.json"
+    },
+    {
+      "page": 13,
+      "posts": [
+        241,
+        260
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Snarlyjack #247/#253 uses one H4 chart, EMA5 typical shift3; 2scoops #248 prefers new-bar checking. Broker feed/cross discrepancies unresolved.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=13",
+      "batch": "batch_20261030_pages12_21.json"
+    },
+    {
+      "page": 14,
+      "posts": [
+        261,
+        280
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #261: TDI primary; HA size, Stoch disagreement, consolidation and nearby SR matter. #270 permits intrabar exit; #274 says a TDI tweak is warning, not compulsory exit; #276 inspects candle shrinkage/wicks/SR/TDI extrema.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=14",
+      "batch": "batch_20261030_pages12_21.json"
+    },
+    {
+      "page": 15,
+      "posts": [
+        281,
+        300
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #285 cautions against complicating method; #293 describes personal FXDD/session practice. SpongeWorthy #290 introduces separate green/yellow pullback method. Chart and claims unverified.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=15",
+      "batch": "batch_20261030_pages12_21.json"
+    },
+    {
+      "page": 16,
+      "posts": [
+        301,
+        320
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #307 explicitly does not require price crossing EMA5 for entry; #309 permits pullback toward EMA if PA remains strong and TDI exit not triggered. Moldsz #304 is the member D1/H4/H1 to M15 compass; Forexcube #306 is the member multi-frame/intermediate-hedge variant.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=16",
+      "batch": "batch_20261030_pages12_21.json"
+    },
+    {
+      "page": 17,
+      "posts": [
+        321,
+        340
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #327 distinguishes early timing/re-entry. #336 points to Craig Harris Stochastics Method page246/post3676 onward. #338 likes short near68/long near32, not an obligatory level gate. 33drifter #334 and dobbie11 #325 have separate filters.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=17",
+      "batch": "batch_20261030_pages12_21.json"
+    },
+    {
+      "page": 18,
+      "posts": [
+        341,
+        360
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #342/#345 chart captions allow entries above68; #351 calls strong candle3 a possible entry, qualifying strict candle1/2 simplification. #360 notes no red/green cross yet with Stoch confirming. These chart-dependent examples require image review before coding exceptions. Thunderwolf #346 distinguishes standard HA from smoothed HA.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=18",
+      "batch": "batch_20261030_pages12_21.json"
+    },
+    {
+      "page": 19,
+      "posts": [
+        361,
+        380
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "SpongeWorthy #371 explicitly separates green crossing yellow before red pullback method from Big E5-method. Members discuss late entry, flat TDI and broker mismatch. Questions are not original author answers.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=19",
+      "batch": "batch_20261030_pages12_21.json"
+    },
+    {
+      "page": 20,
+      "posts": [
+        381,
+        400
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Member prof8t rejects late/weak/different-color examples. Member comments about intrabar flip-flops and losses are not new Big E rules; no original-author model update.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=20",
+      "batch": "batch_20261030_pages12_21.json"
+    },
+    {
+      "page": 21,
+      "posts": [
+        401,
+        420
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "MACD template #410 is unimak, not Big E or Emmanuel. KumoDragon #411 and cce #418 argue to keep that variant separate. cce #412 says forming-bar fluctuation versus closed-bar stability; source-code replay still required.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=21",
+      "batch": "batch_20261030_pages12_21.json"
+    },
+    {
+      "page": 22,
+      "posts": [
+        421,
+        440
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Member #439 thunderwolf combines TDI/Stoch with Fibonacci/hidden divergence; not original-author requirement. News/holiday and intrabar-exit disagreement persists.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=22",
+      "batch": "batch_20261030_pages22_31.json"
+    },
+    {
+      "page": 23,
+      "posts": [
+        441,
+        460
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "SpongeWorthy #453/#455/#459 explicitly describes separate M5 yellow-line pullback method, distinct from his H4 use; fxbr56 #444 supplies GMACD_Signals.mq4 listing, code not inspected. KumoDragon #442 proposes H1 filter, not original rule.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=23",
+      "batch": "batch_20261030_pages22_31.json"
+    },
+    {
+      "page": 24,
+      "posts": [
+        461,
+        480
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Winalot #479 quotes older entry/exit rules; not fresh independent author evidence. #472/#474 discuss line separation/late entry. MBL versus volatility bands disputed by members.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=24",
+      "batch": "batch_20261030_pages22_31.json"
+    },
+    {
+      "page": 25,
+      "posts": [
+        481,
+        500
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #486/#495 insists original method remain separate. #492 says EMA5 not trigger, trend important, TDI cross required and small candles invalidate otherwise promising entry. #495 loss/profit claims unverified.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=25",
+      "batch": "batch_20261030_pages22_31.json"
+    },
+    {
+      "page": 26,
+      "posts": [
+        501,
+        520
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #504/#508 waits for actual setup, distinguishes anticipated cross versus bounce; #513 flat TDI no entry, #520 strong-looking TDI still no setup amid price consolidation.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=26",
+      "batch": "batch_20261030_pages22_31.json"
+    },
+    {
+      "page": 27,
+      "posts": [
+        521,
+        540
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #524/#526/#528 shows no-trade flat PA/TDI. #540 says he personally does not use trailing stop. Member demo gain #530 is not efficacy proof; #536 discusses leverage risk.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=27",
+      "batch": "batch_20261030_pages22_31.json"
+    },
+    {
+      "page": 28,
+      "posts": [
+        541,
+        560
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #541 confirms yellow EMA not entry trigger and candle1/2 timing. #557 clarifies 10–15 pips is giveback from a profitable move, not fixed profit target; exits and re-enters bounce. Mentions adding lots but supplies no complete sizing algorithm. Member moldsz #552 defines MTF adaptation; not Big E/Emmanuel.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=28",
+      "batch": "batch_20261030_pages22_31.json"
+    },
+    {
+      "page": 29,
+      "posts": [
+        561,
+        580
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #562 provides TDI settings sequence 13,0,34,2,0,7,0; exact input-field mapping needs attachment-code parity. #563 daily pinbar alone not entry while TDI/Stoch flat. Numb3rs #565 document and members' alert files remain pending.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=29",
+      "batch": "batch_20261030_pages22_31.json"
+    },
+    {
+      "page": 30,
+      "posts": [
+        581,
+        600
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Member prof8t #600 uses slope before perfect cross/touch; keep separate from Big E #492/#541. TDI alerts.mq4 #598 listed, not inspected. Holiday/session discussion; member wins not controlled performance.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=30",
+      "batch": "batch_20261030_pages22_31.json"
+    },
+    {
+      "page": 31,
+      "posts": [
+        601,
+        620
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "2scoops #602 explicitly says upper/lower TF filter is not official5-method rule. prof8t #611 admits early no-cross entry. Kosomolate #619 describes intrabar cross disappearance; forming-bar reconstruction/code parity required.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=31",
+      "batch": "batch_20261030_pages22_31.json"
+    },
+    {
+      "page": 32,
+      "posts": [
+        621,
+        640
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #640 acknowledges bounce loss; no guaranteed bounce success. Member views on MTF filtering remain separate; Numb3rs compilation #637 lists txt/doc attachments pending inspection.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=32",
+      "batch": "batch_20261030_pages32_41.json"
+    },
+    {
+      "page": 33,
+      "posts": [
+        641,
+        660
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #643 strong green slope via clock analogy; #647 checks previous extremes, short/long trend, consolidation, candle size, momentum and Stoch. Cross and bounce separate; expected3–8candles is an author anecdote, not guaranteed horizon.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=33",
+      "batch": "batch_20261030_pages32_41.json"
+    },
+    {
+      "page": 34,
+      "posts": [
+        661,
+        680
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #665 requires candle color change plus TDI within1/2. Member #675 Stoch interpretation is not author answer; Numb3rs #676 lists TDI variants and Stoch slope code still pending.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=34",
+      "batch": "batch_20261030_pages32_41.json"
+    },
+    {
+      "page": 35,
+      "posts": [
+        681,
+        700
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #681 confirms Stoch direction, no mandatory Stoch crossover. #686 uses zoomed-out/normal chart for long/short trend and may reduce size if opposed; no mandatory six-timeframe consensus. #694 is copied third-party silver newsletter, not original TMS rule. #696 starts small; bounce chart images pending.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=35",
+      "batch": "batch_20261030_pages32_41.json"
+    },
+    {
+      "page": 36,
+      "posts": [
+        701,
+        720
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #701 describes wick rejection, same-level lows and TDI checkmark exit; chart pending. #718 distinguishes older conservative EMA-close setup from newer TDI-first entry. jrushing #707 and dila_shasha #711 MTF tactics are member adaptations.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=36",
+      "batch": "batch_20261030_pages32_41.json"
+    },
+    {
+      "page": 37,
+      "posts": [
+        721,
+        740
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #726 PA/TDI disagreement -> pass; #728 MTF checking optional/occasional for him, not required. #731 flat EMA/TDI and small candles warn no momentum. #733 candle-color/pullback exit is discretionary and chart-dependent.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=37",
+      "batch": "batch_20261030_pages32_41.json"
+    },
+    {
+      "page": 38,
+      "posts": [
+        741,
+        760
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #749 directly specifies his MA:5,shift3,exponential,typical. Retain chronology versus member shift2 templates. Training-exit image #746 and annotation debate pending; not faithful executable mapping yet.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=38",
+      "batch": "batch_20261030_pages32_41.json"
+    },
+    {
+      "page": 39,
+      "posts": [
+        761,
+        780
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #767/#769 explains early candle entry and forming-signal assessment. CRITICAL #776 retracts earlier late-entry chart annotation (references353); restores first-two-candles requirement. #779 waits after major red calendar news for calmer market. Robot #768 attachment is member-provided, not author endorsement.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=39",
+      "batch": "batch_20261030_pages32_41.json"
+    },
+    {
+      "page": 40,
+      "posts": [
+        781,
+        800
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #785 explicitly discusses in-progress candle entry, SL on reversal, no personal fixed TP. Closed-bar engine is a research adaptation, not exact intrabar replication. #794 member links separate robot thread292301; not inspected.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=40",
+      "batch": "batch_20261030_pages32_41.json"
+    },
+    {
+      "page": 41,
+      "posts": [
+        801,
+        820
+      ],
+      "status": "text_reviewed_visuals_pending",
+      "summary": "Big E #802 rejects automated EA as his method; author belief, not controlled test. #808 says no personal trade log. EA mention not proof of verified implementation. User research models remain distinct from claimed exact-author system.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=41",
+      "batch": "batch_20261030_pages32_41.json"
+    }
+  ],
+  "partial_pages": [
+    42,
+    43,
+    48,
+    49,
+    50,
+    51
+  ],
+  "blocked_pages": [
+    44,
+    45,
+    46,
+    47
+  ],
+  "next_forward_page": 52,
+  "critical_correction": "Big E #776 retracts prior late-entry example; first-two-candles rule retained. See batch32_41.",
+  "raw_source_cache": "Not present; do not claim full page HTML/text was cached",
+  "image_code_cache": "Not present"
+}

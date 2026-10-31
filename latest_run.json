@@ -1,15 +1,23 @@
 {
-  "at": "2026-10-31T07:05:54.585821+00:00",
+  "at": "2026-10-31T13:46:10.311463+00:00",
   "status": "partial",
-  "network_page_requests": 199,
-  "new_parsed_pages": 199,
-  "parsed_pages_total": 2399,
+  "network_page_requests": 200,
+  "new_parsed_pages": 196,
+  "parsed_pages_total": 2596,
   "target_pages": 8217,
   "text_review_complete": false,
   "failures": [
     {
-      "page": "291622:2363",
-      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+      "page": "291622:2500",
+      "error": "'utf-8' codec can't encode characters in position 6606-6607: surrogates not allowed"
+    },
+    {
+      "page": "291622:2582",
+      "error": "'utf-8' codec can't encode characters in position 13661-13662: surrogates not allowed"
+    },
+    {
+      "page": "291622:2588",
+      "error": "'utf-8' codec can't encode characters in position 313-314: surrogates not allowed"
     }
   ],
   "host_retry_epoch": 0

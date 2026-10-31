@@ -1,11 +1,16 @@
 {
-  "at": "2026-10-31T05:17:41.607667+00:00",
-  "status": "batch_finished",
-  "network_page_requests": 200,
-  "new_parsed_pages": 200,
-  "parsed_pages_total": 2200,
+  "at": "2026-10-31T07:05:54.585821+00:00",
+  "status": "partial",
+  "network_page_requests": 199,
+  "new_parsed_pages": 199,
+  "parsed_pages_total": 2399,
   "target_pages": 8217,
   "text_review_complete": false,
-  "failures": [],
+  "failures": [
+    {
+      "page": "291622:2363",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    }
+  ],
   "host_retry_epoch": 0
 }

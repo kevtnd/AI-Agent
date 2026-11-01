@@ -23420,9 +23420,9 @@
       "status": "blocked",
       "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=2601",
       "error": "'utf-8' codec can't encode characters in position 121-122: surrogates not allowed",
-      "attempts": 2,
-      "last_attempt": "2026-10-31T21:36:33.246084+00:00",
-      "next_retry_epoch": 1793496993.2460942
+      "attempts": 3,
+      "last_attempt": "2026-11-01T06:57:23.609426+00:00",
+      "next_retry_epoch": 1793559443.6094384
     },
     "291622:2602": {
       "status": "parsed",
@@ -28722,6 +28722,1796 @@
       "post_count": 20,
       "sha256": "adb00faf1df755a7a8068b3d3b7c9a6ffd4df02a57cc58028963c88a37e8dc8c",
       "fetched_at": "2026-11-01T00:34:17.277047+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3191": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3191",
+      "post_count": 18,
+      "sha256": "e94060dd8ea2a014c4d14a2dde67f73f2cc9fa97940ebdf4bdad5d6481174116",
+      "fetched_at": "2026-11-01T06:47:26.747576+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3192": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3192",
+      "post_count": 20,
+      "sha256": "e3d0a758dfabeee0351f0419d29b3fd62d665feeb10fd6fb51e952b680370555",
+      "fetched_at": "2026-11-01T06:47:29.601060+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3193": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3193",
+      "post_count": 19,
+      "sha256": "60e57d9167027f61f6ef814bd7cf376649254c2d8b3ff7e68d1c1e60ccdf18d1",
+      "fetched_at": "2026-11-01T06:47:32.594952+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3194": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3194",
+      "post_count": 19,
+      "sha256": "0f968f7e952443c23e7ebe6ec29623c816400006115d05663a099ef68d6ce000",
+      "fetched_at": "2026-11-01T06:47:35.578957+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3195": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3195",
+      "post_count": 20,
+      "sha256": "34026a20f841e66abfc66401f28f943f462226ac0aa1aa03f225916b19850d0d",
+      "fetched_at": "2026-11-01T06:47:38.604109+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3196": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3196",
+      "post_count": 20,
+      "sha256": "36b2432f0cfa89ac78dfeb93bcf4f1fb7c6b84f45e939b5a22782ae4bbc9a469",
+      "fetched_at": "2026-11-01T06:47:41.605070+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3197": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3197",
+      "post_count": 20,
+      "sha256": "78ff03a3219580838c9ca6e2945974b96fec2d347bd8b6858a7ec7dc6fb35a17",
+      "fetched_at": "2026-11-01T06:47:44.605397+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3198": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3198",
+      "post_count": 20,
+      "sha256": "cdfaf38aae55ee564d44e9ea0b04999f5bf9435ca17ef2faa3b137cd3c581f4a",
+      "fetched_at": "2026-11-01T06:47:47.599244+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3199": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3199",
+      "post_count": 20,
+      "sha256": "f57648de7b9dd162dd7ed525fa7c7eeaac7884dbcf91584f5bf4cfc652ddaede",
+      "fetched_at": "2026-11-01T06:47:50.634950+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3200": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3200",
+      "post_count": 19,
+      "sha256": "5a623f2bb3213da3a83dab0e1b073111e233dbfc6cfc0c9d6016eee051a81bd8",
+      "fetched_at": "2026-11-01T06:47:53.598729+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3201": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3201",
+      "post_count": 20,
+      "sha256": "55f0667ae7a35883c65c056fab7bb5b6a6d61d8a287f1c1cf14896098a519e96",
+      "fetched_at": "2026-11-01T06:47:56.596852+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3202": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3202",
+      "post_count": 20,
+      "sha256": "a3a7dc7d57229c97925f073f4d494cb65b3b153e1aaf73f04ad971e7d43640e0",
+      "fetched_at": "2026-11-01T06:47:59.614778+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3203": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3203",
+      "post_count": 20,
+      "sha256": "b1e4c1e4b5165b487b80763a524910b7c082b8518c9603be2f31b012be25436f",
+      "fetched_at": "2026-11-01T06:48:02.602263+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3204": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3204",
+      "post_count": 20,
+      "sha256": "b06740f9a725bac15ef944f6abd55ddf3e79a6ae36a6ace36f860bc118bbd184",
+      "fetched_at": "2026-11-01T06:48:05.593685+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3205": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3205",
+      "post_count": 20,
+      "sha256": "ca2279e8d88fc2321596881535f02f561cfb9aecab3d5f60288cf922f987a759",
+      "fetched_at": "2026-11-01T06:48:08.638588+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3206": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3206",
+      "post_count": 20,
+      "sha256": "89d6892188c377e40018771c12ee4eb642e4de1f62cd9b13be9d1f28d4079239",
+      "fetched_at": "2026-11-01T06:48:11.655818+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3207": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3207",
+      "post_count": 20,
+      "sha256": "af94bd2a0e6ced86fe77643083cd30993dfd747a45a3e64c16b6ac5eb5b68128",
+      "fetched_at": "2026-11-01T06:48:14.599097+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3208": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3208",
+      "post_count": 16,
+      "sha256": "a8c217ee570f7d04ed6c3c5f512aac4b981a2e99afdda7d7090d3bc2e6d648b9",
+      "fetched_at": "2026-11-01T06:48:17.588602+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3209": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3209",
+      "post_count": 20,
+      "sha256": "4e05ce7d07af934cdb1b54d2f61c226d7ed62d5014258578ecce377d49f63adf",
+      "fetched_at": "2026-11-01T06:48:20.596736+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3210": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3210",
+      "post_count": 20,
+      "sha256": "bae0e28e6d91126cc95ef174f8b3513b1991a1799b3cf9dcae91f739b808c2db",
+      "fetched_at": "2026-11-01T06:48:23.593944+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3211": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3211",
+      "post_count": 20,
+      "sha256": "a640c1c96100350f6ddf57c4d9d56ec15dea7fbeb4ba156e8e0cc9df0ced744c",
+      "fetched_at": "2026-11-01T06:48:26.628200+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3212": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3212",
+      "post_count": 20,
+      "sha256": "26b60f0b2516c40b6a02415f2ef845d4994a1ecb4dfb8146e8fe50f2840155e8",
+      "fetched_at": "2026-11-01T06:48:29.644659+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3213": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3213",
+      "post_count": 20,
+      "sha256": "d5a7fda3264a286bd16acd3755dabbcb297b47054ac7e1f1dcf439969674a4cc",
+      "fetched_at": "2026-11-01T06:48:32.616313+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3214": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3214",
+      "post_count": 20,
+      "sha256": "0fba896b839ae99b1bb6c6a4f1f80b7b4d93920b648deeafc6f69afb9a5cb840",
+      "fetched_at": "2026-11-01T06:48:35.595229+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3215": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3215",
+      "post_count": 19,
+      "sha256": "58e510b84d99a6dfe8dea25c2752530569acc3ba2873ccdfbea24a20bea2dc8f",
+      "fetched_at": "2026-11-01T06:48:38.608443+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3216": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3216",
+      "post_count": 20,
+      "sha256": "795204fc821e1577340ed51ff7c23c7ccd32daac0c5b082cbcf7aff075cd96f7",
+      "fetched_at": "2026-11-01T06:48:41.589968+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3217": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3217",
+      "post_count": 20,
+      "sha256": "5d32773476ee2accee4bbd869448693b00380b832d9c6cdb364d25bea6636f7c",
+      "fetched_at": "2026-11-01T06:48:44.611515+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3218": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3218",
+      "post_count": 20,
+      "sha256": "d4afba268e63c1a03446671cbc9e6526ab7e92eb8c05a426ee118de6294f37a1",
+      "fetched_at": "2026-11-01T06:48:47.593361+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3219": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3219",
+      "post_count": 20,
+      "sha256": "e18813026a9cddec110062b90159b891db2f20fef501772903748c0d32d031b1",
+      "fetched_at": "2026-11-01T06:48:50.637665+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3220": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3220",
+      "post_count": 20,
+      "sha256": "4831e53faccbf4978de1030c166759efbc7b64baa3b11eb3240aae242809acad",
+      "fetched_at": "2026-11-01T06:48:53.597776+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3221": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3221",
+      "post_count": 20,
+      "sha256": "0ab6aec438e36eac945d90006429312a0ae037919b3aa38c2897ec8e1bba05a7",
+      "fetched_at": "2026-11-01T06:48:56.614432+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3222": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3222",
+      "post_count": 20,
+      "sha256": "7220e748acd911d31b955cec31946dc9eca1b5d62f364a34d14811f859d92865",
+      "fetched_at": "2026-11-01T06:48:59.619118+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3223": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3223",
+      "post_count": 20,
+      "sha256": "3a71a2fd4a0aaae5fa954cf447fe94213ee29b075b8627d8aded3a1383e19f5e",
+      "fetched_at": "2026-11-01T06:49:02.594532+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3224": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3224",
+      "post_count": 20,
+      "sha256": "c294a9ebbf1e4de6df8a12c098287debf31be11a600c2b568dcb21fa054543c5",
+      "fetched_at": "2026-11-01T06:49:05.596408+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3225": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3225",
+      "post_count": 20,
+      "sha256": "0c7f8e295c9776c3a9f334bcd888223caa18dae1232fbe8bb5a9e99dfdfb238c",
+      "fetched_at": "2026-11-01T06:49:08.646769+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3226": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3226",
+      "post_count": 20,
+      "sha256": "b54e306101cf800706d70083d7322ca20173f363dd3a0a3c73a364c94788fcc9",
+      "fetched_at": "2026-11-01T06:49:11.593694+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3227": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3227",
+      "post_count": 20,
+      "sha256": "36bc978470fee509d90df1307d408a738cab2591de51c2bc98f7e767c384999c",
+      "fetched_at": "2026-11-01T06:49:14.608255+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3228": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3228",
+      "post_count": 20,
+      "sha256": "e9932bc3f3343c1d4c747bb518f04cec82d5b55510cceab370399309080bd9b0",
+      "fetched_at": "2026-11-01T06:49:17.611084+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3229": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3229",
+      "post_count": 20,
+      "sha256": "66f5c252d4f5eea9fcd2b390eb27c818a122dd25b08eff20ffdc88fee0da3f42",
+      "fetched_at": "2026-11-01T06:49:20.606217+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3230": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3230",
+      "post_count": 20,
+      "sha256": "a0cd7a2e1ef5ea8ddd5b079c6e05539cc7bb8fede4c2d911537f5dede6e765b9",
+      "fetched_at": "2026-11-01T06:49:23.611616+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3231": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3231",
+      "post_count": 20,
+      "sha256": "9aa6569fa94c10f27f63c5ebe579bcda835245f46b836f36e5a24fe0d063dbab",
+      "fetched_at": "2026-11-01T06:49:26.603690+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3232": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3232",
+      "post_count": 20,
+      "sha256": "b3399c241b8decfcad06d1bca87c946133bda0ebf128bee95e7609b342d74363",
+      "fetched_at": "2026-11-01T06:49:29.665166+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3233": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3233",
+      "post_count": 20,
+      "sha256": "301bd40d1f62860119c77db05ab411c6285b93c541f23844f934ea967729d991",
+      "fetched_at": "2026-11-01T06:49:32.604347+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3234": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3234",
+      "post_count": 20,
+      "sha256": "a16a4ef3e66d5d449b604427b9bc3c9ff22cdbcae2260771991678a5dfdd10ac",
+      "fetched_at": "2026-11-01T06:49:35.598004+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3235": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3235",
+      "post_count": 20,
+      "sha256": "084ea3825a6d5da51aa6c42ea4f93ec17c62209b35d183088209bfc9250d801f",
+      "fetched_at": "2026-11-01T06:49:38.595117+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3236": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3236",
+      "post_count": 20,
+      "sha256": "6caf6e1b533e553cb71f1dfe827ac8719fa8d43f87aefd37dd6f0d26f9971d8c",
+      "fetched_at": "2026-11-01T06:49:41.608442+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3237": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3237",
+      "post_count": 20,
+      "sha256": "acaf93d52bdeefa6c7b350496670bce3651c47691440bb35fdeb2860625d17e7",
+      "fetched_at": "2026-11-01T06:49:44.615557+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3238": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3238",
+      "post_count": 20,
+      "sha256": "8fabc73363d2b97508220845e079fccb96aba3a49950fde7ad5a9d521dc5b4c5",
+      "fetched_at": "2026-11-01T06:49:47.665025+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3239": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3239",
+      "post_count": 20,
+      "sha256": "1c3ee8db85fb90ce95fe5618f1bd3947988b840edb1393c4628e1b488b0cd98b",
+      "fetched_at": "2026-11-01T06:49:50.612681+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3240": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3240",
+      "post_count": 20,
+      "sha256": "aaa8ff800fa2e834b4b61e3aa9e77e3989c94ef54761aabd8fb84365b637c9c7",
+      "fetched_at": "2026-11-01T06:49:53.601075+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3241": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3241",
+      "post_count": 20,
+      "sha256": "ddbb866968a8f2511fc85fd3a2998505d0d95c7380fc1fa8112ffc8e3efdb7e8",
+      "fetched_at": "2026-11-01T06:49:56.610127+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3242": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3242",
+      "post_count": 20,
+      "sha256": "56a2b5b3bfc626099b0261d78a1a17a9e2da0cbf16e744857feefa3a8c94b8e5",
+      "fetched_at": "2026-11-01T06:49:59.595880+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3243": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3243",
+      "post_count": 20,
+      "sha256": "cdbda6853d6f6320d28ba3ef55456ae44bfa4d89c97dcf0c01e395abdb17ba0c",
+      "fetched_at": "2026-11-01T06:50:02.610904+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3244": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3244",
+      "post_count": 20,
+      "sha256": "cb4fe0371a8f7d066baf3a258287324ab5adb90f2716ebcbdca285fd5e5d64ac",
+      "fetched_at": "2026-11-01T06:50:05.598403+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3245": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3245",
+      "post_count": 20,
+      "sha256": "b9d1c12aa8a018b68aa62f5453e8e6efbdfed915205db075029cb08832c7d34d",
+      "fetched_at": "2026-11-01T06:50:08.650322+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3246": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3246",
+      "post_count": 20,
+      "sha256": "3b7cf849616359a8ed96857d8b2d05dec4565041852c98d76ee194bfb8678e8a",
+      "fetched_at": "2026-11-01T06:50:11.606383+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3247": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3247",
+      "post_count": 20,
+      "sha256": "d178694dff1f9265ab93863d6fe5bfa9765f178dc9c45652affc42a0c327683c",
+      "fetched_at": "2026-11-01T06:50:14.613863+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3248": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3248",
+      "post_count": 20,
+      "sha256": "4143b9b2979b227a16c4538c1b791492c707f63162f28a817a81739678842c29",
+      "fetched_at": "2026-11-01T06:50:17.608211+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3249": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3249",
+      "post_count": 20,
+      "sha256": "ae8d8cf7caff53194bc6c330c6a480a245ca1b510482d31cbd74bf2963b2faea",
+      "fetched_at": "2026-11-01T06:50:20.598592+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3250": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3250",
+      "post_count": 20,
+      "sha256": "194a4ed95385540ac131a2344812fcc07ba64b3477b10c89412d1af4fa477757",
+      "fetched_at": "2026-11-01T06:50:23.602466+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3251": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3251",
+      "post_count": 20,
+      "sha256": "775155bf3c1fd4cf9728e185e462f812bb4fbb13452e9a9bbc0d04411dff91cc",
+      "fetched_at": "2026-11-01T06:50:26.644501+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3252": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3252",
+      "post_count": 20,
+      "sha256": "a920f989930bd5ec5a9adadc95ee3ccf743789c324dd4507824203c31e1d27c8",
+      "fetched_at": "2026-11-01T06:50:29.628426+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3253": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3253",
+      "post_count": 20,
+      "sha256": "37aa98a65dcb839741f78ec6ce5d89e90fe479464ac10dc2cb112e111c5a77f9",
+      "fetched_at": "2026-11-01T06:50:32.611254+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3254": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3254",
+      "post_count": 20,
+      "sha256": "1d69028f16ecdfcb4f6a685356390497a655038e3c8c15a2d8bab5a5470b670f",
+      "fetched_at": "2026-11-01T06:50:35.615529+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3255": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3255",
+      "post_count": 20,
+      "sha256": "e51749d9ee58cddf2555c63c141a8de46ac901b5cdccc6415bb7c4d5617fe15d",
+      "fetched_at": "2026-11-01T06:50:38.608923+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3256": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3256",
+      "post_count": 20,
+      "sha256": "39916c436a7276ea6d47841197594b373c65b469bb4861ce445dd1878db1640c",
+      "fetched_at": "2026-11-01T06:50:41.603176+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3257": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3257",
+      "post_count": 20,
+      "sha256": "e80e02b42cc7511fc9d0bcb4ea541181f4c3b472bd1fffb96b8a81826269f5b7",
+      "fetched_at": "2026-11-01T06:50:44.656429+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3258": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3258",
+      "post_count": 20,
+      "sha256": "c4a5118221fc89b8e04ae1bd1959d67ef54cdb3ea0d9d7f06a323d448982f768",
+      "fetched_at": "2026-11-01T06:50:47.609121+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3259": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3259",
+      "post_count": 20,
+      "sha256": "b2a1281713a10d16c52e09d11cad72c6b80e172297354202e4464e079c947799",
+      "fetched_at": "2026-11-01T06:50:50.606278+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3260": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3260",
+      "post_count": 20,
+      "sha256": "72e66fa82a0c39bddb67684fcf2cf97b47b66723784eb526423462c745540d5f",
+      "fetched_at": "2026-11-01T06:50:53.597494+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3261": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3261",
+      "post_count": 20,
+      "sha256": "a635086df6a417f685faa3c4d98add173e32012426e9d65b7e79a28dcea0e773",
+      "fetched_at": "2026-11-01T06:50:56.617677+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3262": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3262",
+      "post_count": 20,
+      "sha256": "2f078c20cfd7a7b72ea9291a10fdbf09181473a85eeb0f06cc556e058d043ce6",
+      "fetched_at": "2026-11-01T06:50:59.616987+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3263": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3263",
+      "post_count": 20,
+      "sha256": "77b507aa3e7ba4fbafbb174ed05559bc1fd64c88ed140670dd797bb195c71479",
+      "fetched_at": "2026-11-01T06:51:02.596680+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3264": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3264",
+      "post_count": 20,
+      "sha256": "c40e31fc0386c49db81dd18090ce51a2bfdfe5cd8d9044a84e529e3e25f4d5fa",
+      "fetched_at": "2026-11-01T06:51:05.645244+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3265": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3265",
+      "post_count": 20,
+      "sha256": "f8c8f85a2686e64828716749174019e0f8f014d08060ba8e257d31a69571f27e",
+      "fetched_at": "2026-11-01T06:51:08.610125+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3266": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3266",
+      "post_count": 20,
+      "sha256": "c2f0ba174027f5180dfc8ce0eacdc260a060c1470e23c47ca09b78f4005d3e80",
+      "fetched_at": "2026-11-01T06:51:11.606815+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3267": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3267",
+      "post_count": 20,
+      "sha256": "6d5cd7c545c3d24c9e61ca827d9a4ec56282750438c5a9cd04af23a55778b2de",
+      "fetched_at": "2026-11-01T06:51:14.611023+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3268": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3268",
+      "post_count": 20,
+      "sha256": "5b72f20effd9c028ac115b30fa8dcc4b81320bcf6c8c12bdba36fada96c3a667",
+      "fetched_at": "2026-11-01T06:51:17.606131+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3269": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3269",
+      "post_count": 20,
+      "sha256": "2b2b4165684ac60bfafab7ad0c463ff3ac48a5f90f9b4aa1016b6531b4d5ebc6",
+      "fetched_at": "2026-11-01T06:51:20.624656+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3270": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3270",
+      "post_count": 20,
+      "sha256": "d73d64441ea93f174d5faecf8dbb3de5e8bb9f585251ebfb4a78ad7def96a653",
+      "fetched_at": "2026-11-01T06:51:23.658556+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3271": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3271",
+      "post_count": 20,
+      "sha256": "b07b9aa0df28905d78846d1b2574d9cae1cf144f9be1d5b32a0597eb3f795286",
+      "fetched_at": "2026-11-01T06:51:26.597418+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3272": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3272",
+      "post_count": 20,
+      "sha256": "58885b95a351b5b486ed9e056cf6478f1cbe84b143b021a8f7ceca54751ff3fa",
+      "fetched_at": "2026-11-01T06:51:29.602339+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3273": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3273",
+      "post_count": 20,
+      "sha256": "06c5fa068e8b5e1c96cb5fe14a039378835bf999a0800b2095f969f9bc25784e",
+      "fetched_at": "2026-11-01T06:51:32.611938+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3274": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3274",
+      "post_count": 19,
+      "sha256": "1f2d99732748bc7992e211c656cfa06688fae461184e255acb2a6d6e769b2794",
+      "fetched_at": "2026-11-01T06:51:35.595704+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3275": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3275",
+      "post_count": 20,
+      "sha256": "55f4f2d39aaa56d5180e177ba25ee426fb9fce948a94d475bbb595f36d71e7b9",
+      "fetched_at": "2026-11-01T06:51:38.614405+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3276": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3276",
+      "post_count": 20,
+      "sha256": "43244f1960e03f48c275223322618a7b1b04728698581f5c7e0a91dc9114f3af",
+      "fetched_at": "2026-11-01T06:51:41.624942+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3277": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3277",
+      "post_count": 20,
+      "sha256": "3882e347560a4b3d843d58db517840caa112f0895362f537193544b00a0e9386",
+      "fetched_at": "2026-11-01T06:51:44.675807+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3278": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3278",
+      "post_count": 20,
+      "sha256": "2285ad1ed7f9a07052f41268445f4d7258c19fb9e5b286a700b677bef4181bce",
+      "fetched_at": "2026-11-01T06:51:47.611817+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3279": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3279",
+      "post_count": 20,
+      "sha256": "6ce27a70b97268bc10fbf5e8ed725ef311775a0a1394de97f2df621beb4ed5be",
+      "fetched_at": "2026-11-01T06:51:50.629287+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3280": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3280",
+      "post_count": 20,
+      "sha256": "d013f3133158f8be2bee5ccf672c4b89661e201a9d289ec762a1ddb94d7df43e",
+      "fetched_at": "2026-11-01T06:51:53.616598+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3281": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3281",
+      "post_count": 20,
+      "sha256": "461f1123f880b14284023c3bf772568c60c5aa155197a33f37042c9352ba2b98",
+      "fetched_at": "2026-11-01T06:51:56.635062+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3282": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3282",
+      "post_count": 20,
+      "sha256": "a3489feecccc74b8eb6fd1a5294ab9a902d9d8deb7dc9e18c03f33f98b8f1642",
+      "fetched_at": "2026-11-01T06:51:59.632109+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3283": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3283",
+      "post_count": 20,
+      "sha256": "f30eab557f63034e0391e243a494283fff4c9f58d08a04a72d5871bfa7965f01",
+      "fetched_at": "2026-11-01T06:52:02.649718+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3284": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3284",
+      "post_count": 20,
+      "sha256": "33ec68578690fd5cde7ed40cbd6fd2d86101d81a5a271508035b261d1b2b9487",
+      "fetched_at": "2026-11-01T06:52:05.612810+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3285": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3285",
+      "post_count": 20,
+      "sha256": "13cc889e4067c884b42f8cbc1a17b3611111d243137ed15516c172babd9614a2",
+      "fetched_at": "2026-11-01T06:52:08.609287+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3286": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3286",
+      "post_count": 20,
+      "sha256": "eacdf6dcc487062bc4c0b1e8fe90f740b8ea1d3c8749cd76822de084cafe5890",
+      "fetched_at": "2026-11-01T06:52:11.613469+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3287": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3287",
+      "post_count": 20,
+      "sha256": "365576dc33b8b853e42700f4d03ef86b58b60012fcb40affa83b6292ef57eceb",
+      "fetched_at": "2026-11-01T06:52:14.633959+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3288": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3288",
+      "post_count": 20,
+      "sha256": "fd475964a78a3cb2b7d2c49171da761c10c8117ac308d17e565a3b6b2bae84b5",
+      "fetched_at": "2026-11-01T06:52:17.614803+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3289": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3289",
+      "post_count": 20,
+      "sha256": "bdb4a1e03b4335e60c00539fd21eca6219ce4132f26c1d9b84f272d310f07ad8",
+      "fetched_at": "2026-11-01T06:52:20.618514+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3290": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3290",
+      "post_count": 20,
+      "sha256": "6077b6f4eb7cab239ef7e893eb50414644d9872d5907847dc376b701d6056eac",
+      "fetched_at": "2026-11-01T06:52:23.670593+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3291": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3291",
+      "post_count": 20,
+      "sha256": "f6be53cf6360439e03585d9d57ac69f8d1d0565756f98fdedfa2b6afe9eff767",
+      "fetched_at": "2026-11-01T06:52:26.626976+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3292": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3292",
+      "post_count": 20,
+      "sha256": "19bee3889dc28bb9c2366bd878aeb544e1e426ef0febf5d3d2d59e5beb6e060c",
+      "fetched_at": "2026-11-01T06:52:29.606246+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3293": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3293",
+      "post_count": 20,
+      "sha256": "460f92f4c8ba9ed7dff427efcb69b7823a79d7508fcb9ed2be29aa18dc5255fd",
+      "fetched_at": "2026-11-01T06:52:32.607253+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3294": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3294",
+      "post_count": 19,
+      "sha256": "4f9c7f8e52e57713ac06077ff6a45bf7f2bf5442a31e39b825031dd21c35afb4",
+      "fetched_at": "2026-11-01T06:52:35.606176+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3295": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3295",
+      "post_count": 20,
+      "sha256": "9b51b58e20da5ba0755828f2d17d2888f5c9a7cd730459be106b1c94cd046f1b",
+      "fetched_at": "2026-11-01T06:52:38.615294+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3296": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3296",
+      "post_count": 20,
+      "sha256": "da8726698b00d4a87715b362d19a5f5958b46163af893ea537af67f0969b8e0f",
+      "fetched_at": "2026-11-01T06:52:41.672986+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3297": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3297",
+      "post_count": 20,
+      "sha256": "1cdbca6f21caaca587c2d529baad27079343a4c49a40afc200ddfde29139520e",
+      "fetched_at": "2026-11-01T06:52:44.610909+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3298": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3298",
+      "post_count": 20,
+      "sha256": "56e7561c8a4d14b92ab36ff0147c0d3e9d99d2b41ae62093b1ea7ae4b973838b",
+      "fetched_at": "2026-11-01T06:52:47.618128+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3299": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3299",
+      "post_count": 20,
+      "sha256": "33063b129b6ae95ac4670395efcea7e10433d97b888a807867e3bc9eee6354ec",
+      "fetched_at": "2026-11-01T06:52:50.608823+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3300": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3300",
+      "post_count": 20,
+      "sha256": "60c04180dd141c611ce81707922660e4dbcff60c2bc1b4aa073ba77889703653",
+      "fetched_at": "2026-11-01T06:52:53.604525+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3301": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3301",
+      "post_count": 20,
+      "sha256": "bcb68eeba76c6d4a399a9e83b36847123a1e23661c4194d64f70f702d0353076",
+      "fetched_at": "2026-11-01T06:52:56.609983+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3302": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3302",
+      "post_count": 20,
+      "sha256": "22bebe0c6b56f77060178e2adcab4cfa6198bb5ab9fa8d37b2debcfd9fe2c3a8",
+      "fetched_at": "2026-11-01T06:52:59.662895+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3303": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3303",
+      "post_count": 20,
+      "sha256": "fd958c8987528706264ba38a076abb1b38db8992046236c22a5c387c21ce097a",
+      "fetched_at": "2026-11-01T06:53:02.604444+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3304": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3304",
+      "post_count": 20,
+      "sha256": "5dee69269d82e6b0b9c14c68b025dd9bad07166b2880fed1aab3645ab12ddbb3",
+      "fetched_at": "2026-11-01T06:53:05.611685+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3305": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3305",
+      "post_count": 20,
+      "sha256": "1a8e83b04ae17ddff9448285a365e788de48494b6215d1d6ac9dc04f72099699",
+      "fetched_at": "2026-11-01T06:53:08.619552+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3306": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3306",
+      "post_count": 20,
+      "sha256": "b4262d90da6fe123809141e492f8bd21b555c5a7e7f2094cca30a3274050dd98",
+      "fetched_at": "2026-11-01T06:53:11.624903+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3307": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3307",
+      "post_count": 20,
+      "sha256": "bbfa515a645714c4385d798575454c41607d16737b733e107a6c5414ab661188",
+      "fetched_at": "2026-11-01T06:53:14.613115+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3308": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3308",
+      "post_count": 20,
+      "sha256": "75ab068649fb7e6f7933cc5363545e1ebf06a2776882af9c02f92fcaae08c102",
+      "fetched_at": "2026-11-01T06:53:17.631020+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3309": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3309",
+      "post_count": 20,
+      "sha256": "66ee751d7828239abb931d1da614abaf2d050c081f98eb4ed07bdede475ab6ee",
+      "fetched_at": "2026-11-01T06:53:20.649284+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3310": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3310",
+      "post_count": 19,
+      "sha256": "9324634630c7b5ba1514dc095233d791426fe2e0859ee0949f8c7dc13e7ee9e7",
+      "fetched_at": "2026-11-01T06:53:23.609161+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3311": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3311",
+      "post_count": 20,
+      "sha256": "e6cfb6361c9437c5414229b671bd4391175790e5ad04900521fc152744c48005",
+      "fetched_at": "2026-11-01T06:53:26.605531+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3312": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3312",
+      "post_count": 20,
+      "sha256": "a05be9f479e2fbb0ea8e729df9bcd2e79354b44434114731c67827690351e250",
+      "fetched_at": "2026-11-01T06:53:29.609703+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3313": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3313",
+      "post_count": 20,
+      "sha256": "592d7934bc63bb04940ae2bec7c977fbcdeb4fdf4c7f9b69ff1e0f2aed3d5895",
+      "fetched_at": "2026-11-01T06:53:32.609969+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3314": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3314",
+      "post_count": 20,
+      "sha256": "03531d9e1ae9a79fb1d5280c1893314552b8df096513feeda76f716a9511f5ed",
+      "fetched_at": "2026-11-01T06:53:35.617677+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3315": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3315",
+      "post_count": 20,
+      "sha256": "af30d9098f027c500068fa08873e1d25b6f9db646925f58b17871c4537100686",
+      "fetched_at": "2026-11-01T06:53:38.662658+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3316": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3316",
+      "post_count": 20,
+      "sha256": "46ac285cad5712a55465ca000e328a07471136af292f1bb24bc6b74e5400bec6",
+      "fetched_at": "2026-11-01T06:53:41.619727+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3317": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3317",
+      "post_count": 20,
+      "sha256": "98d9bcd2e8dc609f0f6e05749b79ce30f475808fdb77cb8907e528cb2e1910cc",
+      "fetched_at": "2026-11-01T06:53:44.610305+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3318": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3318",
+      "post_count": 20,
+      "sha256": "6232d2be8e0bb55e7cef95fbd40043f98d43d0d15a5a5091e21de4da8b0e44d3",
+      "fetched_at": "2026-11-01T06:53:47.620044+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3319": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3319",
+      "post_count": 20,
+      "sha256": "a5b3f401854ccc0a25a2299b6f762da731deffb4075cbf9beb896f8fcddc017f",
+      "fetched_at": "2026-11-01T06:53:50.616003+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3320": {
+      "status": "blocked",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3320",
+      "error": "'utf-8' codec can't encode characters in position 20111-20114: surrogates not allowed",
+      "attempts": 1,
+      "last_attempt": "2026-11-01T06:53:53.604774+00:00",
+      "next_retry_epoch": 1793519633.604779
+    },
+    "291622:3321": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3321",
+      "post_count": 20,
+      "sha256": "cbe07529826af6a61873d2e0009772b748ee3ffabb0a8685845af1f246897bd8",
+      "fetched_at": "2026-11-01T06:53:56.604674+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3322": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3322",
+      "post_count": 20,
+      "sha256": "50bac8b901bd47f3fcaca89dde2e3f7f49a0607736f53f6a08b9cefa1b4e1f6d",
+      "fetched_at": "2026-11-01T06:53:59.663079+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3323": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3323",
+      "post_count": 20,
+      "sha256": "1b2c4682977d8a54001b239484bd00e1319c56bc008e0ade9ea980ab4759f6d5",
+      "fetched_at": "2026-11-01T06:54:02.622275+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3324": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3324",
+      "post_count": 20,
+      "sha256": "2f4ea8b7cce4eb6f29b96561ec9940657cfcb3dab60bb5ca4ef2fcbf20682400",
+      "fetched_at": "2026-11-01T06:54:05.617779+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3325": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3325",
+      "post_count": 20,
+      "sha256": "010f7d5d27c4ebeb9e2e55c1891bfd6bb5aff49b804e8b5994afeafb5e2b5eb0",
+      "fetched_at": "2026-11-01T06:54:08.631537+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3326": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3326",
+      "post_count": 20,
+      "sha256": "d048d2cf4cfb1ba2aa99b390e3645fafc48eec42f9f61bdc284f7f056b04bac6",
+      "fetched_at": "2026-11-01T06:54:11.634104+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3327": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3327",
+      "post_count": 20,
+      "sha256": "8b12bc25c8384b2a9d14f91d2f358eb6dcdc49a82fa9f07848d7f1e885ae221c",
+      "fetched_at": "2026-11-01T06:54:14.613236+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3328": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3328",
+      "post_count": 20,
+      "sha256": "482ac8b19e535b122b6b5a875a1c1ddba841a1c80b2be65f8fe17596e2f5e3fb",
+      "fetched_at": "2026-11-01T06:54:17.681434+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3329": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3329",
+      "post_count": 20,
+      "sha256": "25034a5233cb868d2f2dcff11c3d151f266b366974508b1bd4894301db6ca9cd",
+      "fetched_at": "2026-11-01T06:54:20.619043+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3330": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3330",
+      "post_count": 20,
+      "sha256": "86be86ad23e8264374c60281ceb537f06576eed360064aded52fc2c840d887a2",
+      "fetched_at": "2026-11-01T06:54:23.848372+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3331": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3331",
+      "post_count": 20,
+      "sha256": "471dfb21c1cf90a946f21602f1cd4e97a927160aa56ec27a3d97d8030ba4069c",
+      "fetched_at": "2026-11-01T06:54:26.611218+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3332": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3332",
+      "post_count": 19,
+      "sha256": "cfb1d8f956a464842264ec258618e16462416757029a528b13c94f5a57109c16",
+      "fetched_at": "2026-11-01T06:54:29.618641+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3333": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3333",
+      "post_count": 20,
+      "sha256": "ef96fd12420bf012c8527bfb38e4e89f1f6b6e399b6ff4eb82e049f63ce92d32",
+      "fetched_at": "2026-11-01T06:54:32.626648+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3334": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3334",
+      "post_count": 20,
+      "sha256": "30f54bdfbe849694e13c8a7c54faed8430819cfb67e287f10e841951496cd23e",
+      "fetched_at": "2026-11-01T06:54:35.664162+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3335": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3335",
+      "post_count": 20,
+      "sha256": "383998ce62792a75eb24495f98da00db5667a668c5cc0822935846d3e6ac9d90",
+      "fetched_at": "2026-11-01T06:54:38.627850+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3336": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3336",
+      "post_count": 20,
+      "sha256": "bfd071a4486060d2f3f522280930fa96768f552865c05b73f42cf06b8be0be65",
+      "fetched_at": "2026-11-01T06:54:41.620101+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3337": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3337",
+      "post_count": 20,
+      "sha256": "d58873c73b2c84077372f5fef6b2c15281ae6234a0773acb87bb6d16e1f92cd3",
+      "fetched_at": "2026-11-01T06:54:44.608128+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3338": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3338",
+      "post_count": 20,
+      "sha256": "61616b2d1a2e22384ee07b167aeba8253fce72b0efa27d0b230c332e124827c5",
+      "fetched_at": "2026-11-01T06:54:47.609469+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3339": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3339",
+      "post_count": 20,
+      "sha256": "21fbabdb318d81d6d4172c50d0aa5719541a563577a9a88a0f332614a63e4746",
+      "fetched_at": "2026-11-01T06:54:50.628610+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3340": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3340",
+      "post_count": 20,
+      "sha256": "c976b99292c070f79f00c277be803545176b5bc89976124a105885d51b2b34d7",
+      "fetched_at": "2026-11-01T06:54:53.623704+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3341": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3341",
+      "post_count": 20,
+      "sha256": "4ff1a90e042e7d2cb34a9a0e0571c448f4a7ddd536642813f2838b63120918b0",
+      "fetched_at": "2026-11-01T06:54:56.673577+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3342": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3342",
+      "post_count": 20,
+      "sha256": "17eea89a663eda1a61c416416e4fc5362f0ae299d31742f504b72b1b81198015",
+      "fetched_at": "2026-11-01T06:54:59.617222+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3343": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3343",
+      "post_count": 20,
+      "sha256": "270391b659d2c0b7dd9fdaec29b2953b336ae8a914f739db668ea04640ea1bc5",
+      "fetched_at": "2026-11-01T06:55:02.627146+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3344": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3344",
+      "post_count": 20,
+      "sha256": "5dafb11c297076716dd99d7159a784331860fd033f9a94eb5df631219ebaede8",
+      "fetched_at": "2026-11-01T06:55:05.619001+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3345": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3345",
+      "post_count": 20,
+      "sha256": "555af77826bb5af26de74ca2095959a466175dbc5c90ffacb2a78be1e0323849",
+      "fetched_at": "2026-11-01T06:55:08.611546+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3346": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3346",
+      "post_count": 20,
+      "sha256": "fee4200f6f00e853b74dded45aae17a1cf8a9f265cd047f29af35d4d70cf00a5",
+      "fetched_at": "2026-11-01T06:55:11.617154+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3347": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3347",
+      "post_count": 20,
+      "sha256": "df4b17395eae37f1fc4113c22f66f746dafeb9b5347377939ca0922d2f7ccd3b",
+      "fetched_at": "2026-11-01T06:55:14.666550+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3348": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3348",
+      "post_count": 20,
+      "sha256": "0e545fb42ee557e658089925656ad909475d1b249e0fde176c95c652c9ee96a5",
+      "fetched_at": "2026-11-01T06:55:17.633489+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3349": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3349",
+      "post_count": 20,
+      "sha256": "75a1d41673ff9cdccadd256cfff102802cf93a1362beb482084299b1c04a8608",
+      "fetched_at": "2026-11-01T06:55:20.620647+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3350": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3350",
+      "post_count": 20,
+      "sha256": "61d2fbc50f676c5f6b1e1380ba1720721143cd03c34be0f1bb9e62450af4b0dc",
+      "fetched_at": "2026-11-01T06:55:23.629743+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3351": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3351",
+      "post_count": 20,
+      "sha256": "89d94c6fe4953fbac65c93c146c43b83e2776ebd49ab15c20173a532ed772940",
+      "fetched_at": "2026-11-01T06:55:26.618948+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3352": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3352",
+      "post_count": 20,
+      "sha256": "1eea60ced6c7ac207dba74e47ae31a40bb2b25f4d90298568eac48f42c08c854",
+      "fetched_at": "2026-11-01T06:55:29.594980+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3353": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3353",
+      "post_count": 20,
+      "sha256": "e0e420da9c06d8475bd9ab6f9c570a492c609be3c2aced3035568d70ee19aa71",
+      "fetched_at": "2026-11-01T06:55:32.622886+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3354": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3354",
+      "post_count": 20,
+      "sha256": "b72617a67c8407d3e3bb19b07f4e59a1a8b92dbce9409e05a650d02c931fcfe6",
+      "fetched_at": "2026-11-01T06:55:35.665405+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3355": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3355",
+      "post_count": 20,
+      "sha256": "965ec943e5139d8822c2ab74d798fee3106ff205fd77156643eaa97b46c9eee1",
+      "fetched_at": "2026-11-01T06:55:38.618138+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3356": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3356",
+      "post_count": 20,
+      "sha256": "2c4af140fc6f7a27d7bd96fa3e601370f7597b0313189efce6e091b408a6f9f8",
+      "fetched_at": "2026-11-01T06:55:41.610638+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3357": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3357",
+      "post_count": 20,
+      "sha256": "2019218ce5c7ce9426d275e0ea7e7ef669b5b9ff673286689ecf69466fbb24ab",
+      "fetched_at": "2026-11-01T06:55:44.619329+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3358": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3358",
+      "post_count": 20,
+      "sha256": "923f4cb9eba050905918d6b65242b24471c67a1aaabaabda04c62321dce76bbf",
+      "fetched_at": "2026-11-01T06:55:47.621965+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3359": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3359",
+      "post_count": 20,
+      "sha256": "f72b40934b33e9d677d242af46bd7b2ba6b80d5ee5125d1206c4c4eb8f9fc104",
+      "fetched_at": "2026-11-01T06:55:50.620611+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3360": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3360",
+      "post_count": 20,
+      "sha256": "5c3359d05dd0b3096684c4cd429b90a8816ccbeeb22786d927e19e957f544a62",
+      "fetched_at": "2026-11-01T06:55:53.679317+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3361": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3361",
+      "post_count": 20,
+      "sha256": "1d6eb22a28501be6c864758cae0aec604182aa7fabb6d8ca077faf8937fbe8b7",
+      "fetched_at": "2026-11-01T06:55:56.633611+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3362": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3362",
+      "post_count": 20,
+      "sha256": "2aa145a50da01d8d488c8ba8f4e453565b03e5411480ff0d3b4451d8ffe5fb00",
+      "fetched_at": "2026-11-01T06:55:59.625433+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3363": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3363",
+      "post_count": 20,
+      "sha256": "426ec392fac29d2279e13de0153b7a4bcaeea692c0170686a196a739a71a9e46",
+      "fetched_at": "2026-11-01T06:56:02.631660+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3364": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3364",
+      "post_count": 20,
+      "sha256": "cb37ada63b87afac2d35966704b54ef94ab2eae1c36ae66456a62bdad3b6ee85",
+      "fetched_at": "2026-11-01T06:56:05.633339+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3365": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3365",
+      "post_count": 20,
+      "sha256": "8c4ac56beca5c7ae474020e7dbb58e40ae5950d28abe9d2de901750f1d9cc3d1",
+      "fetched_at": "2026-11-01T06:56:08.625481+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3366": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3366",
+      "post_count": 20,
+      "sha256": "be51898dfab8abb3868c63518d47df1d89c7296034201a5bc237b78897add50f",
+      "fetched_at": "2026-11-01T06:56:11.672115+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3367": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3367",
+      "post_count": 20,
+      "sha256": "e76fdf99a418130c1afcfb839b14181ea7d1025c02f8fd4a938f7115225965a8",
+      "fetched_at": "2026-11-01T06:56:14.617236+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3368": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3368",
+      "post_count": 20,
+      "sha256": "e62bd1b1436225b1fe0649f80585890c8dce4c024c0dc09ef980a8cc3533320e",
+      "fetched_at": "2026-11-01T06:56:17.609139+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3369": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3369",
+      "post_count": 20,
+      "sha256": "09e3569df286c8f756efb74394dc9f188edb90a28494a657929d115ad2fa705a",
+      "fetched_at": "2026-11-01T06:56:20.618171+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3370": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3370",
+      "post_count": 20,
+      "sha256": "872ef1b79870e76dfed51a70dd3deb01c1b8049a279ce188bcc9ac8b26f07ea9",
+      "fetched_at": "2026-11-01T06:56:23.638240+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3371": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3371",
+      "post_count": 20,
+      "sha256": "f881be889e2dc70612a3e30d70c8358ee16821f84e8041ccb399524149c59541",
+      "fetched_at": "2026-11-01T06:56:26.608167+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3372": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3372",
+      "post_count": 20,
+      "sha256": "19d1279dab4021812f4fd6f670d1fbea34761b83edba0a56bccafe5fc25e8ef7",
+      "fetched_at": "2026-11-01T06:56:29.672582+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3373": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3373",
+      "post_count": 20,
+      "sha256": "90e1c6c4eac5189af1fe653b6cf5b5b81e3336950d8c362f84322c89bab0a10e",
+      "fetched_at": "2026-11-01T06:56:32.625412+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3374": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3374",
+      "post_count": 20,
+      "sha256": "f72ce61e391b646fc68106e5d1b565bb557fcde0cf6069b6e8fd3234804d2a18",
+      "fetched_at": "2026-11-01T06:56:35.627741+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3375": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3375",
+      "post_count": 20,
+      "sha256": "77f47421ac89bd47b514b5936037bdbce5efd0efb9e2c0328368c16f5a5dcdb7",
+      "fetched_at": "2026-11-01T06:56:38.611734+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3376": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3376",
+      "post_count": 20,
+      "sha256": "5342ab49ce9dd7937a71470eda38d370f1bc50e9a8631b0c7054c6dd33769b2a",
+      "fetched_at": "2026-11-01T06:56:41.618055+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3377": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3377",
+      "post_count": 20,
+      "sha256": "720369595b0ac3ae38d1136ef6268db23b6d7c9e02a90a673969dcd87f799a15",
+      "fetched_at": "2026-11-01T06:56:44.614312+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3378": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3378",
+      "post_count": 20,
+      "sha256": "27b76884577561284a8934ca1925dbaebbc70609ef547d6a9a099f67a8e8087e",
+      "fetched_at": "2026-11-01T06:56:47.634688+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3379": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3379",
+      "post_count": 20,
+      "sha256": "d6e3a400d8f91ccfcd57cb4cab25ba5cb85969645a94b1c233f71b6556191afe",
+      "fetched_at": "2026-11-01T06:56:50.681169+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3380": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3380",
+      "post_count": 20,
+      "sha256": "8fe5231cd7403f533098ea8787b0963c730157f77326fd3cc78ddece2ec6ee9e",
+      "fetched_at": "2026-11-01T06:56:53.615530+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3381": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3381",
+      "post_count": 20,
+      "sha256": "f22e2c183c808d69c4cbc1c990b0bccc4b2be7ee8a73a36a92638e73e6c3b681",
+      "fetched_at": "2026-11-01T06:56:56.624937+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3382": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3382",
+      "post_count": 20,
+      "sha256": "a5daa88ad124c4ce5142b8cd03494138ce1406f9f3d2dbdc73426860c93eeaa4",
+      "fetched_at": "2026-11-01T06:56:59.623322+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3383": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3383",
+      "post_count": 20,
+      "sha256": "c8a78d589519ad1033b74bf567322fc1de7d17a51c1c3c4211aab574667aa5ec",
+      "fetched_at": "2026-11-01T06:57:02.609129+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3384": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3384",
+      "post_count": 20,
+      "sha256": "eb2c88868d4afea45d875c9b3cf21bbd2e012338ebe9cf01d1bec2097c56b949",
+      "fetched_at": "2026-11-01T06:57:05.611343+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3385": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3385",
+      "post_count": 20,
+      "sha256": "eb0cd8353e74ae5ac302fa59efbc6d8d46397a4b88721adca298655e2bc29347",
+      "fetched_at": "2026-11-01T06:57:08.702282+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3386": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3386",
+      "post_count": 20,
+      "sha256": "66d352d223b49d49647616a60f7e60bb72364fba9ba2cc100d598a5d63e65835",
+      "fetched_at": "2026-11-01T06:57:11.631247+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3387": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3387",
+      "post_count": 20,
+      "sha256": "768e5c4c90b7389c55e8c19c3181a62c5559c6ad1a1a962bc9b333b819f08e4c",
+      "fetched_at": "2026-11-01T06:57:14.629686+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3388": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3388",
+      "post_count": 20,
+      "sha256": "8d01867e6c5b9a377ab86c68e438d119c8ae96a8fda291784b58cc3a871e6363",
+      "fetched_at": "2026-11-01T06:57:17.616524+00:00",
+      "review_status": "not_reviewed",
+      "author_missing_count": 0
+    },
+    "291622:3389": {
+      "status": "parsed",
+      "url": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=3389",
+      "post_count": 20,
+      "sha256": "61fc34ae452f1a718b2e4966870c1eb01bd59be15404a978c66317c22b61f8e0",
+      "fetched_at": "2026-11-01T06:57:20.624646+00:00",
       "review_status": "not_reviewed",
       "author_missing_count": 0
     }

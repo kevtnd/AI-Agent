@@ -1,23 +1,19 @@
 {
-  "at": "2026-11-01T00:34:46.227279+00:00",
+  "at": "2026-11-01T06:57:54.354985+00:00",
   "status": "partial",
-  "network_page_requests": 198,
-  "new_parsed_pages": 197,
-  "parsed_pages_total": 3188,
+  "network_page_requests": 200,
+  "new_parsed_pages": 198,
+  "parsed_pages_total": 3386,
   "target_pages": 8217,
   "text_review_complete": false,
   "failures": [
     {
-      "page": "291622:2500",
-      "error": "'utf-8' codec can't encode characters in position 6606-6607: surrogates not allowed"
+      "page": "291622:3320",
+      "error": "'utf-8' codec can't encode characters in position 20111-20114: surrogates not allowed"
     },
     {
-      "page": "291622:2582",
-      "error": "'utf-8' codec can't encode characters in position 13661-13662: surrogates not allowed"
-    },
-    {
-      "page": "291622:2588",
-      "error": "'utf-8' codec can't encode characters in position 313-314: surrogates not allowed"
+      "page": "291622:2601",
+      "error": "'utf-8' codec can't encode characters in position 121-122: surrogates not allowed"
     }
   ],
   "host_retry_epoch": 0

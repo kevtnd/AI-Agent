@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-11-01T18:51:33.047045+00:00",
-  "unique_posts": 75520,
-  "focus_posts": 6742,
+  "generated_at": "2026-11-01T22:39:08.592831+00:00",
+  "unique_posts": 79477,
+  "focus_posts": 7362,
   "topics": {
-    "entry": 13407,
-    "exit": 4446,
-    "trend": 15892,
-    "support_resistance": 6807,
-    "tdi": 12927,
-    "stochastic": 1600,
-    "macd": 114,
-    "management": 8889,
-    "data_quality": 4109
+    "entry": 14093,
+    "exit": 4756,
+    "trend": 16797,
+    "support_resistance": 7145,
+    "tdi": 13626,
+    "stochastic": 1706,
+    "macd": 123,
+    "management": 9324,
+    "data_quality": 4362
   },
   "authors": {
     "eelfranz": 464,
-    "emmanuel7788": 10240
+    "emmanuel7788": 11292
   },
-  "assets_discovered": 36773,
+  "assets_discovered": 39225,
   "asset_contents_reviewed": 0,
   "rules_verified": false,
   "complete": false,

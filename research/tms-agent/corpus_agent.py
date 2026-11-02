@@ -42,7 +42,7 @@ def save(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + '.tmp')
-    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    temp.write_text(json.dumps(data, ensure_ascii=True, indent=2), encoding='utf-8')
     temp.replace(path)
 
 
@@ -102,7 +102,7 @@ def parse_page(raw, url, thread):
             'text': text, 'quotes': quotes, 'topics': tags, 'assets': assets,
             'lane': 'big_e_original' if str(author_name).lower() == 'eelfranz' else
                     'emmanuel_variant' if str(author_name).lower() == 'emmanuel7788' else 'other_member',
-            'evidence_status': 'downloaded_unreviewed', 'text_sha256': digest(text.encode())})
+            'evidence_status': 'downloaded_unreviewed', 'text_sha256': digest(text.encode('utf-8', errors='surrogatepass'))})
         seen.add(match[1])
     if not posts:
         raise ValueError('no_post_bodies_extracted_selector_or_access_failure')
@@ -212,7 +212,7 @@ def main():
             record = {'url': url, 'retrieved_at': stamp(), 'sha256': digest(raw), 'posts': posts}
             target = root / 'pages' / str(thread['id']) / (str(page) + '.json.gz')
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(gzip.compress(json.dumps(record, ensure_ascii=False).encode(), mtime=0))
+            target.write_bytes(gzip.compress(json.dumps(record, ensure_ascii=True).encode(), mtime=0))
             state['pages'][key] = {'status': 'parsed', 'url': url, 'post_count': len(posts), 'sha256': digest(raw),
                 'fetched_at': record['retrieved_at'], 'review_status': 'not_reviewed',
                 'author_missing_count': sum(p['author'] is None for p in posts)}
@@ -266,7 +266,7 @@ def build_index(root, state, cfg):
                 continue
             record['posts'] = parse_page(gzip.decompress(raw_path.read_bytes()), record['url'], thread)
             record['reparsed_at'] = stamp()
-            parsed_path.write_bytes(gzip.compress(json.dumps(record, ensure_ascii=False).encode()))
+            parsed_path.write_bytes(gzip.compress(json.dumps(record, ensure_ascii=True).encode()))
     rows = []
     for path in sorted((root / 'pages').glob('*/*.json.gz')):
         record = json.loads(gzip.decompress(path.read_bytes()))
@@ -277,7 +277,7 @@ def build_index(root, state, cfg):
     index.mkdir(exist_ok=True)
     with gzip.open(index / 'posts.jsonl.gz', 'wt', encoding='utf-8') as f:
         for row in rows:
-            f.write(json.dumps(row, ensure_ascii=False) + '\n')
+            f.write(json.dumps(row, ensure_ascii=True) + '\n')
     # Compact retrieval index leaves full text in the cache, outside model context.
     fields = ['thread_id', 'post_id', 'post_number', 'author', 'lane', 'topics', 'url', 'text_sha256']
     with (index / 'catalog.csv').open('w', newline='', encoding='utf-8-sig') as f:
@@ -288,7 +288,7 @@ def build_index(root, state, cfg):
     focus = [p for p in rows if str(p['author']).lower() in cfg['focus_authors'] and p['topics']]
     with gzip.open(index / 'focus_posts.jsonl.gz', 'wt', encoding='utf-8') as f:
         for row in focus:
-            f.write(json.dumps(row, ensure_ascii=False) + '\n')
+            f.write(json.dumps(row, ensure_ascii=True) + '\n')
     save(index / 'summary.json', {'generated_at': stamp(), 'unique_posts': len(rows), 'focus_posts': len(focus),
         'topics': {k: sum(k in p['topics'] for p in rows) for k in TOPICS},
         'authors': {a: sum(str(p['author']).lower() == a for p in rows) for a in cfg['focus_authors']},

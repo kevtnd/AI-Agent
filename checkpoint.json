@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "at_utc": "2026-11-02T10:06:15.546167+00:00",
+  "llm_calls": 0,
+  "provider_history_calls": 0,
+  "collectors": {
+    "gold": {
+      "last_dispatch_epoch": 0,
+      "action": "healthy_wait_schedule",
+      "snapshot_at": "2026-11-02T09:10:23.832968+00:00",
+      "latest_run": {
+        "id": 41379114755,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/41379114755"
+      },
+      "frames": {
+        "D1": {
+          "collected": 21,
+          "complete": false,
+          "expected": 197,
+          "missing": 176
+        },
+        "H1": {
+          "collected": 215,
+          "complete": false,
+          "expected": 4563,
+          "missing": 4348
+        },
+        "H4": {
+          "collected": 133,
+          "complete": false,
+          "expected": 1189,
+          "missing": 1056
+        },
+        "M15": {
+          "collected": 223,
+          "complete": false,
+          "expected": 18252,
+          "missing": 18029
+        }
+      },
+      "errors": [],
+      "independent_capacity_observed": true,
+      "successful_requests_last_hour_at_snapshot": 20,
+      "gold_backtest_eligible": false,
+      "eligibility_note": "Requires separate six-month gap/warmup/real-timeframe audit and frozen HistData parameters; endpoints alone are insufficient."
+    },
+    "tms": {
+      "last_dispatch_epoch": 0,
+      "action": "healthy_wait_schedule",
+      "snapshot_at": "2026-11-02T08:35:54.692300+00:00",
+      "latest_run": {
+        "id": 41412873062,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/41412873062"
+      },
+      "parsed_pages": 4575,
+      "target_pages": 8217,
+      "errors": [],
+      "text_review_complete": false
+    }
+  },
+  "alerts": [
+    "histdata:failed_requires_code_or_source_review"
+  ],
+  "milestones": [],
+  "research_next": [
+    "Resolve HistData archive availability using existing verified snapshot; no synthetic data.",
+    "Implement stable content/code/config fingerprint and restore prior results before reruns.",
+    "Audit TMS original posts and attachments before changing frozen model specifications."
+  ],
+  "limits": "Controller dispatches existing collectors only. It cannot infer trading rules or repair arbitrary code.",
+  "histdata": {
+    "id": 41379103148,
+    "status": "completed",
+    "conclusion": "failure",
+    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/41379103148",
+    "head_sha": "ac71c9aedce3e4119085e907672fc444241d6e0b"
+  },
+  "attention_fingerprint": "1f07d849e7f41bf8a98775fff55704c5908f8dc9eb14561de4a464b38f4b904f",
+  "attention_changed": true
+}

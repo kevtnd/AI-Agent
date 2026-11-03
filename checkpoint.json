@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "at_utc": "2026-11-03T10:04:50.890486+00:00",
+  "at_utc": "2026-11-03T17:48:38.704844+00:00",
   "llm_calls": 0,
   "provider_history_calls": 0,
   "collectors": {
     "gold": {
-      "last_dispatch_epoch": 1793700290.890486,
+      "last_dispatch_epoch": 1793728118.704844,
       "action": "dispatched_existing_collector",
-      "snapshot_at": "2026-11-03T07:00:58.091608+00:00",
+      "snapshot_at": "2026-11-03T12:16:19.597393+00:00",
       "latest_run": {
-        "id": 41593464737,
+        "id": 41634226350,
         "status": "completed",
-        "conclusion": "failure",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/41593464737"
+        "conclusion": "success",
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/41634226350"
       },
       "frames": {
         "D1": {
@@ -22,56 +22,47 @@
           "missing": 176
         },
         "H1": {
-          "collected": 249,
+          "collected": 266,
           "complete": false,
-          "expected": 4584,
-          "missing": 4335
+          "expected": 4589,
+          "missing": 4323
         },
         "H4": {
-          "collected": 137,
+          "collected": 138,
           "complete": false,
-          "expected": 1195,
+          "expected": 1196,
           "missing": 1058
         },
         "M15": {
-          "collected": 272,
+          "collected": 293,
           "complete": false,
-          "expected": 18336,
-          "missing": 18064
+          "expected": 18356,
+          "missing": 18063
         }
       },
-      "errors": [
-        {
-          "end_utc": "2026-11-03T07:00:00+00:00",
-          "error": "Gold-API network request failed",
-          "key_label": "GOLD_API_KEY_2",
-          "timeframe": "M15"
-        }
-      ],
+      "errors": [],
       "independent_capacity_observed": true,
-      "successful_requests_last_hour_at_snapshot": 19,
+      "successful_requests_last_hour_at_snapshot": 20,
       "gold_backtest_eligible": false,
       "eligibility_note": "Requires separate six-month gap/warmup/real-timeframe audit and frozen HistData parameters; endpoints alone are insufficient."
     },
     "tms": {
       "last_dispatch_epoch": 0,
       "action": "healthy_wait_schedule",
-      "snapshot_at": "2026-11-03T08:14:55.528891+00:00",
+      "snapshot_at": "2026-11-03T16:20:13.888417+00:00",
       "latest_run": {
-        "id": 41600555956,
+        "id": 41671206245,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/41600555956"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/41671206245"
       },
-      "parsed_pages": 5175,
+      "parsed_pages": 5375,
       "target_pages": 8217,
       "errors": [],
       "text_review_complete": false
     }
   },
-  "alerts": [
-    "gold:snapshot_errors"
-  ],
+  "alerts": [],
   "milestones": [],
   "research_next": [
     "Resolve HistData archive availability using existing verified snapshot; no synthetic data.",
@@ -80,12 +71,12 @@
   ],
   "limits": "Controller dispatches existing collectors only. It cannot infer trading rules or repair arbitrary code.",
   "histdata": {
-    "id": 41593467416,
+    "id": 41634182188,
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/41593467416",
+    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/41634182188",
     "head_sha": "e80596138f193e920459ee81dcb7eff7ef0c83fc"
   },
-  "attention_fingerprint": "1c98ec8244824be11936ff5506258ef695e8f10c01bfbc20df285d263d514f91",
+  "attention_fingerprint": "d04ce83cc3080ce424df0055c20082b773917f1bc6b1a03f75a4b529b4515f2e",
   "attention_changed": true
 }

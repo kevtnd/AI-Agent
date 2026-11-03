@@ -2702,5 +2702,103 @@
     "path": "assets/8761d05c960a19a2ef6d7bdeebde7e0ee701442a8406a3db6fe2193feccb20c7.bin",
     "bytes": 53841,
     "retrieved_at": "2026-11-03T16:20:13.873036+00:00"
+  },
+  "https://www.forexfactory.com/attachment.php/1303219?attachmentid=1303219&d=1383212463": {
+    "url": "https://www.forexfactory.com/attachment.php/1303219?attachmentid=1303219&d=1383212463",
+    "label": "RSI: The Complete Guide",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13170360",
+    "status": "blocked",
+    "error": "404:http_error",
+    "retry_epoch": 1793829729.2654676
+  },
+  "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557": {
+    "url": "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557",
+    "label": "download",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13170360",
+    "status": "blocked",
+    "error": "404:http_error",
+    "retry_epoch": 1793829732.4185367
+  },
+  "https://www.forexfactory.com/attachment/image/3743284?d=1600341978": {
+    "url": "https://www.forexfactory.com/attachment/image/3743284?d=1600341978",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13170431",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "fee1949e5b0b1e1740f99b9da3ee73c5a89fd91aeaaa9eeb5f86d75ab48a9100",
+    "path": "assets/fee1949e5b0b1e1740f99b9da3ee73c5a89fd91aeaaa9eeb5f86d75ab48a9100.bin",
+    "bytes": 316474,
+    "retrieved_at": "2026-11-03T22:02:15.852656+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3743284/thumbnail?d=1600341978": {
+    "url": "https://www.forexfactory.com/attachment/image/3743284/thumbnail?d=1600341978",
+    "label": "Click to Enlarge\r\n\r\nName: Tekkies #108,428 17-9-2020 6-25-32 pm.png\r\nSize: 309 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13170431",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "579f109ecdca53f008962cc0b1b714dfcdcc5bcf5f1af6f3ef9adafe106b8c19",
+    "path": "assets/579f109ecdca53f008962cc0b1b714dfcdcc5bcf5f1af6f3ef9adafe106b8c19.bin",
+    "bytes": 245018,
+    "retrieved_at": "2026-11-03T22:02:18.560283+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3743285?d=1600342042": {
+    "url": "https://www.forexfactory.com/attachment/image/3743285?d=1600342042",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13170431",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "4c3dc4335b1db3950c179379aa5883bb4d1b67b99f556a8185a665f24dbc9f91",
+    "path": "assets/4c3dc4335b1db3950c179379aa5883bb4d1b67b99f556a8185a665f24dbc9f91.bin",
+    "bytes": 34773,
+    "retrieved_at": "2026-11-03T22:02:21.275842+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3743285/thumbnail?d=1600342042": {
+    "url": "https://www.forexfactory.com/attachment/image/3743285/thumbnail?d=1600342042",
+    "label": "Click to Enlarge\r\n\r\nName: GBPUSD Sep 17 M15 scalping 17-9-2020 4-08-26 pm.png\r\nSize: 46 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13170431",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "b6d24f3a5a1373cd3f8be9c7db75df40da2384e4e2b61666b372dbd071def7eb",
+    "path": "assets/b6d24f3a5a1373cd3f8be9c7db75df40da2384e4e2b61666b372dbd071def7eb.bin",
+    "bytes": 99579,
+    "retrieved_at": "2026-11-03T22:02:24.603716+00:00"
+  },
+  "https://resources.faireconomy.media/images/emojis/64/1f612.png?v=15.1": {
+    "url": "https://resources.faireconomy.media/images/emojis/64/1f612.png?v=15.1",
+    "label": "",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13170499",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "40c2d11dd3573b30d426876b00c5018a190092cbc451cf8bfc7ad7178cec5b72",
+    "path": "assets/40c2d11dd3573b30d426876b00c5018a190092cbc451cf8bfc7ad7178cec5b72.bin",
+    "bytes": 5960,
+    "retrieved_at": "2026-11-03T22:02:30.262398+00:00"
+  },
+  "https://resources.faireconomy.media/images/emojis/64/1f92b.png?v=15.1": {
+    "url": "https://resources.faireconomy.media/images/emojis/64/1f92b.png?v=15.1",
+    "label": "",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13170641",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "7f8bd8cdbafa5e4d8e3dd9a03b5f43b6d23e60b60156cd788f4d15471f213271",
+    "path": "assets/7f8bd8cdbafa5e4d8e3dd9a03b5f43b6d23e60b60156cd788f4d15471f213271.bin",
+    "bytes": 6383,
+    "retrieved_at": "2026-11-03T22:02:33.326728+00:00"
   }
 }

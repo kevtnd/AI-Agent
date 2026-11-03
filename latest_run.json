@@ -1,11 +1,16 @@
 {
-  "at": "2026-11-03T16:20:13.888417+00:00",
-  "status": "batch_finished",
+  "at": "2026-11-03T22:02:33.339853+00:00",
+  "status": "partial",
   "network_page_requests": 200,
-  "new_parsed_pages": 200,
-  "parsed_pages_total": 5375,
+  "new_parsed_pages": 199,
+  "parsed_pages_total": 5574,
   "target_pages": 8217,
   "text_review_complete": false,
-  "failures": [],
+  "failures": [
+    {
+      "page": "291622:5383",
+      "error": "Invalid IPv6 URL"
+    }
+  ],
   "host_retry_epoch": 0
 }

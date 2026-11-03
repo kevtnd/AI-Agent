@@ -198,9 +198,16 @@ def main():
     months=download_periods(now)
     frames=[]
     manifest=[]
+    deferred_months=[]
     with requests.Session() as session:
         for period in months:
-            frame,digest=download_month(session,period.year,period.month,'cache/histdata')
+            try:
+                frame,digest=download_month(session,period.year,period.month,'cache/histdata')
+            except RuntimeError as exc:
+                if str(period)==now.strftime('%Y-%m') and str(exc).startswith('HistData archive unavailable HTTP 200') and frames:
+                    deferred_months.append({'month':str(period),'reason':str(exc),'status':'unavailable_not_in_coverage'})
+                    continue
+                raise
             frames.append(frame)
             manifest.append({'month':str(period),'sha256_zip':digest,'m1_rows':len(frame),'identical_duplicate_rows_removed':frame.attrs.get('identical_duplicate_rows_removed',0),
                              'conflicting_minutes_quarantined':frame.attrs.get('conflicting_minutes_quarantined',0),
@@ -221,7 +228,7 @@ def main():
     source_report={'warmup':{'start_utc':warmup_start.isoformat(),'end_utc':progress['window']['start_utc'],
                     'months':warmup,'excluded_from_performance':True},'source':'HistData','basis':'BID','files':manifest,'history':progress,'quality':quality,
                    'actual_latest_m1_utc':m1.index.max().isoformat(),'generated_at_utc':now.isoformat(),
-                   'not_live_trading':True,'source_mixing':False}
+                   'deferred_months':deferred_months,'not_live_trading':True,'source_mixing':False}
     (output/'history_manifest.json').write_text(json.dumps(source_report,indent=2),encoding='utf-8')
     for tf in FRAMES:
         pd.DataFrame(list(state['bars'][tf].values())).sort_values('end_utc').to_csv(output/f'{tf}_HistData_ohlc.csv',index=False)

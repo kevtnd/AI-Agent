@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths:
+      - src/research_reuse.py
+      - tests/test_research_reuse.py
       - src/history_bulk.py
       - src/training.py
       - src/daily_risk_lab.py
@@ -54,17 +56,17 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python src/history_bulk.py
+      - name: Restore prior downstream research results
+        uses: actions/cache@v4
+        with:
+          path: cache/research-results
+          key: histdata-research-results-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            histdata-research-results-v1-
       - name: Recheck Crow and FVG SMC on the separate real HistData snapshot
         env:
           GH_STATE_TOKEN: ${{ github.token }}
-        run: |
-          python src/crow_lab.py
-          python src/smc_lab.py
-          python src/basket_lab.py
-          python src/topdown_lab.py
-          python src/daily_risk_lab.py
-          python src/emmanuel_mtf_lab.py
-          python src/shared_stop_lab.py
+        run: python src/research_reuse.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

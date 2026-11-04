@@ -51,7 +51,10 @@ def digest(data):
 
 
 def safe_url(url):
-    u = urlsplit(url)
+    try:
+        u = urlsplit(url)
+    except ValueError:
+        return False
     return u.scheme == 'https' and u.hostname in (
         'www.forexfactory.com', 'forexfactory.com', 'assets.faireconomy.media',
         'resources.faireconomy.media') and not u.username and not u.password
@@ -83,8 +86,15 @@ def parse_page(raw, url, thread):
             quotes.append({'text': quote.get_text(' ', strip=True), 'attribution': 'unresolved'})
             quote.decompose()
         assets = []
+        invalid_asset_links = []
         for element in body.select('img[src], a[href]'):
-            link = urljoin(url, element.get('src') or element.get('href'))
+            raw_link = element.get('src') or element.get('href')
+            try:
+                link = urljoin(url, raw_link)
+                urlsplit(link)  # malformed bracketed hosts must not discard post text
+            except ValueError as exc:
+                invalid_asset_links.append({'url_source': raw_link, 'error': str(exc), 'status': 'invalid_url_unreviewed'})
+                continue
             if safe_url(link) and (element.name == 'img' or re.search(r'attachment|\.(mq4|mq5|ex4|ex5|tpl|pdf|png|jpg|gif)(?:\?|$)', link, re.I)):
                 assets.append({'url': link, 'label': element.get('alt') or element.get_text(' ', strip=True),
                                'kind': 'image' if element.name == 'img' else 'attachment', 'review_status': 'not_inspected'})
@@ -100,6 +110,7 @@ def parse_page(raw, url, thread):
             'author': author_name, 'published_source_text': published,
             'url': HOST + '/thread/post/' + match[1], 'page_url': url,
             'text': text, 'quotes': quotes, 'topics': tags, 'assets': assets,
+            'invalid_asset_links': invalid_asset_links,
             'lane': 'big_e_original' if str(author_name).lower() == 'eelfranz' else
                     'emmanuel_variant' if str(author_name).lower() == 'emmanuel7788' else 'other_member',
             'evidence_status': 'downloaded_unreviewed', 'text_sha256': digest(text.encode('utf-8', errors='surrogatepass'))})

@@ -2711,7 +2711,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1793829729.2654676
+    "retry_epoch": 1793917157.996008
   },
   "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557": {
     "url": "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557",
@@ -2721,7 +2721,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1793829732.4185367
+    "retry_epoch": 1793917161.2349977
   },
   "https://www.forexfactory.com/attachment/image/3743284?d=1600341978": {
     "url": "https://www.forexfactory.com/attachment/image/3743284?d=1600341978",
@@ -3320,5 +3320,83 @@
     "path": "assets/67a100830e9e2e6135f9c6184513e4d2d09dca8b1b1c8f755080c3f8da33ad01.bin",
     "bytes": 44742,
     "retrieved_at": "2026-11-04T16:36:06.612106+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3933819?d=1620453620": {
+    "url": "https://www.forexfactory.com/attachment/image/3933819?d=1620453620",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13529257",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "27dd552b75c06c101bf3a1677eef3abc43f7fb6e1ebca54e534b7b4428d1e59d",
+    "path": "assets/27dd552b75c06c101bf3a1677eef3abc43f7fb6e1ebca54e534b7b4428d1e59d.bin",
+    "bytes": 97334,
+    "retrieved_at": "2026-11-04T22:19:24.096446+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3933819/thumbnail?d=1620453620": {
+    "url": "https://www.forexfactory.com/attachment/image/3933819/thumbnail?d=1620453620",
+    "label": "Click to Enlarge\r\n\r\nName: NU May07 H4 V19 7-5-2021 6-38-42 am.png\r\nSize: 95 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13529257",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "a54ceb9083dceadb41426b156987f1bbe86186b49ce1f7885ceb24f7259e9890",
+    "path": "assets/a54ceb9083dceadb41426b156987f1bbe86186b49ce1f7885ceb24f7259e9890.bin",
+    "bytes": 181906,
+    "retrieved_at": "2026-11-04T22:19:27.537109+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3933820?d=1620453630": {
+    "url": "https://www.forexfactory.com/attachment/image/3933820?d=1620453630",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13529257",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "fca2a5466ff6498b5318f42eaeff699bd630bfad5dfab1cd2788ebe831ab11ab",
+    "path": "assets/fca2a5466ff6498b5318f42eaeff699bd630bfad5dfab1cd2788ebe831ab11ab.bin",
+    "bytes": 99005,
+    "retrieved_at": "2026-11-04T22:19:30.166995+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3933820/thumbnail?d=1620453630": {
+    "url": "https://www.forexfactory.com/attachment/image/3933820/thumbnail?d=1620453630",
+    "label": "Click to Enlarge\r\n\r\nName: NU H4 V19 w D1 and W1 8-5-2021 1-58-27 pm.png\r\nSize: 97 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13529257",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "015886f4095f98b1a37048726efba4c4332fc59d191d75af67f807c21141f1e3",
+    "path": "assets/015886f4095f98b1a37048726efba4c4332fc59d191d75af67f807c21141f1e3.bin",
+    "bytes": 183235,
+    "retrieved_at": "2026-11-04T22:19:33.043279+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3933823?d=1620454481": {
+    "url": "https://www.forexfactory.com/attachment/image/3933823?d=1620454481",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13529269",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "f0096749a25f905da040ad1653136fc77ccc1ed03b7db821ff1677ae5eeeafcc",
+    "path": "assets/f0096749a25f905da040ad1653136fc77ccc1ed03b7db821ff1677ae5eeeafcc.bin",
+    "bytes": 736134,
+    "retrieved_at": "2026-11-04T22:19:36.331609+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3933823/thumbnail?d=1620454481": {
+    "url": "https://www.forexfactory.com/attachment/image/3933823/thumbnail?d=1620454481",
+    "label": "Click to Enlarge\r\n\r\nName: TMS bullshit found online 20-04-2016.png\r\nSize: 719 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13529269",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "1129f1b86775a437ddf2de01f78e808bad30bc6982c4a9305933940f15b7927b",
+    "path": "assets/1129f1b86775a437ddf2de01f78e808bad30bc6982c4a9305933940f15b7927b.bin",
+    "bytes": 391743,
+    "retrieved_at": "2026-11-04T22:19:39.613944+00:00"
   }
 }

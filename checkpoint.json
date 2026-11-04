@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "at_utc": "2026-11-04T09:56:34.275804+00:00",
+  "at_utc": "2026-11-04T11:33:52.075220+00:00",
   "llm_calls": 0,
   "provider_history_calls": 0,
   "collectors": {
     "gold": {
-      "last_dispatch_epoch": 1793747795.814312,
-      "action": "healthy_wait_schedule",
+      "last_dispatch_epoch": 1793792032.07522,
+      "action": "dispatched_existing_collector",
       "snapshot_at": "2026-11-04T07:57:10.956826+00:00",
       "latest_run": {
         "id": 41795765504,
@@ -47,8 +47,8 @@
       "eligibility_note": "Requires separate six-month gap/warmup/real-timeframe audit and frozen HistData parameters; endpoints alone are insufficient."
     },
     "tms": {
-      "last_dispatch_epoch": 0,
-      "action": "healthy_wait_schedule",
+      "last_dispatch_epoch": 1793792032.07522,
+      "action": "dispatched_existing_collector",
       "snapshot_at": "2026-11-04T08:20:02.682999+00:00",
       "latest_run": {
         "id": 41797296983,
@@ -78,5 +78,5 @@
     "head_sha": "d7334fe6dcd1b3f1ca449c1752cfc4b39fdae0f0"
   },
   "attention_fingerprint": "b98cface2c1d22bb9bfdb707d0f7073820540d2e080be0be9502616e6d939996",
-  "attention_changed": true
+  "attention_changed": false
 }

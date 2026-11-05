@@ -2711,7 +2711,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1793917157.996008
+    "retry_epoch": 1794006393.566084
   },
   "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557": {
     "url": "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557",
@@ -2721,7 +2721,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1793917161.2349977
+    "retry_epoch": 1794006396.639816
   },
   "https://www.forexfactory.com/attachment/image/3743284?d=1600341978": {
     "url": "https://www.forexfactory.com/attachment/image/3743284?d=1600341978",
@@ -4022,5 +4022,83 @@
     "path": "assets/644c4fc6497edd9c747b6264757a1c1212fd743faee19f28cb0e9996896961a8.bin",
     "bytes": 10667,
     "retrieved_at": "2026-11-05T22:09:19.327913+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4330456/thumbnail?d=1668095047": {
+    "url": "https://www.forexfactory.com/attachment/image/4330456/thumbnail?d=1668095047",
+    "label": "Click to Enlarge\r\n\r\nName: screenshot.png\r\nSize: 10 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14218218",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "bac19f3eb0953018c41c493f186d93e1b25f98ae441fd18575c5c5f7071441e1",
+    "path": "assets/bac19f3eb0953018c41c493f186d93e1b25f98ae441fd18575c5c5f7071441e1.bin",
+    "bytes": 9200,
+    "retrieved_at": "2026-11-05T23:06:39.603873+00:00"
+  },
+  "https://resources.faireconomy.media/images/emojis/64/1f339.png?v=15.1": {
+    "url": "https://resources.faireconomy.media/images/emojis/64/1f339.png?v=15.1",
+    "label": "",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14218381",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "6c0456591715169d80cd9d49818646bb9a0463c234db9f2b2f9d0ff088e7e991",
+    "path": "assets/6c0456591715169d80cd9d49818646bb9a0463c234db9f2b2f9d0ff088e7e991.bin",
+    "bytes": 5033,
+    "retrieved_at": "2026-11-05T23:06:45.546093+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4395020?d=1676245608": {
+    "url": "https://www.forexfactory.com/attachment/image/4395020?d=1676245608",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14323207",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "0c925198752822da5324ad031d5d51be78e62605a56b70622cb0b74e456dc205",
+    "path": "assets/0c925198752822da5324ad031d5d51be78e62605a56b70622cb0b74e456dc205.bin",
+    "bytes": 19517,
+    "retrieved_at": "2026-11-05T23:06:48.859237+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4395020/thumbnail?d=1676245608": {
+    "url": "https://www.forexfactory.com/attachment/image/4395020/thumbnail?d=1676245608",
+    "label": "Click to Enlarge\r\n\r\nName: EURAUD Feb13 Daily Big Picture ATR100 13-2-2023 7-40-27 am.png\r\nSize: 19 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14323207",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "46a16ea6109544f147ce25f618365fbf880ffdb5929178f39838c9d4fcd4b725",
+    "path": "assets/46a16ea6109544f147ce25f618365fbf880ffdb5929178f39838c9d4fcd4b725.bin",
+    "bytes": 11854,
+    "retrieved_at": "2026-11-05T23:06:51.756026+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4395021?d=1676245622": {
+    "url": "https://www.forexfactory.com/attachment/image/4395021?d=1676245622",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14323207",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "da6f391f9abeba631034446cbf42a80a3ff8af3adb029d32e2ac1766a8d7b156",
+    "path": "assets/da6f391f9abeba631034446cbf42a80a3ff8af3adb029d32e2ac1766a8d7b156.bin",
+    "bytes": 29607,
+    "retrieved_at": "2026-11-05T23:06:54.809468+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4395021/thumbnail?d=1676245622": {
+    "url": "https://www.forexfactory.com/attachment/image/4395021/thumbnail?d=1676245622",
+    "label": "Click to Enlarge\r\n\r\nName: EA ADR Pro 13-2-2023 7-45-02 am.png\r\nSize: 29 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14323207",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "2fb0e49fb11bdbdf31f731dd80fdc8c5f730851b611abac34d643ab888b2cc14",
+    "path": "assets/2fb0e49fb11bdbdf31f731dd80fdc8c5f730851b611abac34d643ab888b2cc14.bin",
+    "bytes": 20054,
+    "retrieved_at": "2026-11-05T23:06:57.755628+00:00"
   }
 }

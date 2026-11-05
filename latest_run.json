@@ -1,9 +1,9 @@
 {
-  "at": "2026-11-05T22:09:19.351976+00:00",
+  "at": "2026-11-05T23:06:57.779147+00:00",
   "status": "batch_finished",
   "network_page_requests": 200,
   "new_parsed_pages": 200,
-  "parsed_pages_total": 7973,
+  "parsed_pages_total": 8173,
   "target_pages": 8217,
   "text_review_complete": false,
   "failures": [],

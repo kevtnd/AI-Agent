@@ -232,7 +232,8 @@ def main():
     (output/'history_manifest.json').write_text(json.dumps(source_report,indent=2),encoding='utf-8')
     for tf in FRAMES:
         pd.DataFrame(list(state['bars'][tf].values())).sort_values('end_utc').to_csv(output/f'{tf}_HistData_ohlc.csv',index=False)
-    report,model=run_training(state,progress)
+    from research_reuse import cached_training
+    report,model=cached_training(run_training,state,progress)
     report['history_quality_manifest']='history_manifest.json'
     (output/'training_status.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')
     if os.getenv('GH_STATE_TOKEN'):

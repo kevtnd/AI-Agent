@@ -45,4 +45,21 @@ class ResearchReuseTests(unittest.TestCase):
             p.write_text('corrupt')
             self.assertFalse(reuse.restore(c,o,'key'))
 
+
+    def test_training_reuse_and_corruption(self):
+        from unittest.mock import patch, Mock
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); (root/'output').mkdir()
+            (root/'output/history_manifest.json').write_text('{}')
+            run=Mock(return_value=({'status':'candidate'}, {'weights':[1]}))
+            with patch.object(reuse.Path, 'cwd', return_value=root), patch.object(reuse, 'fingerprint', return_value='stable'):
+                first=reuse.cached_training(run, {}, {})
+                second=reuse.cached_training(run, {}, {})
+                self.assertEqual(first, second)
+                self.assertEqual(run.call_count, 1)
+                self.assertTrue(json.loads((root/'output/training_reuse.json').read_text())['reused'])
+                (root/'cache/research-results/training-stable/files/training_pair.json').write_text('corrupt')
+                reuse.cached_training(run, {}, {})
+                self.assertEqual(run.call_count, 2)
+
 if __name__=='__main__': unittest.main()

@@ -50,19 +50,19 @@ jobs:
           key: histdata-xauusd-m1-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             histdata-xauusd-m1-v1-
-      - name: Download actual monthly files, validate coverage, train and evaluate
-        env:
-          GH_STATE_TOKEN: ${{ github.token }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python src/history_bulk.py
-      - name: Restore prior downstream research results
+      - name: Restore prior training and lab results
         uses: actions/cache@v4
         with:
           path: cache/research-results
           key: histdata-research-results-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             histdata-research-results-v1-
+      - name: Download actual monthly files, validate coverage, train and evaluate
+        env:
+          GH_STATE_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python src/history_bulk.py
       - name: Recheck Crow and FVG SMC on the separate real HistData snapshot
         env:
           GH_STATE_TOKEN: ${{ github.token }}

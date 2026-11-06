@@ -252,7 +252,13 @@ def main():
                       'training_status':report['status'],'evaluation':report.get('evaluation')},indent=2),flush=True)
     if os.getenv('TELEGRAM_BOT_TOKEN') and os.getenv('TELEGRAM_CHAT_ID'):
         message=f'Forex Agent — offline historical research.\nSource: HistData BID (separate from live Gold-API).\nWindow: {state["history_window"]["start_utc"]} to {state["history_window"]["end_utc"]}\nTraining: {report["status"]}.\nNo live trade or order; see GitHub artifact for held-out metrics.'
-        print('Telegram research status:',send_telegram(message,os.getenv('TELEGRAM_BOT_TOKEN'),os.getenv('TELEGRAM_CHAT_ID')))
+        try:
+            print('Telegram research status:',send_telegram(message,os.getenv('TELEGRAM_BOT_TOKEN'),os.getenv('TELEGRAM_CHAT_ID')))
+        except RuntimeError:
+            # Notification transport must not invalidate completed research or cache save.
+            warning={'status':'delivery_failed','research_results_preserved':True}
+            (output/'notification_status.json').write_text(json.dumps(warning),encoding='utf-8')
+            print('Telegram notification failed; research results preserved',file=sys.stderr)
     return 0 if model is not None else 2
 
 

@@ -2711,7 +2711,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1794006393.566084
+    "retry_epoch": 1794094180.4072778
   },
   "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557": {
     "url": "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557",
@@ -2721,7 +2721,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1794006396.639816
+    "retry_epoch": 1794094183.4350157
   },
   "https://www.forexfactory.com/attachment/image/3743284?d=1600341978": {
     "url": "https://www.forexfactory.com/attachment/image/3743284?d=1600341978",
@@ -4516,5 +4516,83 @@
     "path": "assets/bc4c2fc9af491db37a93d3fece7423698fceaa6b89a442c0db7a0309bd115816.bin",
     "bytes": 22877,
     "retrieved_at": "2026-11-06T18:24:14.613000+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3933834?d=1620459669": {
+    "url": "https://www.forexfactory.com/attachment/image/3933834?d=1620459669",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13529288",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "58b3a6e1bf7fb36f3590a73900939c06b3a82026a4701f60fa9b4cbfcffea4af",
+    "path": "assets/58b3a6e1bf7fb36f3590a73900939c06b3a82026a4701f60fa9b4cbfcffea4af.bin",
+    "bytes": 56579,
+    "retrieved_at": "2026-11-06T23:29:46.687018+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3933834/thumbnail?d=1620459669": {
+    "url": "https://www.forexfactory.com/attachment/image/3933834/thumbnail?d=1620459669",
+    "label": "Click to Enlarge\r\n\r\nName: GU Daily NRI4IB MC3.png\r\nSize: 55 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13529288",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "1d810fcf437dd3469b09c79f0c1fded5b208cb8c54107e84cc0fedf598ea9713",
+    "path": "assets/1d810fcf437dd3469b09c79f0c1fded5b208cb8c54107e84cc0fedf598ea9713.bin",
+    "bytes": 78862,
+    "retrieved_at": "2026-11-06T23:29:49.644798+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2347066?d=1496989846": {
+    "url": "https://www.forexfactory.com/attachment/image/2347066?d=1496989846",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9960510",
+    "status": "downloaded",
+    "mime": "image/jpeg",
+    "sha256": "8b2321553411ae17f06f5693fed7ce26d54c4125d9e1d0c3444ebeb39138f886",
+    "path": "assets/8b2321553411ae17f06f5693fed7ce26d54c4125d9e1d0c3444ebeb39138f886.bin",
+    "bytes": 287224,
+    "retrieved_at": "2026-11-06T23:29:52.736685+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2347066/thumbnail?d=1496989846": {
+    "url": "https://www.forexfactory.com/attachment/image/2347066/thumbnail?d=1496989846",
+    "label": "Click to Enlarge\r\n\r\nName: 2017-06-09_14-H4.jpg\r\nSize: 280 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9960510",
+    "status": "downloaded",
+    "mime": "image/jpeg",
+    "sha256": "80b762d2b5593045eeb1f2167f64de9d68417967b49b311d908e5183d458b81e",
+    "path": "assets/80b762d2b5593045eeb1f2167f64de9d68417967b49b311d908e5183d458b81e.bin",
+    "bytes": 59897,
+    "retrieved_at": "2026-11-06T23:29:55.533280+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2348223?d=1497038972": {
+    "url": "https://www.forexfactory.com/attachment/image/2348223?d=1497038972",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9963657",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "ecfd8f714110ae1f4674b6430495aff8f54a7a3a7e8246acd91d35789fdcec1b",
+    "path": "assets/ecfd8f714110ae1f4674b6430495aff8f54a7a3a7e8246acd91d35789fdcec1b.bin",
+    "bytes": 51477,
+    "retrieved_at": "2026-11-06T23:29:58.680380+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2348223/thumbnail?d=1497038972": {
+    "url": "https://www.forexfactory.com/attachment/image/2348223/thumbnail?d=1497038972",
+    "label": "Click to Enlarge\r\n\r\nName: GBPUSD 1min.PNG\r\nSize: 50 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9963657",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "29a961e69cd391f9b6b1883ae3dcfb8f3025fe94a448a36b3f770bd0d7048d2d",
+    "path": "assets/29a961e69cd391f9b6b1883ae3dcfb8f3025fe94a448a36b3f770bd0d7048d2d.bin",
+    "bytes": 162526,
+    "retrieved_at": "2026-11-06T23:30:01.735127+00:00"
   }
 }

@@ -53,6 +53,41 @@ def restore(cache, output, key):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+
+def cached_training(run, state, progress):
+    """Reuse the exact report/model pair only after snapshot and file validation."""
+    root = Path.cwd()
+    output = root / 'output'
+    manifest = json.loads((output / 'history_manifest.json').read_text())
+    key = fingerprint(root, manifest)
+    cache = root / 'cache/research-results' / ('training-' + key)
+    reused = restore(cache, output, key)
+    if reused:
+        try:
+            pair = json.loads((output / 'training_pair.json').read_text())
+            report, model = pair['report'], pair['model']
+            if not isinstance(report, dict) or 'status' not in report:
+                raise ValueError('Invalid training pair')
+        except (OSError, ValueError, KeyError, TypeError):
+            reused = False
+    if not reused:
+        report, model = run(state, progress)
+        payload = json.dumps(dict(report=report, model=model), allow_nan=False)
+        # Do not cache failed/non-candidate outcomes; preserve existing exit behavior.
+        if model is not None:
+            if cache.exists():
+                shutil.rmtree(cache)
+            target = cache / 'files/training_pair.json'
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(payload)
+            (cache / 'complete.json').write_text(json.dumps(dict(
+                fingerprint=key, files={'training_pair.json': digest(target)})))
+        (output / 'training_pair.json').write_text(payload)
+    (output / 'training_reuse.json').write_text(json.dumps(dict(
+        fingerprint=key, reused=reused, new_training=not reused,
+        note='Reused evaluation; not a new holdout.')))
+    return report, model
+
 def main():
     root = Path.cwd()
     output = root / 'output'

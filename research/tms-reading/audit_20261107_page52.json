@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-07",
+  "source_branch": "tms-corpus",
+  "source_path": "pages/291622/52.json.gz",
+  "source_blob_sha": "b25df0eda78c79c30a2826412aa72d8d378ca44f",
+  "source_kind": "collector_parsed_post_text_not_full_html",
+  "page": 52,
+  "post_range": [
+    1021,
+    1040
+  ],
+  "posts_text_reviewed": 20,
+  "full_page_html_verified": false,
+  "images_reviewed": 0,
+  "code_reviewed": 0,
+  "rule_posts": [
+    {
+      "post": 1025,
+      "id": "4586967",
+      "author": "eelfranz",
+      "date_source": "May 2, 2011",
+      "url": "https://www.forexfactory.com/thread/post/4586967",
+      "finding": "Cross is setup only; check PA, highs/lows, SR, Stoch. H4 night/H1 day and 6am exit described as personal style; timezone unresolved."
+    },
+    {
+      "post": 1038,
+      "id": "4587197",
+      "author": "eelfranz",
+      "date_source": "May 2, 2011",
+      "url": "https://www.forexfactory.com/thread/post/4587197",
+      "finding": "Early candle momentum preferred but a little late allowed; odds statement is author claim, not measured. Broker differences acknowledged."
+    },
+    {
+      "post": 1040,
+      "id": "4587216",
+      "author": "eelfranz",
+      "date_source": "May 2, 2011",
+      "url": "https://www.forexfactory.com/thread/post/4587216",
+      "finding": "Consolidation, no Stoch confirmation and nearby swing lows cited against chart setups."
+    }
+  ],
+  "gaps": [
+    "Member chart references in #1027/#1028 have no chart assets in parsed cache; absence from assets is not proof of no original image.",
+    "Quoted context and original HTML not reverified; original linked #955 not read this batch.",
+    "Listed images only emojis; no image/code inspection claimed.",
+    "Existing gaps pages42-51 retained; no recovery inferred."
+  ],
+  "contradictions": [
+    "Strict new-candle-only entry is stronger than author #1038; closed-bar-only remains project causal constraint."
+  ],
+  "emmanuel_new_evidence": false,
+  "cache_hit": 1,
+  "fetched_forum": 0,
+  "completed_new_parsed_text_pages": 1,
+  "full_pages_completed": 0,
+  "next_forward_page": 53
+}

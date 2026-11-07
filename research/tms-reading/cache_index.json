@@ -344,6 +344,17 @@
       "summary": "Big E #1025 requires PA/SR/Stoch checks beyond TDI cross; 6am exit is personal routine with unspecified timezone. #1038 permits somewhat late entry with lower claimed odds (unverified), broker feeds change crosses. #1040 rejects consolidation/no Stoch confirmation/nearby swing lows. Closed-candle engine remains an adaptation. Members' BE managers not original author requirements.",
       "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=52",
       "batch": "audit_20261107_page52.json"
+    },
+    {
+      "page": 53,
+      "posts": [
+        1041,
+        1060
+      ],
+      "status": "parsed_text_reviewed_visuals_unverified",
+      "summary": "Big E #1047 rejects countertrend short despite TDI/Stoch alignment. #1056 distinguishes preferred candle opening from permissible late entry with claimed lower odds; not a measured probability. #1060 intrabar pullback exit anecdote needs chart. Member #1043 new-candle-only and #1054 next-open-only exits cannot be attributed to Big E.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=53",
+      "batch": "audit_20261107_page53.json"
     }
   ],
   "partial_pages": [
@@ -360,7 +371,7 @@
     46,
     47
   ],
-  "next_forward_page": 53,
+  "next_forward_page": 54,
   "critical_correction": "Big E #776 retracts prior late-entry example; first-two-candles rule retained. See batch32_41.",
   "raw_source_cache": "Not present; do not claim full page HTML/text was cached",
   "image_code_cache": "Not present"

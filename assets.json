@@ -2711,7 +2711,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1794094180.4072778
+    "retry_epoch": 1794182108.3119123
   },
   "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557": {
     "url": "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557",
@@ -2721,7 +2721,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1794094183.4350157
+    "retry_epoch": 1794182111.3616176
   },
   "https://www.forexfactory.com/attachment/image/3743284?d=1600341978": {
     "url": "https://www.forexfactory.com/attachment/image/3743284?d=1600341978",
@@ -4916,5 +4916,83 @@
     "path": "assets/1eb514052ed55cdb3dc5dac68ce62ee4946827badcda69e0b057e4726349665d.bin",
     "bytes": 148933,
     "retrieved_at": "2026-11-07T20:30:21.799613+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3692760?d=1594987260": {
+    "url": "https://www.forexfactory.com/attachment/image/3692760?d=1594987260",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13065027",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "bd064a2b6c4bb853d68786ef5eb5069d13e997b3274504f88f8615c2c33367ad",
+    "path": "assets/bd064a2b6c4bb853d68786ef5eb5069d13e997b3274504f88f8615c2c33367ad.bin",
+    "bytes": 32082,
+    "retrieved_at": "2026-11-07T23:55:14.348312+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3692760/thumbnail?d=1594987260": {
+    "url": "https://www.forexfactory.com/attachment/image/3692760/thumbnail?d=1594987260",
+    "label": "Click to Enlarge\r\n\r\nName: poiut.PNG\r\nSize: 58 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13065027",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "3dd2be05d73a18c0717118b1bb822bb98a69c90d9a9d9bb9ef4d6409a1602dae",
+    "path": "assets/3dd2be05d73a18c0717118b1bb822bb98a69c90d9a9d9bb9ef4d6409a1602dae.bin",
+    "bytes": 148812,
+    "retrieved_at": "2026-11-07T23:55:17.320563+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3692771?d=1594988979": {
+    "url": "https://www.forexfactory.com/attachment/image/3692771?d=1594988979",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13065089",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "fcb8a126de780b034e3ff9beb4d4cb47e7b291964b10dcb4f310f8e916699017",
+    "path": "assets/fcb8a126de780b034e3ff9beb4d4cb47e7b291964b10dcb4f310f8e916699017.bin",
+    "bytes": 236392,
+    "retrieved_at": "2026-11-07T23:55:20.737925+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3692771/thumbnail?d=1594988979": {
+    "url": "https://www.forexfactory.com/attachment/image/3692771/thumbnail?d=1594988979",
+    "label": "Click to Enlarge\r\n\r\nName: TMS_V19 EA screenshot.png\r\nSize: 231 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13065089",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "37bc853149ce742c6cacedf516d1973277d446138fe83efa0f420508b4519a2f",
+    "path": "assets/37bc853149ce742c6cacedf516d1973277d446138fe83efa0f420508b4519a2f.bin",
+    "bytes": 149883,
+    "retrieved_at": "2026-11-07T23:55:23.312846+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3692773?d=1594989199": {
+    "url": "https://www.forexfactory.com/attachment/image/3692773?d=1594989199",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13065098",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "3fea2ad2a725292f4321e8011f02461007a9b98d33b2c68107552c8fd62ff7ff",
+    "path": "assets/3fea2ad2a725292f4321e8011f02461007a9b98d33b2c68107552c8fd62ff7ff.bin",
+    "bytes": 54195,
+    "retrieved_at": "2026-11-07T23:55:26.745632+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3692773/thumbnail?d=1594989199": {
+    "url": "https://www.forexfactory.com/attachment/image/3692773/thumbnail?d=1594989199",
+    "label": "Click to Enlarge\r\n\r\nName: ENQ20 TDI cloud.png\r\nSize: 53 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13065098",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "8cd57ce9982cee6445503f1f6ee736f631e8fc19d3ecd204b9273be8581cef7c",
+    "path": "assets/8cd57ce9982cee6445503f1f6ee736f631e8fc19d3ecd204b9273be8581cef7c.bin",
+    "bytes": 143838,
+    "retrieved_at": "2026-11-07T23:55:29.872626+00:00"
   }
 }

@@ -355,6 +355,17 @@
       "summary": "Big E #1047 rejects countertrend short despite TDI/Stoch alignment. #1056 distinguishes preferred candle opening from permissible late entry with claimed lower odds; not a measured probability. #1060 intrabar pullback exit anecdote needs chart. Member #1043 new-candle-only and #1054 next-open-only exits cannot be attributed to Big E.",
       "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=53",
       "batch": "audit_20261107_page53.json"
+    },
+    {
+      "page": 54,
+      "posts": [
+        1061,
+        1080
+      ],
+      "status": "parsed_text_reviewed_visuals_unverified",
+      "summary": "Big E #1068 waits for actual green/red cross on a setup that could bounce; #1073 visual clock-angle anecdote needs chart. Member #1062 claims TDI updates only at new candle: indicator-version hypothesis, not verified code behavior. #1065 EMA5 entry and 90% exit claim belong to jrushing. Bounce/cross remain separate; #1080 Stoch agreement is unanswered question here.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=54",
+      "batch": "audit_20261107_page54.json"
     }
   ],
   "partial_pages": [
@@ -371,7 +382,7 @@
     46,
     47
   ],
-  "next_forward_page": 54,
+  "next_forward_page": 55,
   "critical_correction": "Big E #776 retracts prior late-entry example; first-two-candles rule retained. See batch32_41.",
   "raw_source_cache": "Not present; do not claim full page HTML/text was cached",
   "image_code_cache": "Not present"

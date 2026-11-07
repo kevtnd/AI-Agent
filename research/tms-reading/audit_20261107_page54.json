@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-07",
+  "source_branch": "tms-corpus",
+  "source_path": "pages/291622/54.json.gz",
+  "source_blob_sha": "5cdfc9c611ba923749920647ff8c8bb70b328f8a",
+  "source_kind": "collector_parsed_post_text_not_full_html",
+  "page": 54,
+  "post_range": [
+    1061,
+    1080
+  ],
+  "posts_text_reviewed": 20,
+  "full_page_html_verified": false,
+  "images_reviewed": 0,
+  "code_reviewed": 0,
+  "record": {
+    "page": 54,
+    "posts": [
+      1061,
+      1080
+    ],
+    "status": "parsed_text_reviewed_visuals_unverified",
+    "summary": "Big E #1068 waits for actual green/red cross on a setup that could bounce; #1073 visual clock-angle anecdote needs chart. Member #1062 claims TDI updates only at new candle: indicator-version hypothesis, not verified code behavior. #1065 EMA5 entry and 90% exit claim belong to jrushing. Bounce/cross remain separate; #1080 Stoch agreement is unanswered question here.",
+    "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=54",
+    "batch": "audit_20261107_page54.json"
+  },
+  "rule_posts": [
+    {
+      "post": 1068,
+      "author": "eelfranz",
+      "date": "May 2, 2011",
+      "url": "https://www.forexfactory.com/thread/post/4587357",
+      "finding": "Potential setup may bounce back; waits for green to cross red, notes lower lows."
+    },
+    {
+      "post": 1073,
+      "author": "eelfranz",
+      "date": "May 3, 2011",
+      "url": "https://www.forexfactory.com/thread/post/4587397",
+      "finding": "Clock-angle trade anecdote; visual context absent, cannot translate into fixed numerical slope."
+    }
+  ],
+  "gaps": [
+    "Charts referenced #1065/#1068/#1073/#1074 unavailable in parsed assets; no chart review claimed.",
+    "External tinypic URL in #1080 not inspected.",
+    "Indicator version/code behavior for #1062 unverified.",
+    "Earlier partial/blocked gaps unchanged."
+  ],
+  "contradictions": [
+    "Member #1062 static-until-new-bar TDI claim needs original indicator code; not promoted to generic TDI fact.",
+    "jrushing EMA5 crossing description cannot override earlier Big E #307 no required EMA cross."
+  ],
+  "emmanuel_new_evidence": false,
+  "cache_hit": 1,
+  "fetched_forum": 0,
+  "next_forward_page": 55
+}

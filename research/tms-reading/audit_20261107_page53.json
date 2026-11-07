@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-07",
+  "source_branch": "tms-corpus",
+  "source_path": "pages/291622/53.json.gz",
+  "source_blob_sha": "ed0ac449817bdb12c5504f9749246b75370f0110",
+  "source_kind": "collector_parsed_post_text_not_full_html",
+  "page": 53,
+  "post_range": [
+    1041,
+    1060
+  ],
+  "posts_text_reviewed": 20,
+  "full_page_html_verified": false,
+  "images_reviewed": 0,
+  "code_reviewed": 0,
+  "record": {
+    "page": 53,
+    "posts": [
+      1041,
+      1060
+    ],
+    "status": "parsed_text_reviewed_visuals_unverified",
+    "summary": "Big E #1047 rejects countertrend short despite TDI/Stoch alignment. #1056 distinguishes preferred candle opening from permissible late entry with claimed lower odds; not a measured probability. #1060 intrabar pullback exit anecdote needs chart. Member #1043 new-candle-only and #1054 next-open-only exits cannot be attributed to Big E.",
+    "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=53",
+    "batch": "audit_20261107_page53.json"
+  },
+  "rule_posts": [
+    {
+      "post": 1047,
+      "author": "eelfranz",
+      "date": "May 2, 2011",
+      "url": "https://www.forexfactory.com/thread/post/4587266",
+      "finding": "Strong uptrend and short-lived previous countertrend reversals outweigh aligned TDI/Stoch; author would wait long."
+    },
+    {
+      "post": 1056,
+      "author": "eelfranz",
+      "date": "May 2, 2011",
+      "url": "https://www.forexfactory.com/thread/post/4587314",
+      "finding": "Beginning means opening; two-hours-old is not beginning, but later entry permitted with claimed lower odds. Confirms NoJobRob explanation."
+    },
+    {
+      "post": 1060,
+      "author": "eelfranz",
+      "date": "May 2, 2011",
+      "url": "https://www.forexfactory.com/thread/post/4587336",
+      "finding": "Personal H1 candle2 pullback exit and profit anecdote; no measured performance inference."
+    }
+  ],
+  "gaps": [
+    "Charts referenced in #1041/#1058/#1060 absent from parsed asset list: visual context unresolved.",
+    "External CompassFX video #1051 not reviewed.",
+    "Earlier page42-51 gaps retained."
+  ],
+  "contradictions": [
+    "GeraldFX #1043 stricter entry timing and KumoDragon #1054 next-open-only exit are member interpretations; Big E #1056 permits late entry and #1060 describes pullback exit."
+  ],
+  "emmanuel_new_evidence": false,
+  "cache_hit": 1,
+  "fetched_forum": 0,
+  "next_forward_page": 54
+}

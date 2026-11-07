@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-10-30",
+  "as_of": "2026-11-07",
   "kind": "reviewed_summary_cache_not_full_source",
   "policy": "Read compact cache first; fetch only missing source or disputed rule. Never claim summary cache equals inspected chart/code.",
   "text_pages": [
@@ -333,6 +333,17 @@
       "summary": "Big E #802 rejects automated EA as his method; author belief, not controlled test. #808 says no personal trade log. EA mention not proof of verified implementation. User research models remain distinct from claimed exact-author system.",
       "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=41",
       "batch": "batch_20261030_pages32_41.json"
+    },
+    {
+      "page": 52,
+      "posts": [
+        1021,
+        1040
+      ],
+      "status": "parsed_text_reviewed_visuals_unverified",
+      "summary": "Big E #1025 requires PA/SR/Stoch checks beyond TDI cross; 6am exit is personal routine with unspecified timezone. #1038 permits somewhat late entry with lower claimed odds (unverified), broker feeds change crosses. #1040 rejects consolidation/no Stoch confirmation/nearby swing lows. Closed-candle engine remains an adaptation. Members' BE managers not original author requirements.",
+      "source": "https://www.forexfactory.com/thread/291622-trading-made-simple?page=52",
+      "batch": "audit_20261107_page52.json"
     }
   ],
   "partial_pages": [
@@ -349,7 +360,7 @@
     46,
     47
   ],
-  "next_forward_page": 52,
+  "next_forward_page": 53,
   "critical_correction": "Big E #776 retracts prior late-entry example; first-two-candles rule retained. See batch32_41.",
   "raw_source_cache": "Not present; do not claim full page HTML/text was cached",
   "image_code_cache": "Not present"

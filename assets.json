@@ -4594,5 +4594,15 @@
     "path": "assets/29a961e69cd391f9b6b1883ae3dcfb8f3025fe94a448a36b3f770bd0d7048d2d.bin",
     "bytes": 162526,
     "retrieved_at": "2026-11-06T23:30:01.735127+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4884360?d=1737666422": {
+    "url": "https://www.forexfactory.com/attachment/image/4884360?d=1737666422",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15126187",
+    "status": "blocked",
+    "error": "403:http_error",
+    "retry_epoch": 1794107439.760619
   }
 }

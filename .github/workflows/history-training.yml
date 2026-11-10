@@ -44,14 +44,14 @@ jobs:
       - run: python -m pip check
       - name: Offline mechanism tests; fixtures are not real performance
         run: python -m unittest discover -s tests -v
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: cache/histdata
           key: histdata-xauusd-m1-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             histdata-xauusd-m1-v1-
       - name: Restore prior training and lab results
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: cache/research-results
           key: histdata-research-results-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -67,6 +67,16 @@ jobs:
         env:
           GH_STATE_TOKEN: ${{ github.token }}
         run: python src/research_reuse.py
+      - name: Persist verified HistData archives before artifact upload
+        uses: actions/cache/save@v4
+        with:
+          path: cache/histdata
+          key: histdata-xauusd-m1-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Persist completed fingerprint results before artifact upload
+        uses: actions/cache/save@v4
+        with:
+          path: cache/research-results
+          key: histdata-research-results-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

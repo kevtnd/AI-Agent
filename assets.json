@@ -2711,7 +2711,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1794274864.9666421
+    "retry_epoch": 1794363423.268414
   },
   "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557": {
     "url": "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557",
@@ -2721,7 +2721,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1794274868.0115044
+    "retry_epoch": 1794363426.3034244
   },
   "https://www.forexfactory.com/attachment/image/3743284?d=1600341978": {
     "url": "https://www.forexfactory.com/attachment/image/3743284?d=1600341978",
@@ -5696,5 +5696,83 @@
     "path": "assets/aec06730c5d3486db5f39f8acd564d658198be51de2b275cce656abf830c071f.bin",
     "bytes": 25398,
     "retrieved_at": "2026-11-09T19:15:16.285167+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4730354?d=1717377009": {
+    "url": "https://www.forexfactory.com/attachment/image/4730354?d=1717377009",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14887397",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "a495178f7fbf10c8784ea8d325f5c020cf2889ec4c24759cf0eda288f768b169",
+    "path": "assets/a495178f7fbf10c8784ea8d325f5c020cf2889ec4c24759cf0eda288f768b169.bin",
+    "bytes": 40859,
+    "retrieved_at": "2026-11-10T02:17:09.353708+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4730354/thumbnail?d=1717377009": {
+    "url": "https://www.forexfactory.com/attachment/image/4730354/thumbnail?d=1717377009",
+    "label": "Click to Enlarge\r\n\r\nName: FF Cal Week 23 3-6-2024 9-04-21 am.png\r\nSize: 40 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14887397",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "b170ea14a8c852aa4217259ea717dd3e681f6f2cf642fc6051d57c3f3595f837",
+    "path": "assets/b170ea14a8c852aa4217259ea717dd3e681f6f2cf642fc6051d57c3f3595f837.bin",
+    "bytes": 23693,
+    "retrieved_at": "2026-11-10T02:17:12.246355+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4730356?d=1717377524": {
+    "url": "https://www.forexfactory.com/attachment/image/4730356?d=1717377524",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14887400",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "7992834d1ca6778714ac34bc387e88bffb521a0b00b4de6c08e32455be913fa8",
+    "path": "assets/7992834d1ca6778714ac34bc387e88bffb521a0b00b4de6c08e32455be913fa8.bin",
+    "bytes": 29474,
+    "retrieved_at": "2026-11-10T02:17:15.267517+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4730356/thumbnail?d=1717377524": {
+    "url": "https://www.forexfactory.com/attachment/image/4730356/thumbnail?d=1717377524",
+    "label": "Click to Enlarge\r\n\r\nName: BTC H4 Jun03 note Stoch 3-6-2024 9-13-17 am.png\r\nSize: 34 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14887400",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "d08e68e56d2beb3161633d988ff480f8254cd5fa330f603f672ce78b7aa5badd",
+    "path": "assets/d08e68e56d2beb3161633d988ff480f8254cd5fa330f603f672ce78b7aa5badd.bin",
+    "bytes": 25904,
+    "retrieved_at": "2026-11-10T02:17:18.494222+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4730384?d=1717379712": {
+    "url": "https://www.forexfactory.com/attachment/image/4730384?d=1717379712",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14887432",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "770406ceef00f5b1eadfce988d715e525764956352eb5b91208227f4b5d658c8",
+    "path": "assets/770406ceef00f5b1eadfce988d715e525764956352eb5b91208227f4b5d658c8.bin",
+    "bytes": 56568,
+    "retrieved_at": "2026-11-10T02:17:21.531286+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4730384/thumbnail?d=1717379712": {
+    "url": "https://www.forexfactory.com/attachment/image/4730384/thumbnail?d=1717379712",
+    "label": "Click to Enlarge\r\n\r\nName: USD pairs Jun03 4Hr 3-6-2024 9-52-25 am.png\r\nSize: 55 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14887432",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "8128915c6ee5665dda83e44cf9f463de8a4e0dc800cc92a05230aeae1c9117c6",
+    "path": "assets/8128915c6ee5665dda83e44cf9f463de8a4e0dc800cc92a05230aeae1c9117c6.bin",
+    "bytes": 40220,
+    "retrieved_at": "2026-11-10T02:17:24.688690+00:00"
   }
 }

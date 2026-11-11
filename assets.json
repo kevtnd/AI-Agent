@@ -2711,7 +2711,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1794363423.268414
+    "retry_epoch": 1794476206.2043262
   },
   "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557": {
     "url": "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557",
@@ -2721,7 +2721,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1794363426.3034244
+    "retry_epoch": 1794476209.2607594
   },
   "https://www.forexfactory.com/attachment/image/3743284?d=1600341978": {
     "url": "https://www.forexfactory.com/attachment/image/3743284?d=1600341978",
@@ -6190,5 +6190,83 @@
     "path": "assets/9fb4ee4e3c6eea4dd6a42f715067892184d925bdcd6d9c66119c967094559d3f.bin",
     "bytes": 108028,
     "retrieved_at": "2026-11-11T02:15:09.873833+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3506575?d=1575893740": {
+    "url": "https://www.forexfactory.com/attachment/image/3506575?d=1575893740",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12653548",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "9ef2383f6174cc6647dd3d2063960488a5153f12f46ddf1cd0dda705ea88e674",
+    "path": "assets/9ef2383f6174cc6647dd3d2063960488a5153f12f46ddf1cd0dda705ea88e674.bin",
+    "bytes": 63296,
+    "retrieved_at": "2026-11-11T09:36:52.592659+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3506575/thumbnail?d=1575893740": {
+    "url": "https://www.forexfactory.com/attachment/image/3506575/thumbnail?d=1575893740",
+    "label": "Click to Enlarge\r\n\r\nName: EURJPY Dec 09 M15 fractals 09-12-2019 20-11-33.png\r\nSize: 62 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12653548",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "111cb2ea383b2f0d053bab19a24108b9be475c174ce9b46c70f1b8dd72d240c4",
+    "path": "assets/111cb2ea383b2f0d053bab19a24108b9be475c174ce9b46c70f1b8dd72d240c4.bin",
+    "bytes": 110320,
+    "retrieved_at": "2026-11-11T09:36:55.459821+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3506582?d=1575894987": {
+    "url": "https://www.forexfactory.com/attachment/image/3506582?d=1575894987",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12653576",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "9e152a9cc2cfff40c316861995aefb6539fba66cf5a41835127b10dedb19fb8c",
+    "path": "assets/9e152a9cc2cfff40c316861995aefb6539fba66cf5a41835127b10dedb19fb8c.bin",
+    "bytes": 101260,
+    "retrieved_at": "2026-11-11T09:36:58.624124+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3506582/thumbnail?d=1575894987": {
+    "url": "https://www.forexfactory.com/attachment/image/3506582/thumbnail?d=1575894987",
+    "label": "Click to Enlarge\r\n\r\nName: DE30 Dec 09 crappy TDI vs PA 09-12-2019 20-32-45.png\r\nSize: 99 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12653576",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "670e23bf3eedb8a24563366a972c56d14e68f78af0642e10986c151a98088974",
+    "path": "assets/670e23bf3eedb8a24563366a972c56d14e68f78af0642e10986c151a98088974.bin",
+    "bytes": 98703,
+    "retrieved_at": "2026-11-11T09:37:01.861915+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3506587?d=1575895664": {
+    "url": "https://www.forexfactory.com/attachment/image/3506587?d=1575895664",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12653602",
+    "status": "downloaded",
+    "mime": "image/jpeg",
+    "sha256": "bf3fbaf25c5889d7f55402a94b706d8c6ddbd5150ad641a3c8fe9785cf445221",
+    "path": "assets/bf3fbaf25c5889d7f55402a94b706d8c6ddbd5150ad641a3c8fe9785cf445221.bin",
+    "bytes": 105706,
+    "retrieved_at": "2026-11-11T09:37:04.424601+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3506587/thumbnail?d=1575895664": {
+    "url": "https://www.forexfactory.com/attachment/image/3506587/thumbnail?d=1575895664",
+    "label": "Click to Enlarge\r\n\r\nName: emm_bullshit.jpg\r\nSize: 103 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12653602",
+    "status": "downloaded",
+    "mime": "image/jpeg",
+    "sha256": "a81e9b7bbe7b46769d7ade254b5e3dfa4178a04163e2379488dac86d9215285a",
+    "path": "assets/a81e9b7bbe7b46769d7ade254b5e3dfa4178a04163e2379488dac86d9215285a.bin",
+    "bytes": 17734,
+    "retrieved_at": "2026-11-11T09:37:07.619322+00:00"
   }
 }

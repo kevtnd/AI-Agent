@@ -2711,7 +2711,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1794476206.2043262
+    "retry_epoch": 1794575548.755201
   },
   "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557": {
     "url": "https://www.forexfactory.com/attachment.php/1297876?attachmentid=1297876&d=1382477557",
@@ -2721,7 +2721,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13170360",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1794476209.2607594
+    "retry_epoch": 1794575551.7883587
   },
   "https://www.forexfactory.com/attachment/image/3743284?d=1600341978": {
     "url": "https://www.forexfactory.com/attachment/image/3743284?d=1600341978",
@@ -6580,5 +6580,83 @@
     "path": "assets/95af44ba7fdf4b4fef6e701b82cb0f363f87d244783ee9fee0916dbde2359a0b.bin",
     "bytes": 55530,
     "retrieved_at": "2026-11-12T04:24:41.011428+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3498492/thumbnail?d=1574857319": {
+    "url": "https://www.forexfactory.com/attachment/image/3498492/thumbnail?d=1574857319",
+    "label": "Click to Enlarge\r\n\r\nName: EURUSD Nov 27 2am candle 27-11-2019 20-21-03.png\r\nSize: 54 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12636087",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "32efaac305818686976215072d5c19c682f62b71b9d5621370c1609ba99bb95b",
+    "path": "assets/32efaac305818686976215072d5c19c682f62b71b9d5621370c1609ba99bb95b.bin",
+    "bytes": 74662,
+    "retrieved_at": "2026-11-12T13:12:35.114177+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3498494?d=1574857466": {
+    "url": "https://www.forexfactory.com/attachment/image/3498494?d=1574857466",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12636089",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "c9a7fa07db871944a3dd1255c3024026148cc182f011f4678a9904a045bac332",
+    "path": "assets/c9a7fa07db871944a3dd1255c3024026148cc182f011f4678a9904a045bac332.bin",
+    "bytes": 42698,
+    "retrieved_at": "2026-11-12T13:12:38.240500+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3498494/thumbnail?d=1574857466": {
+    "url": "https://www.forexfactory.com/attachment/image/3498494/thumbnail?d=1574857466",
+    "label": "Click to Enlarge\r\n\r\nName: Big E #3044.png\r\nSize: 42 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12636089",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "90ce1399f56d400ac1586b6d2df70e18d785262afcb3c53586a780523c595a95",
+    "path": "assets/90ce1399f56d400ac1586b6d2df70e18d785262afcb3c53586a780523c595a95.bin",
+    "bytes": 75569,
+    "retrieved_at": "2026-11-12T13:12:41.102758+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3498497?d=1574857506": {
+    "url": "https://www.forexfactory.com/attachment/image/3498497?d=1574857506",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12636089",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "9e190bed9864147a6a6fb016538311947ca697b4183d87f8fe10b9b4937c5d5d",
+    "path": "assets/9e190bed9864147a6a6fb016538311947ca697b4183d87f8fe10b9b4937c5d5d.bin",
+    "bytes": 46387,
+    "retrieved_at": "2026-11-12T13:12:44.095467+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3498497/thumbnail?d=1574857506": {
+    "url": "https://www.forexfactory.com/attachment/image/3498497/thumbnail?d=1574857506",
+    "label": "Click to Enlarge\r\n\r\nName: Big E #3103.png\r\nSize: 45 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12636089",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "eaf344f814fd4a0fbae00e9e02a32a9154b80791b456a1d4d214d8fcae6f5183",
+    "path": "assets/eaf344f814fd4a0fbae00e9e02a32a9154b80791b456a1d4d214d8fcae6f5183.bin",
+    "bytes": 71404,
+    "retrieved_at": "2026-11-12T13:12:46.911489+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3498495?d=1574857477": {
+    "url": "https://www.forexfactory.com/attachment/image/3498495?d=1574857477",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/12636089",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "cdf9aef61e8142f097009061b1ea3df0892341a433a859000f1304824bbdfa68",
+    "path": "assets/cdf9aef61e8142f097009061b1ea3df0892341a433a859000f1304824bbdfa68.bin",
+    "bytes": 60511,
+    "retrieved_at": "2026-11-12T13:12:49.970321+00:00"
   }
 }

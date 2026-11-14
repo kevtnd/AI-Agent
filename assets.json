@@ -7370,5 +7370,15 @@
     "status": "blocked",
     "error": "403:http_error",
     "retry_epoch": 1794758171.1604974
+  },
+  "https://www.forexfactory.com/attachment/image/4880211/thumbnail?d=1737108977": {
+    "url": "https://www.forexfactory.com/attachment/image/4880211/thumbnail?d=1737108977",
+    "label": "Click to Enlarge\r\n\r\nName: 2R Expectancy.png\r\nSize: 50 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15119264",
+    "status": "blocked",
+    "error": "403:http_error",
+    "retry_epoch": 1794775189.836506
   }
 }

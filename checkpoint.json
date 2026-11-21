@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "at_utc": "2026-11-21T11:45:46.383458+00:00",
+  "at_utc": "2026-11-21T19:09:03.738655+00:00",
   "llm_calls": 0,
   "provider_history_calls": 0,
   "collectors": {
@@ -49,12 +49,12 @@
     "tms": {
       "last_dispatch_epoch": 1793931794.972724,
       "action": "target_reached_audit_required",
-      "snapshot_at": "2026-11-21T07:31:18.589609+00:00",
+      "snapshot_at": "2026-11-21T15:35:51.219770+00:00",
       "latest_run": {
-        "id": 44880532593,
+        "id": 44919931673,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/44880532593"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/44919931673"
       },
       "parsed_pages": 8217,
       "target_pages": 8217,
@@ -82,5 +82,5 @@
     "head_sha": "f5f5acd7dbdb4163613e7c21b8bd3adbc5e657ba"
   },
   "attention_fingerprint": "2f56b31a169af14b255cdff41c8548b8a533272c033e2de38a8fa24c6a8350ca",
-  "attention_changed": true
+  "attention_changed": false
 }

@@ -9876,5 +9876,103 @@
     "path": "assets/1d9150841b11e6b274c194e39a1b522b1d898e29032a9623558890db44688732.bin",
     "bytes": 55077,
     "retrieved_at": "2026-11-21T21:08:16.286550+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/1368461/thumbnail?d=1392284194": {
+    "url": "https://www.forexfactory.com/attachment/image/1368461/thumbnail?d=1392284194",
+    "label": "Click to Enlarge\r\n\r\nName: apb.PNG\r\nSize: 54 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/7279067",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "ff05f180d7d31241b57d0d34e51c0eb4e8d0ea81400e47f7280bfe009405e334",
+    "path": "assets/ff05f180d7d31241b57d0d34e51c0eb4e8d0ea81400e47f7280bfe009405e334.bin",
+    "bytes": 165311,
+    "retrieved_at": "2026-11-22T01:26:29.314800+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/1368483?d=1392285769": {
+    "url": "https://www.forexfactory.com/attachment/image/1368483?d=1392285769",
+    "label": "",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/7279171",
+    "status": "downloaded",
+    "mime": "image/jpeg",
+    "sha256": "3fe5cecc8f60b75aca975562d39799f4ee239a6c91818f772562d5ac4d8f9b0f",
+    "path": "assets/3fe5cecc8f60b75aca975562d39799f4ee239a6c91818f772562d5ac4d8f9b0f.bin",
+    "bytes": 45097,
+    "retrieved_at": "2026-11-22T01:26:32.109543+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/1368509?d=1392287004": {
+    "url": "https://www.forexfactory.com/attachment/image/1368509?d=1392287004",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/7279234",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "530290fbfab321072000e2193af7649bebc1263d03dc6c7a3d9e8537c780f117",
+    "path": "assets/530290fbfab321072000e2193af7649bebc1263d03dc6c7a3d9e8537c780f117.bin",
+    "bytes": 33994,
+    "retrieved_at": "2026-11-22T01:26:35.304782+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/1368509/thumbnail?d=1392287004": {
+    "url": "https://www.forexfactory.com/attachment/image/1368509/thumbnail?d=1392287004",
+    "label": "Click to Enlarge\r\n\r\nName: EA 13Feb M15 scalp.png\r\nSize: 33 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/7279234",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "1f2896e81dea8a6d153294623df17a525144e4953799406e49a42fd35a4153d5",
+    "path": "assets/1f2896e81dea8a6d153294623df17a525144e4953799406e49a42fd35a4153d5.bin",
+    "bytes": 63096,
+    "retrieved_at": "2026-11-22T01:26:38.216515+00:00"
+  },
+  "https://www.forexfactory.com/attachment.php/2895518?attachmentid=2895518": {
+    "url": "https://www.forexfactory.com/attachment.php/2895518?attachmentid=2895518",
+    "label": "click to download",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13581074",
+    "status": "blocked",
+    "error": "404:http_error",
+    "retry_epoch": 1795397201.2144597
+  },
+  "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672": {
+    "url": "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672",
+    "label": "click to download",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13581074",
+    "status": "blocked",
+    "error": "404:http_error",
+    "retry_epoch": 1795397204.095053
+  },
+  "https://www.forexfactory.com/attachment/image/3963542?d=1623574306": {
+    "url": "https://www.forexfactory.com/attachment/image/3963542?d=1623574306",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13581083",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "cae1721ffe5b0389af185999e2b51e2dc3b7c5b1c85bc453a97121954ff339d3",
+    "path": "assets/cae1721ffe5b0389af185999e2b51e2dc3b7c5b1c85bc453a97121954ff339d3.bin",
+    "bytes": 63232,
+    "retrieved_at": "2026-11-22T01:26:47.135340+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/3963542/thumbnail?d=1623574306": {
+    "url": "https://www.forexfactory.com/attachment/image/3963542/thumbnail?d=1623574306",
+    "label": "Click to Enlarge\r\n\r\nName: Blessing3 back-test TMS CCI H1 13-6-2021 4-49-39 pm.png\r\nSize: 62 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/13581083",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "347d0517d1535368a26a9969d68e03b1f04d4a1dabca17ea9a541842403f110c",
+    "path": "assets/347d0517d1535368a26a9969d68e03b1f04d4a1dabca17ea9a541842403f110c.bin",
+    "bytes": 57906,
+    "retrieved_at": "2026-11-22T01:26:50.207654+00:00"
   }
 }

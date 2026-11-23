@@ -9937,7 +9937,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795397201.2144597
+    "retry_epoch": 1795488911.688128
   },
   "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672": {
     "url": "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672",
@@ -9947,7 +9947,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795397204.095053
+    "retry_epoch": 1795488914.7337642
   },
   "https://www.forexfactory.com/attachment/image/3963542?d=1623574306": {
     "url": "https://www.forexfactory.com/attachment/image/3963542?d=1623574306",
@@ -10286,5 +10286,83 @@
     "path": "assets/6e03f73b1f8e77a60d7b8343f039245f5e98b24bdde979f33266ede7d93d1a72.bin",
     "bytes": 44721,
     "retrieved_at": "2026-11-22T22:10:51.174514+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2523991/thumbnail?d=1508372286": {
+    "url": "https://www.forexfactory.com/attachment/image/2523991/thumbnail?d=1508372286",
+    "label": "Click to Enlarge\r\n\r\nName: AUDJPY Week 42 Oct 18 IB breakout.png\r\nSize: 44 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/10404383",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "04415c3f6ca10a642c3e86d0578d3ceffa6aaac40b09ec1b85a5b751332ee8a3",
+    "path": "assets/04415c3f6ca10a642c3e86d0578d3ceffa6aaac40b09ec1b85a5b751332ee8a3.bin",
+    "bytes": 55686,
+    "retrieved_at": "2026-11-23T02:55:17.846371+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2523996?d=1508372826": {
+    "url": "https://www.forexfactory.com/attachment/image/2523996?d=1508372826",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/10404383",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "ceff3267be731f64e1eb930bd9b4b60f6d474d59ef79cc26d744c12c3ca848c7",
+    "path": "assets/ceff3267be731f64e1eb930bd9b4b60f6d474d59ef79cc26d744c12c3ca848c7.bin",
+    "bytes": 88226,
+    "retrieved_at": "2026-11-23T02:55:20.812481+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2523996/thumbnail?d=1508372826": {
+    "url": "https://www.forexfactory.com/attachment/image/2523996/thumbnail?d=1508372826",
+    "label": "Click to Enlarge\r\n\r\nName: AUDJPY Week 42 WeeklyPivot PPA.png\r\nSize: 86 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/10404383",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "d738d325aff224b035535f227b14a7a63bf6c2978c72099bc9359d05d4404c83",
+    "path": "assets/d738d325aff224b035535f227b14a7a63bf6c2978c72099bc9359d05d4404c83.bin",
+    "bytes": 143123,
+    "retrieved_at": "2026-11-23T02:55:23.973605+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2524018?d=1508373658": {
+    "url": "https://www.forexfactory.com/attachment/image/2524018?d=1508373658",
+    "label": "",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/10404435",
+    "status": "downloaded",
+    "mime": "image/jpeg",
+    "sha256": "a73e229da81bbc8aaf05483d0bcf800752e51ddcb7cd5cea063db0c10b5786c5",
+    "path": "assets/a73e229da81bbc8aaf05483d0bcf800752e51ddcb7cd5cea063db0c10b5786c5.bin",
+    "bytes": 44068,
+    "retrieved_at": "2026-11-23T02:55:26.986472+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2524026?d=1508374596": {
+    "url": "https://www.forexfactory.com/attachment/image/2524026?d=1508374596",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/10404443",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "aa27c207c9a8e72c8a5af853c69f76fc25f9e929aab99367ff2c1c5d3d191bee",
+    "path": "assets/aa27c207c9a8e72c8a5af853c69f76fc25f9e929aab99367ff2c1c5d3d191bee.bin",
+    "bytes": 44453,
+    "retrieved_at": "2026-11-23T02:55:29.695537+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2524026/thumbnail?d=1508374596": {
+    "url": "https://www.forexfactory.com/attachment/image/2524026/thumbnail?d=1508374596",
+    "label": "Click to Enlarge\r\n\r\nName: GBPCAD Week 42 Head and Shoulders.png\r\nSize: 49 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/10404443",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "897fb731904c0c1a5af9f4b17ea613a1c52f385517e9febe15c539776f48c6b9",
+    "path": "assets/897fb731904c0c1a5af9f4b17ea613a1c52f385517e9febe15c539776f48c6b9.bin",
+    "bytes": 82025,
+    "retrieved_at": "2026-11-23T02:55:32.896589+00:00"
   }
 }

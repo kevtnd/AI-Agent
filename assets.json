@@ -9937,7 +9937,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795488911.688128
+    "retry_epoch": 1795638235.1095726
   },
   "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672": {
     "url": "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672",
@@ -9947,7 +9947,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795488914.7337642
+    "retry_epoch": 1795638238.1391513
   },
   "https://www.forexfactory.com/attachment/image/3963542?d=1623574306": {
     "url": "https://www.forexfactory.com/attachment/image/3963542?d=1623574306",
@@ -10676,5 +10676,83 @@
     "path": "assets/a7563983f3cc3acde7f35b743aa52ea65e3ee8e93cc902e5e67b7d6f43cd2dc8.bin",
     "bytes": 67674,
     "retrieved_at": "2026-11-24T09:46:29.895589+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4334749/thumbnail?d=1668674605": {
+    "url": "https://www.forexfactory.com/attachment/image/4334749/thumbnail?d=1668674605",
+    "label": "Click to Enlarge\r\n\r\nName: XAUUSD Nov17 ADR Weekly Range 17-11-2022 4-41-01 pm.png\r\nSize: 34 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14225751",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "c5a10dd855f5ea396f1918e6043d99d8558b6243d97b2a3d8a45f1fd44b21eac",
+    "path": "assets/c5a10dd855f5ea396f1918e6043d99d8558b6243d97b2a3d8a45f1fd44b21eac.bin",
+    "bytes": 22917,
+    "retrieved_at": "2026-11-24T20:24:01.315209+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4334762?d=1668675751": {
+    "url": "https://www.forexfactory.com/attachment/image/4334762?d=1668675751",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14225775",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "125f695716bd0bfd73633ad6a85be18529dcc34b88b345c1462b31beb8a7b51c",
+    "path": "assets/125f695716bd0bfd73633ad6a85be18529dcc34b88b345c1462b31beb8a7b51c.bin",
+    "bytes": 9850,
+    "retrieved_at": "2026-11-24T20:24:04.106695+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4334762/thumbnail?d=1668675751": {
+    "url": "https://www.forexfactory.com/attachment/image/4334762/thumbnail?d=1668675751",
+    "label": "Click to Enlarge\r\n\r\nName: screenshot.png\r\nSize: 11 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14225775",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "1573a2f10b69f281693b0ebe5c76be50a7e0eb21bac8f95666063fdff62d6cf9",
+    "path": "assets/1573a2f10b69f281693b0ebe5c76be50a7e0eb21bac8f95666063fdff62d6cf9.bin",
+    "bytes": 11078,
+    "retrieved_at": "2026-11-24T20:24:07.267352+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4334766?d=1668676132": {
+    "url": "https://www.forexfactory.com/attachment/image/4334766?d=1668676132",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14225783",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "e7d78b0ec8cb33914a7faf1737cc468c880a252abc0e237d638c178aaa510d8a",
+    "path": "assets/e7d78b0ec8cb33914a7faf1737cc468c880a252abc0e237d638c178aaa510d8a.bin",
+    "bytes": 230900,
+    "retrieved_at": "2026-11-24T20:24:10.386582+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4334766/thumbnail?d=1668676132": {
+    "url": "https://www.forexfactory.com/attachment/image/4334766/thumbnail?d=1668676132",
+    "label": "Click to Enlarge\r\n\r\nName: early bird second mouse.png\r\nSize: 225 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14225783",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "960c14065032fa60e7df1b10bf7fcff2eb95c0eab3f2817e463ccc30a6ece741",
+    "path": "assets/960c14065032fa60e7df1b10bf7fcff2eb95c0eab3f2817e463ccc30a6ece741.bin",
+    "bytes": 40386,
+    "retrieved_at": "2026-11-24T20:24:13.355282+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4334886?d=1668684696": {
+    "url": "https://www.forexfactory.com/attachment/image/4334886?d=1668684696",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14225970",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "849c80084d6451ac4f98d065c1af2de9db8d4fd50e60884f78f0fba1eeefc3fe",
+    "path": "assets/849c80084d6451ac4f98d065c1af2de9db8d4fd50e60884f78f0fba1eeefc3fe.bin",
+    "bytes": 36354,
+    "retrieved_at": "2026-11-24T20:24:16.119695+00:00"
   }
 }

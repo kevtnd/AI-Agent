@@ -9937,7 +9937,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795638235.1095726
+    "retry_epoch": 1795733426.6318226
   },
   "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672": {
     "url": "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672",
@@ -9947,7 +9947,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795638238.1391513
+    "retry_epoch": 1795733429.6622152
   },
   "https://www.forexfactory.com/attachment/image/3963542?d=1623574306": {
     "url": "https://www.forexfactory.com/attachment/image/3963542?d=1623574306",
@@ -10962,5 +10962,83 @@
     "path": "assets/d176e8baca58fc2cffdb2fa9e9106ab29d17363ad061af73ca143eede5f1ad25.bin",
     "bytes": 44577,
     "retrieved_at": "2026-11-25T13:38:48.925382+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4335468?d=1668727043": {
+    "url": "https://www.forexfactory.com/attachment/image/4335468?d=1668727043",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14226922",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "030e732b6a89216ff4429d8dddc28bcc9199ab3edf971bd229896ef1da54b15f",
+    "path": "assets/030e732b6a89216ff4429d8dddc28bcc9199ab3edf971bd229896ef1da54b15f.bin",
+    "bytes": 208540,
+    "retrieved_at": "2026-11-25T22:50:32.623030+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4335468/thumbnail?d=1668727043": {
+    "url": "https://www.forexfactory.com/attachment/image/4335468/thumbnail?d=1668727043",
+    "label": "Click to Enlarge\r\n\r\nName: Big E #696.png\r\nSize: 226 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14226922",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "90fe2c3ca5d18f4d9bd45fb41c48f5f77e399d30221b3de22c09137e5d99217a",
+    "path": "assets/90fe2c3ca5d18f4d9bd45fb41c48f5f77e399d30221b3de22c09137e5d99217a.bin",
+    "bytes": 68450,
+    "retrieved_at": "2026-11-25T22:50:35.802090+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2032643?d=1475622330": {
+    "url": "https://www.forexfactory.com/attachment/image/2032643?d=1475622330",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9178600",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "ffed41e8c09e3ce45b0c5577116813846749b7837d8e13fe47622011133db468",
+    "path": "assets/ffed41e8c09e3ce45b0c5577116813846749b7837d8e13fe47622011133db468.bin",
+    "bytes": 68918,
+    "retrieved_at": "2026-11-25T22:50:38.895683+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2032643/thumbnail?d=1475622330": {
+    "url": "https://www.forexfactory.com/attachment/image/2032643/thumbnail?d=1475622330",
+    "label": "Click to Enlarge\r\n\r\nName: EURGBP Week 40 H4 chart Oct 5 BRN 8800.png\r\nSize: 67 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9178600",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "41063ad5ce23c80dd7eb7a77a26cb3e70f4d07cd7e1d65c8ba653486de2aba4d",
+    "path": "assets/41063ad5ce23c80dd7eb7a77a26cb3e70f4d07cd7e1d65c8ba653486de2aba4d.bin",
+    "bytes": 151645,
+    "retrieved_at": "2026-11-25T22:50:41.899128+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/1601488?d=1422792874": {
+    "url": "https://www.forexfactory.com/attachment/image/1601488?d=1422792874",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/8037738",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "5ca2ea1d8e318e6fcfac46414c3bc7f66fa9cda30ffe0f0ec18d64ed2255d1bb",
+    "path": "assets/5ca2ea1d8e318e6fcfac46414c3bc7f66fa9cda30ffe0f0ec18d64ed2255d1bb.bin",
+    "bytes": 71294,
+    "retrieved_at": "2026-11-25T22:50:44.861483+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/1601488/thumbnail?d=1422792874": {
+    "url": "https://www.forexfactory.com/attachment/image/1601488/thumbnail?d=1422792874",
+    "label": "Click to Enlarge\r\n\r\nName: EURCAD TMS PA setup examples.png\r\nSize: 70 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/8037738",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "f943e64713dd8bb2f1ec280bc27b23858375155749535185773385bc8b8232fb",
+    "path": "assets/f943e64713dd8bb2f1ec280bc27b23858375155749535185773385bc8b8232fb.bin",
+    "bytes": 131164,
+    "retrieved_at": "2026-11-25T22:50:47.964622+00:00"
   }
 }

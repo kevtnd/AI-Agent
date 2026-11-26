@@ -9937,7 +9937,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795733426.6318226
+    "retry_epoch": 1795821327.3873997
   },
   "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672": {
     "url": "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672",
@@ -9947,7 +9947,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795733429.6622152
+    "retry_epoch": 1795821330.42123
   },
   "https://www.forexfactory.com/attachment/image/3963542?d=1623574306": {
     "url": "https://www.forexfactory.com/attachment/image/3963542?d=1623574306",
@@ -11248,5 +11248,83 @@
     "path": "assets/0c10b1e7eb4cf753bdf28a484143b359136189d2252e11e1d56e894c919a440d.bin",
     "bytes": 37070,
     "retrieved_at": "2026-11-26T14:23:38.125341+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5002740/thumbnail?d=1752731793": {
+    "url": "https://www.forexfactory.com/attachment/image/5002740/thumbnail?d=1752731793",
+    "label": "Click to Enlarge\r\n\r\nName: XAU July17 1Hr next candle buy 17-7-2025 1-52-16 pm.png\r\nSize: 36 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15314772",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "3c180922eab4009fa7b3eb1a2919567572a168cda01fb6df9749e363f466ce2f",
+    "path": "assets/3c180922eab4009fa7b3eb1a2919567572a168cda01fb6df9749e363f466ce2f.bin",
+    "bytes": 30475,
+    "retrieved_at": "2026-11-26T23:15:33.525834+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5002882?d=1752742156": {
+    "url": "https://www.forexfactory.com/attachment/image/5002882?d=1752742156",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15314968",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "9bf955b5134864e226971293f11d47f2bbb20ca2022a6c583c7c1ea87b715be7",
+    "path": "assets/9bf955b5134864e226971293f11d47f2bbb20ca2022a6c583c7c1ea87b715be7.bin",
+    "bytes": 36140,
+    "retrieved_at": "2026-11-26T23:15:36.469059+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5002882/thumbnail?d=1752742156": {
+    "url": "https://www.forexfactory.com/attachment/image/5002882/thumbnail?d=1752742156",
+    "label": "Click to Enlarge\r\n\r\nName: XAU July 17 London 0945am 17-7-2025 4-45-41 pm.png\r\nSize: 35 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15314968",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "4324cae84e9582ac4e94da364f5b6a23a2f99b5d821919b0c823732403a8d853",
+    "path": "assets/4324cae84e9582ac4e94da364f5b6a23a2f99b5d821919b0c823732403a8d853.bin",
+    "bytes": 24965,
+    "retrieved_at": "2026-11-26T23:15:39.529782+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5003374?d=1752777449": {
+    "url": "https://www.forexfactory.com/attachment/image/5003374?d=1752777449",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15315909",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "5dad1cdd087d07f44177a668ce06a1ccf34daf5dc23ba92250498f8ef3fc3d96",
+    "path": "assets/5dad1cdd087d07f44177a668ce06a1ccf34daf5dc23ba92250498f8ef3fc3d96.bin",
+    "bytes": 60599,
+    "retrieved_at": "2026-11-26T23:15:42.550466+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5003374/thumbnail?d=1752777449": {
+    "url": "https://www.forexfactory.com/attachment/image/5003374/thumbnail?d=1752777449",
+    "label": "Click to Enlarge\r\n\r\nName: screenshot.png\r\nSize: 59 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15315909",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "d9065f6956ac2a26994d75d865813b6b62906ac9672ad823dafa373e938e4bd2",
+    "path": "assets/d9065f6956ac2a26994d75d865813b6b62906ac9672ad823dafa373e938e4bd2.bin",
+    "bytes": 27906,
+    "retrieved_at": "2026-11-26T23:15:45.520380+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5003376?d=1752777557": {
+    "url": "https://www.forexfactory.com/attachment/image/5003376?d=1752777557",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15315909",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "bdbfb467fb3a3d7a3d57a843638b2f5fe3b1ebebc22092e577ee072e6d616f01",
+    "path": "assets/bdbfb467fb3a3d7a3d57a843638b2f5fe3b1ebebc22092e577ee072e6d616f01.bin",
+    "bytes": 45501,
+    "retrieved_at": "2026-11-26T23:15:48.560781+00:00"
   }
 }

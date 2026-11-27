@@ -9937,7 +9937,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795821327.3873997
+    "retry_epoch": 1795908941.9061701
   },
   "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672": {
     "url": "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672",
@@ -9947,7 +9947,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795821330.42123
+    "retry_epoch": 1795908944.9599729
   },
   "https://www.forexfactory.com/attachment/image/3963542?d=1623574306": {
     "url": "https://www.forexfactory.com/attachment/image/3963542?d=1623574306",
@@ -11534,5 +11534,83 @@
     "path": "assets/7e25ba947f64fcbb0492dc1cc5636587b115bb6cd30a5470a9432b89ea92c7e0.bin",
     "bytes": 42956,
     "retrieved_at": "2026-11-27T15:19:51.168327+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5003633?d=1752815343": {
+    "url": "https://www.forexfactory.com/attachment/image/5003633?d=1752815343",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15316341",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "fa70d051f8a855bb12d368d77e6686d9d5053427c261e2fecf326cc5ed4f6036",
+    "path": "assets/fa70d051f8a855bb12d368d77e6686d9d5053427c261e2fecf326cc5ed4f6036.bin",
+    "bytes": 40973,
+    "retrieved_at": "2026-11-27T23:35:48.218351+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5003633/thumbnail?d=1752815343": {
+    "url": "https://www.forexfactory.com/attachment/image/5003633/thumbnail?d=1752815343",
+    "label": "Click to Enlarge\r\n\r\nName: XAU July 18 M5 london 6am 18-7-2025 1-04-12 pm.png\r\nSize: 40 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15316341",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "ec34b949a35cbdb2ca1c6ec45988dd41c955a72d00fa027b14818af9821c6d85",
+    "path": "assets/ec34b949a35cbdb2ca1c6ec45988dd41c955a72d00fa027b14818af9821c6d85.bin",
+    "bytes": 27976,
+    "retrieved_at": "2026-11-27T23:35:50.924628+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5003949?d=1752839656": {
+    "url": "https://www.forexfactory.com/attachment/image/5003949?d=1752839656",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15316826",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "2518c3a71292905cc94283241f5f4fbc974ccc3e8df7f21636948143b0741539",
+    "path": "assets/2518c3a71292905cc94283241f5f4fbc974ccc3e8df7f21636948143b0741539.bin",
+    "bytes": 38278,
+    "retrieved_at": "2026-11-27T23:35:54.103927+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5003949/thumbnail?d=1752839656": {
+    "url": "https://www.forexfactory.com/attachment/image/5003949/thumbnail?d=1752839656",
+    "label": "Click to Enlarge\r\n\r\nName: XAU July 18 3365 target 18-7-2025 7-48-57 pm.png\r\nSize: 37 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15316826",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "7985d51a0fb5322fea692a2c462f66c4c8f9592ac31f6d3bc76abf82ffeb437e",
+    "path": "assets/7985d51a0fb5322fea692a2c462f66c4c8f9592ac31f6d3bc76abf82ffeb437e.bin",
+    "bytes": 25526,
+    "retrieved_at": "2026-11-27T23:35:57.209267+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5004038?d=1752842984": {
+    "url": "https://www.forexfactory.com/attachment/image/5004038?d=1752842984",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15316943",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "45c1fcbe31a33ed262524257f33b9fc4ce3eb64cad0863afedad465bcc96efef",
+    "path": "assets/45c1fcbe31a33ed262524257f33b9fc4ce3eb64cad0863afedad465bcc96efef.bin",
+    "bytes": 27452,
+    "retrieved_at": "2026-11-27T23:36:00.226707+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/5004038/thumbnail?d=1752842984": {
+    "url": "https://www.forexfactory.com/attachment/image/5004038/thumbnail?d=1752842984",
+    "label": "Click to Enlarge\r\n\r\nName: XAU July 18 ATR Stop.png\r\nSize: 27 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/15316943",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "e5b021e02289d3e09a84aa8b6e391a6f5b8d3ee4bee0c85d80e93d9a22ed18aa",
+    "path": "assets/e5b021e02289d3e09a84aa8b6e391a6f5b8d3ee4bee0c85d80e93d9a22ed18aa.bin",
+    "bytes": 18379,
+    "retrieved_at": "2026-11-27T23:36:03.180097+00:00"
   }
 }

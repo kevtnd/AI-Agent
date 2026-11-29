@@ -9937,7 +9937,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795908941.9061701
+    "retry_epoch": 1796006517.373875
   },
   "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672": {
     "url": "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672",
@@ -9947,7 +9947,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1795908944.9599729
+    "retry_epoch": 1796006520.4151921
   },
   "https://www.forexfactory.com/attachment/image/3963542?d=1623574306": {
     "url": "https://www.forexfactory.com/attachment/image/3963542?d=1623574306",
@@ -11924,5 +11924,83 @@
     "path": "assets/e8d73880042fa0c58cdeb5e59f4baf3bdfaa07a21e90eb932c39e69aa93e3ea3.bin",
     "bytes": 29766,
     "retrieved_at": "2026-11-28T21:43:31.070197+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4420366/thumbnail?d=1679099296": {
+    "url": "https://www.forexfactory.com/attachment/image/4420366/thumbnail?d=1679099296",
+    "label": "Click to Enlarge\r\n\r\nName: EG Mar16 Trade Closed review 17-3-2023 7-31-09 am.png\r\nSize: 29 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14365685",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "72984f5098d4cbb74adbfe9bd80828aa08bafbd6ff82d80ec46dde9aee5dd2ff",
+    "path": "assets/72984f5098d4cbb74adbfe9bd80828aa08bafbd6ff82d80ec46dde9aee5dd2ff.bin",
+    "bytes": 20826,
+    "retrieved_at": "2026-11-29T02:42:03.570939+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4420368?d=1679099444": {
+    "url": "https://www.forexfactory.com/attachment/image/4420368?d=1679099444",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14365685",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "9f16d442263b8791153fb60abf813d9cc3c683745844d6a1051373dd82c4a595",
+    "path": "assets/9f16d442263b8791153fb60abf813d9cc3c683745844d6a1051373dd82c4a595.bin",
+    "bytes": 28414,
+    "retrieved_at": "2026-11-29T02:42:06.547184+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4420368/thumbnail?d=1679099444": {
+    "url": "https://www.forexfactory.com/attachment/image/4420368/thumbnail?d=1679099444",
+    "label": "Click to Enlarge\r\n\r\nName: EG Mar17 trades TE chart 18-3-2023 8-22-31 am.png\r\nSize: 28 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14365685",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "b1bdd4a0943bea2a4ef0634eae86c3b21645e24a1cac6c961ba5a9f6d4cbbb0d",
+    "path": "assets/b1bdd4a0943bea2a4ef0634eae86c3b21645e24a1cac6c961ba5a9f6d4cbbb0d.bin",
+    "bytes": 13836,
+    "retrieved_at": "2026-11-29T02:42:09.519875+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4420367?d=1679099380": {
+    "url": "https://www.forexfactory.com/attachment/image/4420367?d=1679099380",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14365685",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "682be2142edc031ace911a8b4091abf2385282098a7c2008a562df58d9aee5a1",
+    "path": "assets/682be2142edc031ace911a8b4091abf2385282098a7c2008a562df58d9aee5a1.bin",
+    "bytes": 143976,
+    "retrieved_at": "2026-11-29T02:42:12.625020+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4420367/thumbnail?d=1679099380": {
+    "url": "https://www.forexfactory.com/attachment/image/4420367/thumbnail?d=1679099380",
+    "label": "Click to Enlarge\r\n\r\nName: EG Mar16 TMS-II trades closed 17-3-2023 7-25-06 am.png\r\nSize: 141 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14365685",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "fa4c5ad90bc20c337785da9ee9f7dc0ee1650f248326d02b511993d4eb42623a",
+    "path": "assets/fa4c5ad90bc20c337785da9ee9f7dc0ee1650f248326d02b511993d4eb42623a.bin",
+    "bytes": 35419,
+    "retrieved_at": "2026-11-29T02:42:15.604398+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/4420375?d=1679102609": {
+    "url": "https://www.forexfactory.com/attachment/image/4420375?d=1679102609",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14365699",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "9e60688bda1751741d900f1c3d4c5af24b381541e704fc2f491a583c47ed8226",
+    "path": "assets/9e60688bda1751741d900f1c3d4c5af24b381541e704fc2f491a583c47ed8226.bin",
+    "bytes": 61082,
+    "retrieved_at": "2026-11-29T02:42:18.516408+00:00"
   }
 }

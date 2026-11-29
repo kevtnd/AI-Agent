@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "at_utc": "2026-11-28T21:43:29.899810+00:00",
+  "at_utc": "2026-11-29T03:01:24.998294+00:00",
   "llm_calls": 0,
   "provider_history_calls": 0,
   "collectors": {
     "gold": {
       "last_dispatch_epoch": 1795602500.880795,
       "action": "market_closed_no_stale_recovery",
-      "snapshot_at": "2026-11-28T21:17:35.309531+00:00",
+      "snapshot_at": "2026-11-29T02:35:17.778625+00:00",
       "latest_run": {
-        "id": 46190786719,
+        "id": 46216463323,
         "status": "completed",
         "conclusion": "failure",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/46190786719"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/46216463323"
       },
       "frames": {
         "D1": {
@@ -34,10 +34,10 @@
           "missing": 1092
         },
         "M15": {
-          "collected": 2178,
+          "collected": 2198,
           "complete": false,
           "expected": 20052,
-          "missing": 17874
+          "missing": 17854
         }
       },
       "errors": [],
@@ -48,13 +48,13 @@
     },
     "tms": {
       "last_dispatch_epoch": 1793931794.972724,
-      "action": "wait_active_run",
-      "snapshot_at": "2026-11-28T14:06:32.984247+00:00",
+      "action": "target_reached_audit_required",
+      "snapshot_at": "2026-11-29T02:42:18.543813+00:00",
       "latest_run": {
-        "id": 46192963204,
-        "status": "in_progress",
-        "conclusion": null,
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/46192963204"
+        "id": 46216966515,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/46216966515"
       },
       "parsed_pages": 8217,
       "target_pages": 8217,
@@ -65,7 +65,9 @@
   "alerts": [
     "histdata:failed_requires_code_or_source_review"
   ],
-  "milestones": [],
+  "milestones": [
+    "tms:download_target_audit_pending"
+  ],
   "research_next": [
     "Resolve HistData archive availability using existing verified snapshot; no synthetic data.",
     "Implement stable content/code/config fingerprint and restore prior results before reruns.",
@@ -73,12 +75,12 @@
   ],
   "limits": "Controller dispatches existing collectors only. It cannot infer trading rules or repair arbitrary code.",
   "histdata": {
-    "id": 46190536300,
+    "id": 46216365328,
     "status": "completed",
     "conclusion": "failure",
-    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/46190536300",
+    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/46216365328",
     "head_sha": "f5f5acd7dbdb4163613e7c21b8bd3adbc5e657ba"
   },
-  "attention_fingerprint": "0b43bde6b075c5a024853beeb998df64569ff2680263eb02e0b66020e52a4521",
+  "attention_fingerprint": "464a6aeb0f569a571d61049fa260d468c28b260827aba8213e802ae9067ce895",
   "attention_changed": true
 }

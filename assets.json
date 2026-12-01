@@ -9937,7 +9937,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1796121088.7640064
+    "retry_epoch": 1796214164.0518389
   },
   "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672": {
     "url": "https://www.forexfactory.com/attachment.php/3468672?attachmentid=3468672",
@@ -9947,7 +9947,7 @@
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
     "error": "404:http_error",
-    "retry_epoch": 1796121091.8122747
+    "retry_epoch": 1796214167.1092553
   },
   "https://www.forexfactory.com/attachment/image/3963542?d=1623574306": {
     "url": "https://www.forexfactory.com/attachment/image/3963542?d=1623574306",
@@ -12496,5 +12496,83 @@
     "path": "assets/0e0580f8ebeeeb83f1730845af3e1d80fa4de6c65b7f7058c4b185e46a8e8313.bin",
     "bytes": 25548,
     "retrieved_at": "2026-11-30T23:39:30.319737+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2167832/thumbnail?d=1485981442": {
+    "url": "https://www.forexfactory.com/attachment/image/2167832/thumbnail?d=1485981442",
+    "label": "Click to Enlarge\r\n\r\nName: Image3.png\r\nSize: 25 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9511773",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "613ad651d37432597f136d5bbb88231694089788c13c125913f71aaabd00b021",
+    "path": "assets/613ad651d37432597f136d5bbb88231694089788c13c125913f71aaabd00b021.bin",
+    "bytes": 207610,
+    "retrieved_at": "2026-12-01T12:22:50.092897+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2053900?d=1478044949": {
+    "url": "https://www.forexfactory.com/attachment/image/2053900?d=1478044949",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9230544",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "f39d0978dd1653be0ab4de0b756d4d595fbb567a59cc0dbcea893013f18561ab",
+    "path": "assets/f39d0978dd1653be0ab4de0b756d4d595fbb567a59cc0dbcea893013f18561ab.bin",
+    "bytes": 75479,
+    "retrieved_at": "2026-12-01T12:22:53.052688+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2053900/thumbnail?d=1478044949": {
+    "url": "https://www.forexfactory.com/attachment/image/2053900/thumbnail?d=1478044949",
+    "label": "Click to Enlarge\r\n\r\nName: USDCAD H4 which trend.png\r\nSize: 74 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9230544",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "b8bfb8cb54a687de4ada961ada97e0e1e095a5287f8b46bb9a6b6a4231d718cd",
+    "path": "assets/b8bfb8cb54a687de4ada961ada97e0e1e095a5287f8b46bb9a6b6a4231d718cd.bin",
+    "bytes": 86859,
+    "retrieved_at": "2026-12-01T12:22:56.168228+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2053901?d=1478044976": {
+    "url": "https://www.forexfactory.com/attachment/image/2053901?d=1478044976",
+    "label": "",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9230544",
+    "status": "downloaded",
+    "mime": "image/jpeg",
+    "sha256": "c53c3e59c6b81e14cfdfe357f93913a497562336a2bb67379f8299dbf3b0e6de",
+    "path": "assets/c53c3e59c6b81e14cfdfe357f93913a497562336a2bb67379f8299dbf3b0e6de.bin",
+    "bytes": 42004,
+    "retrieved_at": "2026-12-01T12:22:59.089873+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2054030?d=1478062099": {
+    "url": "https://www.forexfactory.com/attachment/image/2054030?d=1478062099",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9230784",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "9e0a3f7e97e38bfe3692965cbafa51c5dd75177459e18f08a7a9d61c9a8d4b32",
+    "path": "assets/9e0a3f7e97e38bfe3692965cbafa51c5dd75177459e18f08a7a9d61c9a8d4b32.bin",
+    "bytes": 41767,
+    "retrieved_at": "2026-12-01T12:23:02.170196+00:00"
+  },
+  "https://www.forexfactory.com/attachment/image/2054030/thumbnail?d=1478062099": {
+    "url": "https://www.forexfactory.com/attachment/image/2054030/thumbnail?d=1478062099",
+    "label": "Click to Enlarge\r\n\r\nName: AUDUSD Week 44 Nov 2 H4 GMT0445.png\r\nSize: 41 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/9230784",
+    "status": "downloaded",
+    "mime": "image/png",
+    "sha256": "293d590e1daf404b91b04a911cff7513b9985cd554593cc814849575ea0399cd",
+    "path": "assets/293d590e1daf404b91b04a911cff7513b9985cd554593cc814849575ea0399cd.bin",
+    "bytes": 134529,
+    "retrieved_at": "2026-12-01T12:23:05.246254+00:00"
   }
 }

@@ -9946,8 +9946,8 @@
     "review_status": "not_inspected",
     "post_url": "https://www.forexfactory.com/thread/post/13581074",
     "status": "blocked",
-    "error": "404:http_error",
-    "retry_epoch": 1796214167.1092553
+    "error": "403:robots_unavailable",
+    "retry_epoch": 1796458804.8239598
   },
   "https://www.forexfactory.com/attachment/image/3963542?d=1623574306": {
     "url": "https://www.forexfactory.com/attachment/image/3963542?d=1623574306",

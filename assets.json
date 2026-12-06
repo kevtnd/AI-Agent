@@ -12708,5 +12708,15 @@
     "status": "blocked",
     "error": "403:robots_unavailable",
     "retry_epoch": 1796597336.8502584
+  },
+  "https://www.forexfactory.com/attachment/image/1394008/thumbnail?d=1395849521": {
+    "url": "https://www.forexfactory.com/attachment/image/1394008/thumbnail?d=1395849521",
+    "label": "Click to Enlarge\r\n\r\nName: gbp usd.PNG\r\nSize: 50 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/7365529",
+    "status": "blocked",
+    "error": "403:robots_unavailable",
+    "retry_epoch": 1796614476.2835677
   }
 }

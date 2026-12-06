@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "at_utc": "2026-12-05T18:57:37.723002+00:00",
+  "at_utc": "2026-12-06T00:56:46.480492+00:00",
   "llm_calls": 0,
   "provider_history_calls": 0,
   "collectors": {
     "gold": {
       "last_dispatch_epoch": 1796410803.81123,
       "action": "market_closed_no_stale_recovery",
-      "snapshot_at": "2026-12-05T12:31:56.509159+00:00",
+      "snapshot_at": "2026-12-05T20:51:51.774156+00:00",
       "latest_run": {
-        "id": 47520113196,
+        "id": 47567827152,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/47520113196"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/47567827152"
       },
       "frames": {
         "D1": {
@@ -22,22 +22,22 @@
           "missing": 176
         },
         "H1": {
-          "collected": 640,
+          "collected": 647,
           "complete": false,
           "expected": 5128,
-          "missing": 4488
+          "missing": 4481
         },
         "H4": {
-          "collected": 242,
+          "collected": 247,
           "complete": false,
           "expected": 1337,
-          "missing": 1095
+          "missing": 1090
         },
         "M15": {
-          "collected": 2490,
+          "collected": 2498,
           "complete": false,
           "expected": 20512,
-          "missing": 18022
+          "missing": 18014
         }
       },
       "errors": [],
@@ -49,12 +49,12 @@
     "tms": {
       "last_dispatch_epoch": 1793931794.972724,
       "action": "target_reached_audit_required",
-      "snapshot_at": "2026-12-05T16:33:42.369954+00:00",
+      "snapshot_at": "2026-12-05T22:48:56.877394+00:00",
       "latest_run": {
-        "id": 47542675970,
+        "id": 47578931617,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/47542675970"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/47578931617"
       },
       "parsed_pages": 8217,
       "target_pages": 8217,
@@ -81,5 +81,5 @@
     "head_sha": "f5f5acd7dbdb4163613e7c21b8bd3adbc5e657ba"
   },
   "attention_fingerprint": "74ceab165b6075e8b68fd42e96dc8ded8c782a0054baa9a002fd810402e3c5db",
-  "attention_changed": true
+  "attention_changed": false
 }

@@ -12718,5 +12718,15 @@
     "status": "blocked",
     "error": "403:robots_unavailable",
     "retry_epoch": 1796614476.2835677
+  },
+  "https://www.forexfactory.com/attachment/image/4292029?d=1663762202": {
+    "url": "https://www.forexfactory.com/attachment/image/4292029?d=1663762202",
+    "label": "",
+    "kind": "attachment",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14146003",
+    "status": "blocked",
+    "error": "403:robots_unavailable",
+    "retry_epoch": 1797050570.5015476
   }
 }

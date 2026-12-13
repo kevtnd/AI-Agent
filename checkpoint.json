@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "at_utc": "2026-12-13T01:33:58.822621+00:00",
+  "at_utc": "2026-12-13T15:00:27.465218+00:00",
   "llm_calls": 0,
   "provider_history_calls": 0,
   "collectors": {
     "gold": {
       "last_dispatch_epoch": 1797012191.757912,
       "action": "market_closed_no_stale_recovery",
-      "snapshot_at": "2026-12-12T22:39:49.611032+00:00",
+      "snapshot_at": "2026-12-13T10:13:32.450000+00:00",
       "latest_run": {
-        "id": 49035563117,
+        "id": 49096964962,
         "status": "completed",
-        "conclusion": "failure",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/49035563117"
+        "conclusion": "success",
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/49096964962"
       },
       "frames": {
         "D1": {
@@ -22,58 +22,39 @@
           "missing": 156
         },
         "H1": {
-          "collected": 771,
+          "collected": 780,
           "complete": false,
           "expected": 5243,
-          "missing": 4472
+          "missing": 4463
         },
         "H4": {
-          "collected": 290,
+          "collected": 291,
           "complete": false,
           "expected": 1367,
-          "missing": 1077
+          "missing": 1076
         },
         "M15": {
-          "collected": 2701,
+          "collected": 2711,
           "complete": false,
           "expected": 20972,
-          "missing": 18271
+          "missing": 18261
         }
       },
-      "errors": [
-        {
-          "end_utc": "2026-12-10T14:00:00+00:00",
-          "error": "Gold-API HTTP 404; check API key, plan and quota",
-          "key_label": "GOLD_API_KEY_2",
-          "timeframe": "H1"
-        },
-        {
-          "end_utc": "2026-12-10T13:00:00+00:00",
-          "error": "Gold-API HTTP 404; check API key, plan and quota",
-          "key_label": "GOLD_API_KEY_2",
-          "timeframe": "H1"
-        },
-        {
-          "end_utc": "2026-12-10T12:00:00+00:00",
-          "error": "Gold-API HTTP 404; check API key, plan and quota",
-          "key_label": "GOLD_API_KEY_2",
-          "timeframe": "H1"
-        }
-      ],
+      "errors": [],
       "independent_capacity_observed": true,
-      "successful_requests_last_hour_at_snapshot": 17,
+      "successful_requests_last_hour_at_snapshot": 20,
       "gold_backtest_eligible": false,
       "eligibility_note": "Requires separate six-month gap/warmup/real-timeframe audit and frozen HistData parameters; endpoints alone are insufficient."
     },
     "tms": {
       "last_dispatch_epoch": 1793931794.972724,
       "action": "target_reached_audit_required",
-      "snapshot_at": "2026-12-12T11:28:27.057402+00:00",
+      "snapshot_at": "2026-12-13T03:15:43.538580+00:00",
       "latest_run": {
-        "id": 48968719674,
+        "id": 49060549384,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/48968719674"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/49060549384"
       },
       "parsed_pages": 8217,
       "target_pages": 8217,
@@ -81,9 +62,7 @@
       "text_review_complete": false
     }
   },
-  "alerts": [
-    "gold:snapshot_errors"
-  ],
+  "alerts": [],
   "milestones": [
     "gold:october_2026",
     "tms:download_target_audit_pending"
@@ -95,12 +74,12 @@
   ],
   "limits": "Controller dispatches existing collectors only. It cannot infer trading rules or repair arbitrary code.",
   "histdata": {
-    "id": 48968507793,
+    "id": 49060342730,
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/48968507793",
+    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/49060342730",
     "head_sha": "f5f5acd7dbdb4163613e7c21b8bd3adbc5e657ba"
   },
-  "attention_fingerprint": "76840b172642f1962851df620405e82754ee3bc24bb691620e394ce3604a9ce8",
+  "attention_fingerprint": "48ffc54a719efae6bf661cf55b450e52f2e016d21f1f87cadf03515e3d8ee2ae",
   "attention_changed": true
 }

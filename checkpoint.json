@@ -1,43 +1,43 @@
 {
   "schema_version": 1,
-  "at_utc": "2026-12-14T05:39:08.027646+00:00",
+  "at_utc": "2026-12-14T23:28:40.577642+00:00",
   "llm_calls": 0,
   "provider_history_calls": 0,
   "collectors": {
     "gold": {
-      "last_dispatch_epoch": 1797226748.027646,
+      "last_dispatch_epoch": 1797290920.577642,
       "action": "dispatched_existing_collector",
-      "snapshot_at": "2026-12-14T02:09:09.339917+00:00",
+      "snapshot_at": "2026-12-14T17:56:25.370953+00:00",
       "latest_run": {
-        "id": 49196390060,
+        "id": 49353853853,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/49196390060"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/49353853853"
       },
       "frames": {
         "D1": {
-          "collected": 71,
+          "collected": 72,
           "complete": false,
           "expected": 227,
-          "missing": 156
+          "missing": 155
         },
         "H1": {
-          "collected": 786,
+          "collected": 798,
           "complete": false,
-          "expected": 5246,
-          "missing": 4460
+          "expected": 5261,
+          "missing": 4463
         },
         "H4": {
-          "collected": 292,
+          "collected": 295,
           "complete": false,
-          "expected": 1368,
+          "expected": 1371,
           "missing": 1076
         },
         "M15": {
-          "collected": 2724,
+          "collected": 2745,
           "complete": false,
-          "expected": 20984,
-          "missing": 18260
+          "expected": 21044,
+          "missing": 18299
         }
       },
       "errors": [],
@@ -49,12 +49,12 @@
     "tms": {
       "last_dispatch_epoch": 1793931794.972724,
       "action": "target_reached_audit_required",
-      "snapshot_at": "2026-12-13T18:02:34.871816+00:00",
+      "snapshot_at": "2026-12-14T07:44:32.403202+00:00",
       "latest_run": {
-        "id": 49144182386,
+        "id": 49237720891,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/49144182386"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/49237720891"
       },
       "parsed_pages": 8217,
       "target_pages": 8217,
@@ -74,12 +74,12 @@
   ],
   "limits": "Controller dispatches existing collectors only. It cannot infer trading rules or repair arbitrary code.",
   "histdata": {
-    "id": 49146048244,
+    "id": 49241766799,
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/49146048244",
+    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/49241766799",
     "head_sha": "f5f5acd7dbdb4163613e7c21b8bd3adbc5e657ba"
   },
-  "attention_fingerprint": "7d4f36a86d6e2e0cec75975b4741d70cd746374e7068c59c0e790d133865d5a7",
+  "attention_fingerprint": "40c5a75032be1d3b6f583518cb14e58938910f68b6c42d6074779ed362d6a08f",
   "attention_changed": true
 }

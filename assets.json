@@ -12768,5 +12768,15 @@
     "status": "blocked",
     "error": "403:robots_unavailable",
     "retry_epoch": 1797693420.647394
+  },
+  "https://www.forexfactory.com/attachment/image/4292034/thumbnail?d=1663762729": {
+    "url": "https://www.forexfactory.com/attachment/image/4292034/thumbnail?d=1663762729",
+    "label": "Click to Enlarge\r\n\r\nName: Tekkies Sep21 TE sell XAUUSD lose money 21-9-2022 9-50-55 am.png\r\nSize: 37 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/14146021",
+    "status": "blocked",
+    "error": "403:robots_unavailable",
+    "retry_epoch": 1797709900.0332897
   }
 }

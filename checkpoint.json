@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "at_utc": "2026-12-26T23:37:49.185862+00:00",
+  "at_utc": "2026-12-27T02:51:23.721537+00:00",
   "llm_calls": 0,
   "provider_history_calls": 0,
   "collectors": {
     "gold": {
       "last_dispatch_epoch": 1798129557.379292,
       "action": "market_closed_no_stale_recovery",
-      "snapshot_at": "2026-12-26T20:19:43.104627+00:00",
+      "snapshot_at": "2026-12-26T23:57:40.066918+00:00",
       "latest_run": {
-        "id": 52003138196,
+        "id": 52028141154,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/52003138196"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/52028141154"
       },
       "frames": {
         "D1": {
@@ -22,16 +22,16 @@
           "missing": 130
         },
         "H1": {
-          "collected": 1024,
+          "collected": 1026,
           "complete": false,
           "expected": 5473,
-          "missing": 4449
+          "missing": 4447
         },
         "H4": {
-          "collected": 396,
+          "collected": 414,
           "complete": false,
           "expected": 1427,
-          "missing": 1031
+          "missing": 1013
         },
         "M15": {
           "collected": 3486,
@@ -49,12 +49,12 @@
     "tms": {
       "last_dispatch_epoch": 1793931794.972724,
       "action": "target_reached_audit_required",
-      "snapshot_at": "2026-12-26T22:09:21.551094+00:00",
+      "snapshot_at": "2026-12-27T01:42:19.688273+00:00",
       "latest_run": {
-        "id": 52015898074,
+        "id": 52039527740,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/52015898074"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/52039527740"
       },
       "parsed_pages": 8217,
       "target_pages": 8217,
@@ -74,12 +74,12 @@
   ],
   "limits": "Controller dispatches existing collectors only. It cannot infer trading rules or repair arbitrary code.",
   "histdata": {
-    "id": 51998311158,
+    "id": 52028057780,
     "status": "completed",
     "conclusion": "success",
-    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/51998311158",
+    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/52028057780",
     "head_sha": "f5f5acd7dbdb4163613e7c21b8bd3adbc5e657ba"
   },
-  "attention_fingerprint": "c21e6c87f690b472d8c94cf9819177ca3a52b968ce4f65fc200d137fdc96ff0b",
-  "attention_changed": false
+  "attention_fingerprint": "09fa9b8a1fdc0dfaf965a53eee0df06b5e3654bdf47392b4111fabdc08422718",
+  "attention_changed": true
 }

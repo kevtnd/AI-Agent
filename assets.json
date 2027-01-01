@@ -12828,5 +12828,15 @@
     "status": "blocked",
     "error": "403:robots_unavailable",
     "retry_epoch": 1798847090.0146832
+  },
+  "https://www.forexfactory.com/attachment/image/1781639/thumbnail?d=1446024991": {
+    "url": "https://www.forexfactory.com/attachment/image/1781639/thumbnail?d=1446024991",
+    "label": "Click to Enlarge\r\n\r\nName: EURCHF4H.png\r\nSize: 70 KB",
+    "kind": "image",
+    "review_status": "not_inspected",
+    "post_url": "https://www.forexfactory.com/thread/post/8562567",
+    "status": "blocked",
+    "error": "403:robots_unavailable",
+    "retry_epoch": 1798862825.3748162
   }
 }

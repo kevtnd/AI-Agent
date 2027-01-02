@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "at_utc": "2027-01-02T10:13:40.541835+00:00",
+  "at_utc": "2027-01-02T17:05:13.692015+00:00",
   "llm_calls": 0,
   "provider_history_calls": 0,
   "collectors": {
     "gold": {
       "last_dispatch_epoch": 1798818387.091427,
       "action": "market_closed_no_stale_recovery",
-      "snapshot_at": "2027-01-02T08:27:32.790623+00:00",
+      "snapshot_at": "2027-01-02T15:43:58.287693+00:00",
       "latest_run": {
-        "id": 53272183136,
+        "id": 53319371814,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/53272183136"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/53319371814"
       },
       "frames": {
         "D1": {
@@ -34,10 +34,10 @@
           "missing": 970
         },
         "M15": {
-          "collected": 3874,
+          "collected": 3894,
           "complete": false,
           "expected": 22352,
-          "missing": 18478
+          "missing": 18458
         }
       },
       "errors": [],
@@ -49,12 +49,12 @@
     "tms": {
       "last_dispatch_epoch": 1793931794.972724,
       "action": "target_reached_audit_required",
-      "snapshot_at": "2027-01-02T08:30:02.986308+00:00",
+      "snapshot_at": "2027-01-02T15:47:09.184654+00:00",
       "latest_run": {
-        "id": 53272395382,
+        "id": 53319726479,
         "status": "completed",
         "conclusion": "success",
-        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/53272395382"
+        "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/53319726479"
       },
       "parsed_pages": 8217,
       "target_pages": 8217,
@@ -76,12 +76,12 @@
   ],
   "limits": "Controller dispatches existing collectors only. It cannot infer trading rules or repair arbitrary code.",
   "histdata": {
-    "id": 53271454612,
+    "id": 53319261199,
     "status": "completed",
     "conclusion": "failure",
-    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/53271454612",
+    "html_url": "https://github.com/kevtnd/AI-Agent/actions/runs/53319261199",
     "head_sha": "f5f5acd7dbdb4163613e7c21b8bd3adbc5e657ba"
   },
-  "attention_fingerprint": "e3ddce933c0fa75332bc1e30a876eeda4d9d97a2f9869fa840a6e7c156215ea6",
+  "attention_fingerprint": "a8297199be56f9f07ae3902c55cf57a51b16ef16dd3750ac2ead982501783a7b",
   "attention_changed": true
 }
